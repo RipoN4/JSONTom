@@ -2,7 +2,7 @@
   "name": "jsontom-vscode",
   "displayName": "JSON TOM — Format, Fix, Sort, Flatten, Redact & Convert JSON",
   "description": "12 local in-editor JSON tools: Format & Sort, Minify, Auto-Fix Broken JSON, Flatten/Unflatten, Convert Keys (camelCase/snake_case), JSON to TypeScript/CSV, Escape/Unescape, Redact PII, and Decode JWT.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "ripon",
   "icon": "icon.png",
   "homepage": "https://jsontom.com",
