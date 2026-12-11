@@ -378,7 +378,7 @@ export const TOOLS: ToolMeta[] = [
     relatedSlugs: ['json-splitter', 'json-mock-generator', 'json-deduplicate', 'json-to-csv'],
   },
 
-  // Category D: Bidirectional Data Converters (12) — ALL 12 LIVE!
+  // Category D: Bidirectional Data Converters (12) - ALL 12 LIVE!
   {
     slug: 'json-to-yaml',
     name: 'JSON ↔ YAML',
@@ -550,7 +550,7 @@ export const TOOLS: ToolMeta[] = [
     relatedSlugs: ['json-to-msgpack', 'json-to-base64', 'jwt-decoder', 'json-formatter'],
   },
 
-  // Category E: Code & Type Generators (8) — ALL 8 LIVE!
+  // Category E: Code & Type Generators (8) - ALL 8 LIVE!
   {
     slug: 'json-to-typescript',
     name: 'JSON to TypeScript',

@@ -25,12 +25,12 @@
 >
   {#snippet controls()}
     <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 p-0.5 text-xs">
-      <span class="px-2 font-mono text-[10px] uppercase text-ink-muted">Indent</span>
+      <span class="px-2 font-mono text-xs uppercase text-ink-muted">Indent</span>
       {#each (['2', '4', 'tab'] as const) as opt}
         <button
           type="button"
           onclick={() => (indent = opt)}
-          class="h-7 rounded px-2 font-mono text-[11px] transition-colors cursor-pointer {indent === opt
+          class="h-7 rounded px-2 font-mono text-xs transition-colors cursor-pointer {indent === opt
             ? 'bg-accent-soft text-accent-text border border-accent-border'
             : 'text-ink-secondary hover:text-ink-primary border border-transparent'}"
         >
@@ -40,7 +40,7 @@
     </div>
 
     <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 p-0.5 text-xs">
-      <span class="px-2 font-mono text-[10px] uppercase text-ink-muted">Keys</span>
+      <span class="px-2 font-mono text-xs uppercase text-ink-muted">Keys</span>
       {#each ([
         { id: 'none', label: 'Original' },
         { id: 'asc', label: 'A–Z' },
@@ -49,7 +49,7 @@
         <button
           type="button"
           onclick={() => (sortKeys = opt.id)}
-          class="h-7 rounded px-2 font-mono text-[11px] transition-colors cursor-pointer {sortKeys === opt.id
+          class="h-7 rounded px-2 font-mono text-xs transition-colors cursor-pointer {sortKeys === opt.id
             ? 'bg-accent-soft text-accent-text border border-accent-border'
             : 'text-ink-secondary hover:text-ink-primary border border-transparent'}"
         >

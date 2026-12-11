@@ -59,9 +59,9 @@
 <div class="flex h-full flex-1 flex-col min-h-0 overflow-hidden">
   <div class="flex flex-wrap items-center justify-between gap-2 border-b border-surface-700 bg-surface-900 px-3 py-2 select-none">
     <div class="flex flex-wrap items-center gap-1.5">
-      <span class="font-mono text-[10px] uppercase text-ink-muted pr-1">Templates:</span>
+      <span class="font-mono text-xs uppercase text-ink-muted pr-1">Templates:</span>
       {#each Object.keys(TEMPLATES) as name}
-        <button type="button" onclick={() => (input = TEMPLATES[name])} class="h-7 rounded-md border border-surface-700 bg-surface-850 px-2.5 font-mono text-[11px] text-ink-secondary hover:border-accent-border hover:text-ink-primary cursor-pointer">
+        <button type="button" onclick={() => (input = TEMPLATES[name])} class="h-7 rounded-md border border-surface-700 bg-surface-850 px-2.5 font-mono text-xs text-ink-secondary hover:border-accent-border hover:text-ink-primary cursor-pointer">
           {name}
         </button>
       {/each}
@@ -78,7 +78,7 @@
     </div>
 
     <div class="flex flex-col min-h-0 overflow-auto bg-surface-900 p-4 space-y-3 border-t lg:border-t-0 border-surface-700">
-      <div class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Schema.org Inspection</div>
+      <div class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Schema.org Inspection</div>
 
       {#if report.error}
         <div class="rounded-md px-3 py-2 font-mono text-xs pill-err">{report.error}</div>
@@ -88,7 +88,7 @@
             {#if report.warnings.length === 0}<CheckCircle2 class="h-4 w-4" /> Valid JSON-LD{:else}<AlertTriangle class="h-4 w-4" /> Valid JSON with notes{/if}
           </div>
           {#if report.types.length > 0}
-            <div class="font-mono text-[11px]">Detected @type: {report.types.join(', ')}</div>
+            <div class="font-mono text-xs">Detected @type: {report.types.join(', ')}</div>
           {/if}
         </div>
 
@@ -100,7 +100,7 @@
   </div>
 
   <CrossToolSyncBar currentSlug="json-ld-tester" getPayload={() => input} />
-  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-[11px] text-ink-muted select-none">
+  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-xs text-ink-muted select-none">
     <span>Schema.org JSON-LD Structured Data Tester</span>
     <a href="#tool-guide" class="inline-flex items-center gap-1 text-ink-secondary hover:text-ink-primary"><span>Guide</span><ChevronDown class="h-3 w-3" /></a>
   </div>

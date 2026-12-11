@@ -6,7 +6,7 @@ import StudioFooter from '@/components/StudioFooter.astro';
 const browserScreenshots = [
   {
     src: '/images/extensions/json-studio.png',
-    alt: 'JSON TOM Raw JSON Page Studio — auto-formatted API response with syntax highlighting and toolbar',
+    alt: 'JSON TOM Raw JSON Page Studio - auto-formatted API response with syntax highlighting and toolbar',
     title: 'Auto-Formatted Raw JSON Studio',
     caption: 'Opens any raw JSON API response with Formatted, Tree, TypeScript, CSV, Minified, and Raw tabs.',
   },
@@ -59,234 +59,180 @@ const vscodeCommandGroups = [
     ],
   },
 ];
+
+const aiIdes = [
+  {
+    name: 'VS Code',
+    cta: 'Add to VS Code',
+    href: 'vscode:extension/RipoN.jsontom-vscode',
+    registry: 'VS Code Marketplace',
+    registryUrl: 'https://marketplace.visualstudio.com/items?itemName=RipoN.jsontom-vscode',
+    iconSrc: '/images/brands/vscode.svg',
+    iconBg: 'bg-surface-950',
+  },
+  {
+    name: 'Antigravity',
+    cta: 'Add to Antigravity',
+    href: 'antigravity:extension/RipoN.jsontom-vscode',
+    registry: 'Open VSX',
+    registryUrl: 'https://open-vsx.org/extension/RipoN/jsontom-vscode',
+    iconSrc: '/images/brands/antigravity.svg',
+    iconBg: 'bg-surface-950',
+  },
+  {
+    name: 'Cursor',
+    cta: 'Add to Cursor',
+    href: 'cursor:extension/RipoN.jsontom-vscode',
+    registry: 'Open VSX',
+    registryUrl: 'https://open-vsx.org/extension/RipoN/jsontom-vscode',
+    iconSrc: '/images/brands/cursor.svg',
+    iconBg: 'bg-[#11131a]',
+  },
+  {
+    name: 'Windsurf',
+    cta: 'Add to Windsurf',
+    href: 'windsurf:extension/RipoN.jsontom-vscode',
+    registry: 'Open VSX',
+    registryUrl: 'https://open-vsx.org/extension/RipoN/jsontom-vscode',
+    iconSrc: '/images/brands/windsurf.svg',
+    iconBg: 'bg-surface-950',
+  },
+  {
+    name: 'VSCodium',
+    cta: 'Add to VSCodium',
+    href: 'vscodium:extension/RipoN.jsontom-vscode',
+    registry: 'Open VSX',
+    registryUrl: 'https://open-vsx.org/extension/RipoN/jsontom-vscode',
+    iconSrc: '/images/brands/vscodium.svg',
+    iconBg: 'bg-surface-950',
+  },
+  {
+    name: 'Trae',
+    cta: 'Add to Trae',
+    href: 'trae:extension/RipoN.jsontom-vscode',
+    registry: 'Open VSX',
+    registryUrl: 'https://open-vsx.org/extension/RipoN/jsontom-vscode',
+    iconSrc: '/images/brands/trae.svg',
+    iconBg: 'bg-surface-950',
+  },
+];
 ---
 
 <BaseLayout
-  title="Extensions & CLI — Chrome, Firefox, Edge, VS Code, Open VSX & npm — JSON TOM"
-  description="Install JSON TOM for Chrome, Firefox, Microsoft Edge, VS Code, Cursor, Windsurf, Open VSX, and your terminal via npx jsontom. 100% local, zero telemetry, MIT open source."
+  title="Extensions & CLI - Chrome, Firefox, Edge, VS Code, Antigravity, Cursor & npm - JSON TOM"
+  description="Add JSON TOM to Chrome, Firefox, Microsoft Edge, VS Code, Antigravity, Cursor, Windsurf, VSCodium, or run npx jsontom in your terminal. 100% local, zero tracking."
   canonicalPath="/extensions"
 >
   <div class="flex min-h-dvh flex-col">
     <StudioHeader currentToolName="Extensions" />
 
-    <main class="mx-auto w-full max-w-6xl flex-1 space-y-12 px-4 py-10 sm:px-6">
+    <main class="mx-auto w-full max-w-6xl flex-1 space-y-14 px-4 py-10 sm:px-6">
       <!-- Hero -->
-      <section class="space-y-6 border-b border-surface-700 pb-9">
-        <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <div class="max-w-2xl space-y-3">
-            <div class="inline-flex items-center gap-2 rounded-md border border-surface-700 bg-surface-900 px-2.5 py-1 font-mono text-[11px] text-ink-secondary">
-              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-              100% Local · Zero Telemetry · MIT Open Source
-            </div>
-            <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink-primary">
-              JSON TOM Everywhere You Work
-            </h1>
-            <p class="text-sm leading-relaxed text-ink-secondary">
-              Format raw API responses in your browser, transform JSON in place inside VS Code or Cursor, and pipe JSON in your terminal — every tool runs locally on your machine with zero network calls.
-            </p>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <a
-              href="https://github.com/RipoN4/JSONTom"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex h-9 items-center gap-2 rounded-md border border-surface-700 bg-surface-900 px-3.5 text-xs font-medium text-ink-primary hover:border-accent-border hover:bg-surface-800 transition-colors"
-            >
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
-              </svg>
-              Inspect Source on GitHub
-            </a>
-          </div>
+      <section class="flex flex-col gap-5 border-b border-surface-700 pb-8 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-2xl space-y-2.5">
+          <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink-primary">
+            Install JSON TOM Where You Code
+          </h1>
+          <p class="text-sm leading-relaxed text-ink-secondary">
+            Three native tools built from the same local engine: format raw JSON APIs in your browser, run 12 offline commands inside VS Code or AI IDEs, or pipe JSON in your terminal.
+          </p>
         </div>
 
-        <!-- 6-Platform Quick Install Grid -->
-        <div class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-          <!-- VS Code Marketplace -->
-          <a
-            href="https://marketplace.visualstudio.com/items?itemName=RipoN.jsontom-vscode"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group flex items-center gap-3.5 rounded-lg border border-surface-700 bg-surface-900 p-3.5 transition-colors hover:border-accent-border hover:bg-surface-800"
-          >
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-sky-500/30 bg-sky-500/10 text-sky-400">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 3v18l4 -2.5v-13z" />
-                <path d="M9.165 13.903l-4.165 3.597l-2 -1l4.333 -4.5m1.735 -1.802l6.932 -7.198v5l-4.795 4.141" />
-                <path d="M16 16.5l-11 -10l-2 1l13 13.5" />
-              </svg>
-            </span>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-semibold text-ink-primary group-hover:text-accent-text">VS Code Marketplace</span>
-                <span class="font-mono text-[10px] text-emerald-400">Live</span>
-              </div>
-              <p class="mt-0.5 truncate text-[11px] text-ink-muted">RipoN.jsontom-vscode · 12 local commands</p>
-            </div>
-          </a>
-
-          <!-- Open VSX Registry -->
-          <a
-            href="https://open-vsx.org/extension/RipoN/jsontom-vscode"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group flex items-center gap-3.5 rounded-lg border border-surface-700 bg-surface-900 p-3.5 transition-colors hover:border-accent-border hover:bg-surface-800"
-          >
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-violet-500/30 bg-violet-500/10 text-violet-400">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3l8 4.5v9l-8 4.5l-8 -4.5v-9z" />
-                <path d="M12 12l8 -4.5" />
-                <path d="M12 12v9" />
-                <path d="M12 12l-8 -4.5" />
-              </svg>
-            </span>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-semibold text-ink-primary group-hover:text-accent-text">Open VSX Registry</span>
-                <span class="font-mono text-[10px] text-emerald-400">Live</span>
-              </div>
-              <p class="mt-0.5 truncate text-[11px] text-ink-muted">Cursor, Windsurf, Antigravity &amp; VSCodium</p>
-            </div>
-          </a>
-
-          <!-- npm CLI -->
-          <a
-            href="https://www.npmjs.com/package/jsontom"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group flex items-center gap-3.5 rounded-lg border border-surface-700 bg-surface-900 p-3.5 transition-colors hover:border-accent-border hover:bg-surface-800"
-          >
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-rose-500/30 bg-rose-500/10 text-rose-400">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 7l5 5l-5 5" />
-                <path d="M12 19l7 0" />
-              </svg>
-            </span>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-semibold text-ink-primary group-hover:text-accent-text">npm CLI (npx jsontom)</span>
-                <span class="font-mono text-[10px] text-emerald-400">Live</span>
-              </div>
-              <p class="mt-0.5 truncate text-[11px] text-ink-muted">Zero-dependency Node.js 18+ CLI</p>
-            </div>
-          </a>
-
-          <!-- Chrome Web Store -->
-          <a
-            href="https://chromewebstore.google.com/detail/ffmmdihhgbbnhamgndoegagfhlbknnfp"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group flex items-center gap-3.5 rounded-lg border border-surface-700 bg-surface-900 p-3.5 transition-colors hover:border-accent-border hover:bg-surface-800"
-          >
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-blue-500/30 bg-blue-500/10 text-blue-400">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
-                <path d="M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
-                <path d="M12 9h8.4" />
-                <path d="M14.598 13.5l-4.2 7.275" />
-                <path d="M9.402 13.5l-4.2 -7.275" />
-              </svg>
-            </span>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-semibold text-ink-primary group-hover:text-accent-text">Chrome Web Store</span>
-                <span class="font-mono text-[10px] text-sky-400">Chrome · Brave</span>
-              </div>
-              <p class="mt-0.5 truncate text-[11px] text-ink-muted">Auto-format APIs, Tree View &amp; 8-in-1 popup</p>
-            </div>
-          </a>
-
-          <!-- Firefox Add-ons -->
-          <a
-            href="https://addons.mozilla.org/en-US/firefox/addon/jsontom/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group flex items-center gap-3.5 rounded-lg border border-surface-700 bg-surface-900 p-3.5 transition-colors hover:border-accent-border hover:bg-surface-800"
-          >
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-orange-500/30 bg-orange-500/10 text-orange-400">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
-                <path d="M3.6 9h16.8" />
-                <path d="M3.6 15h16.8" />
-                <path d="M11.5 3a17 17 0 0 0 0 18" />
-                <path d="M12.5 3a17 17 0 0 1 0 18" />
-              </svg>
-            </span>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-semibold text-ink-primary group-hover:text-accent-text">Firefox Add-ons (AMO)</span>
-                <span class="font-mono text-[10px] text-orange-400">Firefox</span>
-              </div>
-              <p class="mt-0.5 truncate text-[11px] text-ink-muted">Native Manifest V3 · Zero data collection</p>
-            </div>
-          </a>
-
-          <!-- Microsoft Edge Add-ons -->
-          <a
-            href="https://microsoftedge.microsoft.com/addons/search/JSON%20TOM"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group flex items-center gap-3.5 rounded-lg border border-surface-700 bg-surface-900 p-3.5 transition-colors hover:border-accent-border hover:bg-surface-800"
-          >
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20.978 11.372a9 9 0 1 0 -1.593 5.773" />
-                <path d="M20.978 11.372c.21 2.993 -5.034 2.413 -6.913 1.486c1.392 -1.6 .402 -4.038 -2.274 -3.851c-1.745 .122 -2.927 1.157 -2.784 3.202c.28 3.99 4.444 6.205 10.36 4.79" />
-              </svg>
-            </span>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-semibold text-ink-primary group-hover:text-accent-text">Microsoft Edge Add-ons</span>
-                <span class="font-mono text-[10px] text-emerald-400">Edge</span>
-              </div>
-              <p class="mt-0.5 truncate text-[11px] text-ink-muted">Full local JSON studio for Microsoft Edge</p>
-            </div>
-          </a>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <a href="#browser-extension" class="inline-flex min-h-9 items-center rounded-md border border-surface-700 bg-surface-900 px-3 py-1.5 text-ink-secondary hover:border-accent-border hover:text-ink-primary transition-colors">1. Browser</a>
+          <a href="#ide-extensions" class="inline-flex min-h-9 items-center rounded-md border border-surface-700 bg-surface-900 px-3 py-1.5 text-ink-secondary hover:border-accent-border hover:text-ink-primary transition-colors">2. VS Code &amp; AI IDEs</a>
+          <a href="#terminal-cli" class="inline-flex min-h-9 items-center rounded-md border border-surface-700 bg-surface-900 px-3 py-1.5 text-ink-secondary hover:border-accent-border hover:text-ink-primary transition-colors">3. CLI</a>
         </div>
       </section>
 
-      <!-- Section 1: Browser Extension Visual Showcase -->
-      <section class="space-y-6">
-        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between border-b border-surface-700 pb-4">
-          <div class="space-y-1">
-            <h2 class="text-lg font-semibold tracking-tight text-ink-primary">
-              Browser Extension — Chrome, Firefox, Edge &amp; Brave
-            </h2>
-            <p class="text-xs text-ink-secondary">
-              Everything runs offline right inside your active browser tab — zero redirects, zero tracking.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2">
+      <!-- =================================================================== -->
+      <!-- 1. BROWSER EXTENSIONS (Chrome, Firefox, Edge with Official Icons)   -->
+      <!-- =================================================================== -->
+      <section id="browser-extension" class="scroll-mt-20 space-y-6">
+        <div class="space-y-1">
+          <div class="font-mono text-xs uppercase tracking-wider text-accent-hover">01 / Browser Extension</div>
+          <h2 class="text-xl font-semibold tracking-tight text-ink-primary">
+            Add JSON TOM to Your Browser
+          </h2>
+          <p class="text-xs leading-relaxed text-ink-secondary max-w-2xl">
+            Automatically formats raw <code class="font-mono">application/json</code> API endpoints with a collapsible tree, click-to-copy JSONPath, live search, TypeScript/CSV tabs, an 8-in-1 toolbar popup, and local right-click actions.
+          </p>
+        </div>
+
+        <!-- 3 Official Browser Install Cards -->
+        <div class="grid gap-4 md:grid-cols-3">
+          <!-- Google Chrome -->
+          <div class="flex flex-col justify-between rounded-xl border border-surface-700 bg-surface-900 p-5 space-y-5">
+            <div class="flex items-start gap-4">
+              <!-- Official Chrome SVG -->
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-surface-700 bg-surface-950 p-2">
+                <img src="/images/brands/chrome.svg" alt="Google Chrome" width="32" height="32" class="h-8 w-8 object-contain" />
+              </span>
+              <div class="space-y-1">
+                <h3 class="text-sm font-semibold text-ink-primary">Google Chrome</h3>
+                <p class="text-xs leading-snug text-ink-muted">Also works on Brave, Arc, Opera &amp; Vivaldi via Chrome Web Store.</p>
+              </div>
+            </div>
             <a
               href="https://chromewebstore.google.com/detail/ffmmdihhgbbnhamgndoegagfhlbknnfp"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex h-8 items-center rounded-md border border-accent-border bg-accent px-3 text-xs font-medium text-white hover:bg-accent-hover transition-colors"
+              class="inline-flex h-9 w-full items-center justify-center gap-2 rounded-lg border border-accent-border bg-accent px-4 text-xs font-semibold text-white hover:bg-accent-hover transition-colors"
             >
-              Chrome Web Store
+              Add to Chrome
+              <span aria-hidden="true">↗</span>
             </a>
+          </div>
+
+          <!-- Microsoft Edge -->
+          <div class="flex flex-col justify-between rounded-xl border border-surface-700 bg-surface-900 p-5 space-y-5">
+            <div class="flex items-start gap-4">
+              <!-- Official Edge SVG -->
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-surface-700 bg-surface-950 p-2">
+                <img src="/images/brands/edge.svg" alt="Microsoft Edge" width="32" height="32" class="h-8 w-8 object-contain" />
+              </span>
+              <div class="space-y-1">
+                <h3 class="text-sm font-semibold text-ink-primary">Microsoft Edge</h3>
+                <p class="text-xs leading-snug text-ink-muted">Official Manifest V3 package for Microsoft Edge Add-ons.</p>
+              </div>
+            </div>
+            <a
+              href="https://microsoftedge.microsoft.com/addons/search/JSON%20TOM"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex h-9 w-full items-center justify-center gap-2 rounded-lg border border-sky-500/40 bg-sky-500/15 px-4 text-xs font-semibold text-sky-300 hover:bg-sky-500/25 transition-colors"
+            >
+              Add to Edge
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <!-- Mozilla Firefox -->
+          <div class="flex flex-col justify-between rounded-xl border border-surface-700 bg-surface-900 p-5 space-y-5">
+            <div class="flex items-start gap-4">
+              <!-- Official Firefox SVG -->
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-surface-700 bg-surface-950 p-2">
+                <img src="/images/brands/firefox.svg" alt="Mozilla Firefox" width="32" height="32" class="h-8 w-8 object-contain" />
+              </span>
+              <div class="space-y-1">
+                <h3 class="text-sm font-semibold text-ink-primary">Mozilla Firefox</h3>
+                <p class="text-xs leading-snug text-ink-muted">Native Firefox AMO add-on with zero data collection declared.</p>
+              </div>
+            </div>
             <a
               href="https://addons.mozilla.org/en-US/firefox/addon/jsontom/"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex h-8 items-center rounded-md border border-surface-700 bg-surface-900 px-3 text-xs font-medium text-ink-primary hover:border-accent-border hover:bg-surface-800 transition-colors"
+              class="inline-flex h-9 w-full items-center justify-center gap-2 rounded-lg border border-orange-500/40 bg-orange-500/15 px-4 text-xs font-semibold text-orange-300 hover:bg-orange-500/25 transition-colors"
             >
-              Firefox AMO
-            </a>
-            <a
-              href="https://github.com/RipoN4/JSONTom/tree/main/packages/extension"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex h-8 items-center rounded-md border border-surface-700 bg-surface-900 px-3 text-xs font-medium text-ink-secondary hover:border-accent-border hover:text-ink-primary transition-colors"
-            >
-              Source ↗
+              Add to Firefox
+              <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
 
         <!-- 2x2 Real Screenshot Gallery -->
-        <div class="grid gap-5 md:grid-cols-2">
+        <div class="grid gap-4 md:grid-cols-2">
           {browserScreenshots.map((shot) => (
             <figure class="overflow-hidden rounded-lg border border-surface-700 bg-surface-900">
               <div class="aspect-[16/10] w-full overflow-hidden border-b border-surface-700 bg-surface-950">
@@ -299,64 +245,100 @@ const vscodeCommandGroups = [
                   class="h-full w-full object-cover"
                 />
               </div>
-              <figcaption class="space-y-1 p-4">
+              <figcaption class="space-y-1 p-3.5">
                 <h3 class="text-xs font-semibold text-ink-primary">{shot.title}</h3>
-                <p class="text-[11px] leading-relaxed text-ink-secondary">{shot.caption}</p>
+                <p class="text-xs leading-relaxed text-ink-secondary">{shot.caption}</p>
               </figcaption>
             </figure>
           ))}
         </div>
       </section>
 
-      <!-- Section 2: VS Code & Open VSX Extension -->
-      <section class="space-y-6">
-        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between border-b border-surface-700 pb-4">
+      <!-- =================================================================== -->
+      <!-- 2. CODE EDITORS & AI IDEs (Direct Deep-Link URI Install Buttons)    -->
+      <!-- =================================================================== -->
+      <section id="ide-extensions" class="scroll-mt-20 space-y-6 border-t border-surface-700 pt-10">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div class="space-y-1">
-            <h2 class="text-lg font-semibold tracking-tight text-ink-primary">
-              VS Code &amp; Open VSX Extension
+            <div class="font-mono text-xs uppercase tracking-wider text-accent-hover">02 / Code Editors &amp; AI IDEs</div>
+            <h2 class="text-xl font-semibold tracking-tight text-ink-primary">
+              One-Click Install in VS Code &amp; AI IDEs
             </h2>
-            <p class="text-xs text-ink-secondary">
-              12 zero-dependency local commands for VS Code, Cursor, Windsurf, Antigravity, and VSCodium.
+            <p class="text-xs leading-relaxed text-ink-secondary max-w-2xl">
+              Click your editor below to open <code class="font-mono">RipoN.jsontom-vscode</code> directly inside your IDE and install all 12 local JSON commands in one click.
             </p>
           </div>
-          <div class="flex flex-wrap gap-2">
+          <div class="flex flex-wrap gap-2 text-xs">
             <a
               href="https://marketplace.visualstudio.com/items?itemName=RipoN.jsontom-vscode"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex h-8 items-center rounded-md border border-accent-border bg-accent px-3 text-xs font-medium text-white hover:bg-accent-hover transition-colors"
+              class="inline-flex h-8 items-center rounded-md border border-surface-700 bg-surface-900 px-3 text-ink-secondary hover:border-accent-border hover:text-ink-primary transition-colors"
             >
-              Install on VS Code Marketplace
+              VS Code Marketplace ↗
             </a>
             <a
               href="https://open-vsx.org/extension/RipoN/jsontom-vscode"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex h-8 items-center rounded-md border border-surface-700 bg-surface-900 px-3 text-xs font-medium text-ink-primary hover:border-accent-border hover:bg-surface-800 transition-colors"
+              class="inline-flex h-8 items-center rounded-md border border-surface-700 bg-surface-900 px-3 text-ink-secondary hover:border-accent-border hover:text-ink-primary transition-colors"
             >
-              Install on Open VSX
+              Open VSX Registry ↗
             </a>
           </div>
         </div>
 
-        <!-- Quick Terminal Install Strip -->
+        <!-- 6 Direct IDE Deep-Link Cards -->
+        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {aiIdes.map((ide) => (
+            <div class="flex flex-col justify-between rounded-xl border border-surface-700 bg-surface-900 p-4 space-y-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-surface-700 p-2 ${ide.iconBg}`}>
+                    <img src={ide.iconSrc} alt={ide.name} width="24" height="24" class="h-6 w-6 object-contain" />
+                  </span>
+                  <div>
+                    <h3 class="text-sm font-semibold text-ink-primary">{ide.name}</h3>
+                    <a
+                      href={ide.registryUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-mono text-xs text-ink-muted hover:text-accent-text transition-colors"
+                    >
+                      via {ide.registry} ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <a
+                href={ide.href}
+                class="inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-md border border-surface-700 bg-surface-850 px-3 py-2 text-xs font-medium text-ink-primary hover:border-accent-border hover:bg-accent hover:text-white transition-colors"
+              >
+                {ide.cta}
+              </a>
+            </div>
+          ))}
+        </div>
+
+        <!-- Quick CLI Install Fallback -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-lg border border-surface-700 bg-surface-900 px-4 py-3">
-          <span class="text-xs text-ink-secondary">Quick install from terminal:</span>
+          <span class="text-xs text-ink-secondary">Or install via terminal in any VS Code-compatible IDE:</span>
           <code class="font-mono text-xs text-accent-text select-all">code --install-extension RipoN.jsontom-vscode</code>
         </div>
 
-        <!-- 12 Local Commands Grid -->
+        <!-- 12 Local Commands Breakdown -->
         <div class="grid gap-4 md:grid-cols-3">
           {vscodeCommandGroups.map((col) => (
             <div class="rounded-lg border border-surface-700 bg-surface-900 p-4 space-y-3">
-              <h3 class="border-b border-surface-700 pb-2 text-[11px] font-semibold uppercase tracking-wider text-ink-primary">
+              <h3 class="border-b border-surface-700 pb-2 text-xs font-semibold uppercase tracking-wider text-ink-primary">
                 {col.group}
               </h3>
               <ul class="space-y-2.5">
                 {col.items.map((item) => (
                   <li class="space-y-0.5">
                     <div class="text-xs font-medium text-ink-primary">{item.cmd}</div>
-                    <p class="text-[11px] leading-snug text-ink-muted">{item.desc}</p>
+                    <p class="text-xs leading-snug text-ink-muted">{item.desc}</p>
                   </li>
                 ))}
               </ul>
@@ -365,15 +347,18 @@ const vscodeCommandGroups = [
         </div>
       </section>
 
-      <!-- Section 3: Zero-Dependency CLI -->
-      <section class="rounded-lg border border-surface-700 bg-surface-900 p-5 sm:p-6 space-y-5">
-        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <!-- =================================================================== -->
+      <!-- 3. TERMINAL CLI (npx jsontom on npm)                                -->
+      <!-- =================================================================== -->
+      <section id="terminal-cli" class="scroll-mt-20 space-y-5 border-t border-surface-700 pt-10">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div class="space-y-1">
-            <h2 class="text-base font-semibold text-ink-primary">
-              Command-Line Tool (<code class="font-mono text-accent-text">npx jsontom</code>)
+            <div class="font-mono text-xs uppercase tracking-wider text-accent-hover">03 / Terminal CLI</div>
+            <h2 class="text-xl font-semibold tracking-tight text-ink-primary">
+              Zero-Dependency CLI (<code class="font-mono text-accent-text">npx jsontom</code>)
             </h2>
             <p class="text-xs text-ink-secondary">
-              Pipe JSON directly from <code class="font-mono">curl</code>, log files, or CI scripts with zero dependencies on Node.js 18+.
+              Pipe JSON from <code class="font-mono">curl</code>, log files, or CI pipelines on Node.js 18+ without installing anything globally.
             </p>
           </div>
           <div class="flex flex-wrap gap-2">
@@ -381,54 +366,44 @@ const vscodeCommandGroups = [
               href="https://www.npmjs.com/package/jsontom"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex h-8 items-center rounded-md border border-accent-border bg-accent px-3 text-xs font-medium text-white hover:bg-accent-hover transition-colors"
+              class="inline-flex h-8 items-center gap-2 rounded-md border border-rose-500/40 bg-rose-500/15 px-3 text-xs font-semibold text-rose-300 hover:bg-rose-500/25 transition-colors"
             >
+              <img src="/images/brands/npm.svg" alt="npm" width="14" height="14" class="h-3.5 w-3.5 object-contain" />
               View on npm ↗
             </a>
             <a
               href="/cli"
-              class="inline-flex h-8 items-center rounded-md border border-surface-700 bg-surface-850 px-3 text-xs font-medium text-ink-primary hover:border-accent-border transition-colors"
+              class="inline-flex h-8 items-center rounded-md border border-surface-700 bg-surface-900 px-3 text-xs font-medium text-ink-primary hover:border-accent-border transition-colors"
             >
               Full CLI Reference →
             </a>
           </div>
         </div>
 
-        <div class="grid gap-3 md:grid-cols-3 font-mono text-[11px]">
-          <div class="rounded-md border border-surface-700 bg-surface-950 p-3 space-y-1">
-            <div class="text-[10px] uppercase tracking-wider text-ink-muted">Format &amp; Sort Keys</div>
-            <div class="text-ink-primary overflow-x-auto">curl -s api.github.com | npx jsontom format --sort</div>
+        <div class="overflow-hidden rounded-xl border border-surface-700 bg-surface-950 font-mono text-xs">
+          <div class="flex items-center justify-between border-b border-surface-700 bg-surface-900 px-4 py-2 text-xs text-ink-muted">
+            <div class="flex items-center gap-1.5">
+              <span class="h-2.5 w-2.5 rounded-full bg-surface-700"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-surface-700"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-surface-700"></span>
+              <span class="ml-2">jsontom@1.0.0 · Node.js 18+</span>
+            </div>
+            <span>0 dependencies</span>
           </div>
-          <div class="rounded-md border border-surface-700 bg-surface-950 p-3 space-y-1">
-            <div class="text-[10px] uppercase tracking-wider text-ink-muted">Generate TypeScript</div>
-            <div class="text-ink-primary overflow-x-auto">npx jsontom to-ts response.json &gt; types.ts</div>
+          <div class="grid gap-4 p-4 md:grid-cols-3 text-xs">
+            <div class="space-y-1.5">
+              <div class="text-xs uppercase tracking-wider text-ink-muted"># Format &amp; sort keys from API</div>
+              <div class="text-ink-primary select-all overflow-x-auto"><span class="text-emerald-400">$</span> curl -s api.github.com | npx jsontom format --sort</div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="text-xs uppercase tracking-wider text-ink-muted"># Generate TypeScript interfaces</div>
+              <div class="text-ink-primary select-all overflow-x-auto"><span class="text-emerald-400">$</span> npx jsontom to-ts response.json &gt; types.ts</div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="text-xs uppercase tracking-wider text-ink-muted"># Redact secrets &amp; PII locally</div>
+              <div class="text-ink-primary select-all overflow-x-auto"><span class="text-emerald-400">$</span> npx jsontom redact prod-log.json</div>
+            </div>
           </div>
-          <div class="rounded-md border border-surface-700 bg-surface-950 p-3 space-y-1">
-            <div class="text-[10px] uppercase tracking-wider text-ink-muted">Redact Secrets &amp; PII</div>
-            <div class="text-ink-primary overflow-x-auto">npx jsontom redact prod-log.json</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Privacy & Open Source Guarantees -->
-      <section class="grid gap-4 sm:grid-cols-3">
-        <div class="rounded-lg border border-surface-700 bg-surface-900 p-4 space-y-1.5">
-          <h3 class="text-xs font-semibold text-ink-primary">100% Local Processing</h3>
-          <p class="text-[11px] leading-relaxed text-ink-secondary">
-            Every browser, editor, and CLI operation executes locally on your device. No payloads ever leave your machine.
-          </p>
-        </div>
-        <div class="rounded-lg border border-surface-700 bg-surface-900 p-4 space-y-1.5">
-          <h3 class="text-xs font-semibold text-ink-primary">Minimal Permissions</h3>
-          <p class="text-[11px] leading-relaxed text-ink-secondary">
-            No remote code, no analytics, no account required. Read our full <a href="/privacy" class="text-accent-hover hover:underline">Privacy Policy</a>.
-          </p>
-        </div>
-        <div class="rounded-lg border border-surface-700 bg-surface-900 p-4 space-y-1.5">
-          <h3 class="text-xs font-semibold text-ink-primary">MIT Open Source</h3>
-          <p class="text-[11px] leading-relaxed text-ink-secondary">
-            Audit every line of code across the web app, extensions, and CLI on <a href="https://github.com/RipoN4/JSONTom" target="_blank" rel="noopener noreferrer" class="text-accent-hover hover:underline">GitHub</a>.
-          </p>
         </div>
       </section>
     </main>

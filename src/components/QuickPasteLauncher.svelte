@@ -96,14 +96,14 @@
     <div class="flex items-center gap-2 text-xs font-medium text-ink-secondary">
       <Sparkles class="h-3.5 w-3.5 text-accent-hover" />
       <span>Smart Quick-Paste</span>
-      <span class="hidden sm:inline font-mono text-[11px] text-ink-muted">
-        — paste JSON, broken JSON, YAML, or CSV to launch the right tool
+      <span class="hidden sm:inline font-mono text-xs text-ink-muted">
+        - paste JSON, broken JSON, YAML, or CSV to launch the right tool
       </span>
     </div>
     <button
       type="button"
       onclick={pasteFromClipboard}
-      class="inline-flex items-center gap-1.5 rounded-md border border-surface-700 bg-surface-850 px-2.5 py-1 text-[11px] font-medium text-ink-secondary hover:border-accent-border hover:text-ink-primary transition-colors cursor-pointer"
+      class="inline-flex items-center gap-1.5 rounded-md border border-surface-700 bg-surface-850 px-2.5 py-1 text-xs font-medium text-ink-secondary hover:border-accent-border hover:text-ink-primary transition-colors cursor-pointer"
     >
       <ClipboardPaste class="h-3 w-3" />
       <span>Paste</span>
@@ -120,7 +120,7 @@
   {#if detection}
     <div class="flex flex-wrap items-center justify-between gap-2 border-t border-surface-700 bg-surface-900 px-3.5 py-2">
       <span
-        class="inline-flex items-center rounded px-2 py-0.5 font-mono text-[11px] {detection.tone === 'ok'
+        class="inline-flex items-center rounded px-2 py-0.5 font-mono text-xs {detection.tone === 'ok'
           ? 'pill-ok'
           : detection.tone === 'warn'
             ? 'pill-warn'

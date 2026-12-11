@@ -119,25 +119,25 @@
   {#snippet controls()}
     {#if mode === 'stringify'}
       <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 p-0.5 text-xs">
-        <button type="button" onclick={() => setReverse(false)} class="h-7 rounded px-2.5 font-mono text-[11px] cursor-pointer {!reverse ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">Stringify</button>
-        <button type="button" onclick={() => setReverse(true)} class="h-7 rounded px-2.5 font-mono text-[11px] cursor-pointer {reverse ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">Parse</button>
+        <button type="button" onclick={() => setReverse(false)} class="h-7 rounded px-2.5 font-mono text-xs cursor-pointer {!reverse ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">Stringify</button>
+        <button type="button" onclick={() => setReverse(true)} class="h-7 rounded px-2.5 font-mono text-xs cursor-pointer {reverse ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">Parse</button>
       </div>
     {:else if mode === 'sorter'}
       <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 p-0.5 text-xs">
-        <button type="button" onclick={() => (sortOrder = 'asc')} class="h-7 rounded px-2 font-mono text-[11px] cursor-pointer {sortOrder === 'asc' ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">A–Z</button>
-        <button type="button" onclick={() => (sortOrder = 'desc')} class="h-7 rounded px-2 font-mono text-[11px] cursor-pointer {sortOrder === 'desc' ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">Z–A</button>
+        <button type="button" onclick={() => (sortOrder = 'asc')} class="h-7 rounded px-2 font-mono text-xs cursor-pointer {sortOrder === 'asc' ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">A–Z</button>
+        <button type="button" onclick={() => (sortOrder = 'desc')} class="h-7 rounded px-2 font-mono text-xs cursor-pointer {sortOrder === 'desc' ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">Z–A</button>
       </div>
       <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 px-2 h-8 gap-1.5">
-        <span class="font-mono text-[10px] uppercase text-ink-muted">Pin First</span>
+        <span class="font-mono text-xs uppercase text-ink-muted">Pin First</span>
         <input bind:value={priorityKeys} type="text" placeholder="id, name" class="w-28 bg-transparent font-mono text-xs text-ink-primary focus:outline-none" />
       </div>
     {:else if mode === 'flatten'}
       <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 p-0.5 text-xs">
-        <button type="button" onclick={() => setReverse(false)} class="h-7 rounded px-2.5 font-mono text-[11px] cursor-pointer {!reverse ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">Flatten</button>
-        <button type="button" onclick={() => setReverse(true)} class="h-7 rounded px-2.5 font-mono text-[11px] cursor-pointer {reverse ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">Unflatten</button>
+        <button type="button" onclick={() => setReverse(false)} class="h-7 rounded px-2.5 font-mono text-xs cursor-pointer {!reverse ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">Flatten</button>
+        <button type="button" onclick={() => setReverse(true)} class="h-7 rounded px-2.5 font-mono text-xs cursor-pointer {reverse ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">Unflatten</button>
       </div>
       <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 px-2 h-8 gap-1.5">
-        <span class="font-mono text-[10px] uppercase text-ink-muted">Sep</span>
+        <span class="font-mono text-xs uppercase text-ink-muted">Sep</span>
         <input bind:value={flattenDelim} type="text" class="w-8 bg-transparent font-mono text-xs text-center text-ink-primary focus:outline-none" />
       </div>
     {:else if mode === 'redactor'}
@@ -154,7 +154,7 @@
         <span>Strip ""</span>
       </label>
       <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 px-2 h-8 gap-1.5">
-        <span class="font-mono text-[10px] uppercase text-ink-muted">Extra Keys</span>
+        <span class="font-mono text-xs uppercase text-ink-muted">Extra Keys</span>
         <input bind:value={customRedactKeys} type="text" placeholder="dob, ip" class="w-20 bg-transparent font-mono text-xs text-ink-primary focus:outline-none" />
       </div>
     {:else if mode === 'case'}
@@ -166,16 +166,16 @@
           { id: 'kebab' as const, label: 'kebab-case' },
           { id: 'screaming' as const, label: 'UPPER_SNAKE' },
         ]) as opt}
-          <button type="button" onclick={() => (caseMode = opt.id)} class="h-7 rounded px-2 font-mono text-[11px] cursor-pointer {caseMode === opt.id ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">{opt.label}</button>
+          <button type="button" onclick={() => (caseMode = opt.id)} class="h-7 rounded px-2 font-mono text-xs cursor-pointer {caseMode === opt.id ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">{opt.label}</button>
         {/each}
       </div>
     {:else if mode === 'schema-gen'}
       <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 p-0.5 text-xs">
-        <button type="button" onclick={() => (schemaDraft = '2020-12')} class="h-7 rounded px-2 font-mono text-[11px] cursor-pointer {schemaDraft === '2020-12' ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">2020-12</button>
-        <button type="button" onclick={() => (schemaDraft = 'draft-07')} class="h-7 rounded px-2 font-mono text-[11px] cursor-pointer {schemaDraft === 'draft-07' ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">Draft-07</button>
+        <button type="button" onclick={() => (schemaDraft = '2020-12')} class="h-7 rounded px-2 font-mono text-xs cursor-pointer {schemaDraft === '2020-12' ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">2020-12</button>
+        <button type="button" onclick={() => (schemaDraft = 'draft-07')} class="h-7 rounded px-2 font-mono text-xs cursor-pointer {schemaDraft === 'draft-07' ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">Draft-07</button>
       </div>
       <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 px-2 h-8 gap-1.5">
-        <span class="font-mono text-[10px] uppercase text-ink-muted">Title</span>
+        <span class="font-mono text-xs uppercase text-ink-muted">Title</span>
         <input bind:value={schemaTitle} type="text" class="w-20 bg-transparent font-mono text-xs text-ink-primary focus:outline-none" />
       </div>
       <label class="inline-flex items-center gap-1.5 rounded-md border border-surface-700 bg-surface-850 px-2 h-8 text-xs text-ink-secondary cursor-pointer">
@@ -185,7 +185,7 @@
     {:else if mode === 'curl'}
       <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 p-0.5 text-xs">
         {#each (['curl', 'fetch', 'python'] as const) as t}
-          <button type="button" onclick={() => (httpTarget = t)} class="h-7 rounded px-2.5 font-mono text-[11px] cursor-pointer {httpTarget === t ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">{t}</button>
+          <button type="button" onclick={() => (httpTarget = t)} class="h-7 rounded px-2.5 font-mono text-xs cursor-pointer {httpTarget === t ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">{t}</button>
         {/each}
       </div>
       <select bind:value={httpMethod} class="h-8 rounded-md border border-surface-700 bg-surface-850 px-2 font-mono text-xs text-ink-primary focus:outline-none">

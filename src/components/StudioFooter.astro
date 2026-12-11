@@ -1,13 +1,56 @@
 ---
 const year = new Date().getFullYear();
+
+const footerColumns = [
+  {
+    title: 'Format & Inspect',
+    links: [
+      { href: '/json-formatter', label: 'JSON Formatter' },
+      { href: '/json-validator', label: 'JSON Validator' },
+      { href: '/json-fixer', label: 'Broken JSON Fixer' },
+      { href: '/json-diff', label: 'JSON Diff & Compare' },
+      { href: '/json-tree-viewer', label: 'JSON Tree Viewer' },
+    ],
+  },
+  {
+    title: 'Convert & Codegen',
+    links: [
+      { href: '/json-to-csv', label: 'JSON to CSV' },
+      { href: '/json-to-yaml', label: 'JSON to YAML' },
+      { href: '/json-to-typescript', label: 'JSON to TypeScript' },
+      { href: '/json-to-excel', label: 'JSON to Excel' },
+      { href: '/json-to-sql', label: 'JSON to SQL' },
+    ],
+  },
+  {
+    title: 'Guides & Docs',
+    links: [
+      { href: '/docs', label: 'Documentation' },
+      { href: '/cheatsheet/jsonpath', label: 'JSONPath Cheatsheet' },
+      { href: '/cheatsheet/jq', label: 'jq Filter Cheatsheet' },
+      { href: '/cheatsheet/json-errors', label: 'JSON Syntax Errors' },
+      { href: '/cheatsheet/json-vs-yaml-vs-toml', label: 'JSON vs YAML vs TOML' },
+    ],
+  },
+  {
+    title: 'Project',
+    links: [
+      { href: '/extensions', label: 'Extensions' },
+      { href: '/cli', label: 'CLI (npx jsontom)' },
+      { href: '/changelog', label: 'Changelog' },
+      { href: '/about', label: 'About JSON TOM' },
+      { href: '/privacy', label: 'Privacy Policy' },
+    ],
+  },
+];
 ---
 
 <footer class="border-t border-surface-700 bg-surface-900 text-xs text-ink-secondary">
-  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <div class="grid gap-10 lg:grid-cols-12">
       <!-- Brand Column -->
-      <div class="space-y-3">
-        <a href="/" class="inline-flex items-center gap-2 group">
+      <div class="space-y-4 lg:col-span-4 lg:pr-6">
+        <a href="/" class="inline-flex min-h-9 items-center gap-2 group">
           <span class="flex h-7 w-7 items-center justify-center rounded-md border border-surface-700 bg-surface-850 group-hover:border-accent-border transition-colors">
             <svg class="h-4.5 w-4.5" viewBox="0 0 512 512" fill="none">
               <path fill="currentColor" class="text-ink-primary" d="M204 114 H194 C150 114 134 134 134 174 V212 C134 232 124 238 104 238 H98 V274 H104 C124 274 134 280 134 300 V338 C134 378 150 398 194 398 H204 V362 H196 C176 362 170 354 170 332 V298 C170 274 158 262 140 256 C158 250 170 238 170 214 V180 C170 158 176 150 196 150 H204 Z"/>
@@ -20,69 +63,80 @@ const year = new Date().getFullYear();
             JSON<span class="text-accent-hover">TOM</span>
           </span>
         </a>
-        <p class="leading-relaxed text-ink-muted">
-          70 fast, 100% client-side JSON micro-tools. Zero server uploads, zero tracking, offline PWA ready.
+
+        <p class="max-w-xs leading-relaxed text-ink-secondary">
+          70 fast JSON tools that run locally in your browser. No server uploads, no accounts, and works offline.
         </p>
-        <div class="flex items-center gap-3 pt-1">
+
+        <div class="flex flex-wrap items-center gap-2">
           <a
             href="https://github.com/RipoN4/JSONTom"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 rounded-md border border-surface-700 bg-surface-850 px-2.5 py-1 text-[11px] font-medium text-ink-secondary hover:border-accent-border hover:text-ink-primary transition-colors"
+            class="inline-flex min-h-9 items-center rounded-md border border-surface-700 bg-surface-850 px-3 py-1.5 text-xs font-medium text-ink-primary hover:border-accent-border transition-colors"
           >
-            GitHub ↗
+            GitHub
           </a>
           <a
-            href="/llms.txt"
-            class="inline-flex items-center gap-1 rounded-md border border-surface-700 bg-surface-850 px-2.5 py-1 font-mono text-[11px] text-ink-muted hover:border-accent-border hover:text-ink-primary transition-colors"
+            href="https://www.npmjs.com/package/jsontom"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-9 items-center rounded-md border border-surface-700 bg-surface-850 px-3 py-1.5 text-xs font-medium text-ink-primary hover:border-accent-border transition-colors"
           >
-            llms.txt
+            npm
+          </a>
+          <a
+            href="https://marketplace.visualstudio.com/items?itemName=RipoN.jsontom-vscode"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-9 items-center rounded-md border border-surface-700 bg-surface-850 px-3 py-1.5 text-xs font-medium text-ink-primary hover:border-accent-border transition-colors"
+          >
+            VS Code
+          </a>
+          <a
+            href="https://open-vsx.org/extension/RipoN/jsontom-vscode"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-9 items-center rounded-md border border-surface-700 bg-surface-850 px-3 py-1.5 text-xs font-medium text-ink-primary hover:border-accent-border transition-colors"
+          >
+            Open VSX
           </a>
         </div>
       </div>
 
-      <!-- Popular Tools -->
-      <div class="space-y-2.5">
-        <h3 class="text-[11px] font-semibold uppercase tracking-wider text-ink-primary">Core Tools</h3>
-        <ul class="space-y-1.5">
-          <li><a href="/json-formatter" class="hover:text-ink-primary transition-colors">JSON Formatter &amp; Beautifier</a></li>
-          <li><a href="/json-validator" class="hover:text-ink-primary transition-colors">JSON Validator &amp; Linter</a></li>
-          <li><a href="/json-fixer" class="hover:text-ink-primary transition-colors">Broken JSON Auto-Fixer</a></li>
-          <li><a href="/json-diff" class="hover:text-ink-primary transition-colors">JSON Diff &amp; Compare</a></li>
-          <li><a href="/json-tree-viewer" class="hover:text-ink-primary transition-colors">Interactive JSON Tree Viewer</a></li>
-          <li><a href="/json-to-typescript" class="hover:text-ink-primary transition-colors">JSON to TypeScript</a></li>
-        </ul>
-      </div>
-
-      <!-- Ecosystem & Resources -->
-      <div class="space-y-2.5">
-        <h3 class="text-[11px] font-semibold uppercase tracking-wider text-ink-primary">Ecosystem</h3>
-        <ul class="space-y-1.5">
-          <li><a href="/" class="hover:text-ink-primary transition-colors">All 70 JSON Tools</a></li>
-          <li><a href="/docs" class="hover:text-ink-primary transition-colors">Documentation</a></li>
-          <li><a href="/extensions" class="hover:text-ink-primary transition-colors">Browser &amp; VS Code Extensions</a></li>
-          <li><a href="/cli" class="hover:text-ink-primary transition-colors">CLI (`npx jsontom`)</a></li>
-          <li><a href="/changelog" class="hover:text-ink-primary transition-colors">Changelog</a></li>
-        </ul>
-      </div>
-
-      <!-- Guides & Legal -->
-      <div class="space-y-2.5">
-        <h3 class="text-[11px] font-semibold uppercase tracking-wider text-ink-primary">Guides &amp; Legal</h3>
-        <ul class="space-y-1.5">
-          <li><a href="/cheatsheet/jsonpath" class="hover:text-ink-primary transition-colors">JSONPath Cheatsheet</a></li>
-          <li><a href="/cheatsheet/jq" class="hover:text-ink-primary transition-colors">jq Filter Cheatsheet</a></li>
-          <li><a href="/cheatsheet/json-errors" class="hover:text-ink-primary transition-colors">JSON Syntax Errors Guide</a></li>
-          <li><a href="/cheatsheet/json-vs-yaml-vs-toml" class="hover:text-ink-primary transition-colors">JSON vs YAML vs TOML</a></li>
-          <li><a href="/about" class="hover:text-ink-primary transition-colors">About JSON TOM</a></li>
-          <li><a href="/privacy" class="hover:text-ink-primary transition-colors">Privacy Policy</a></li>
-        </ul>
-      </div>
+      <!-- 4 Balanced Navigation Columns -->
+      <nav aria-label="Footer navigation" class="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">
+        {footerColumns.map((col) => (
+          <div class="space-y-2.5">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-ink-primary">
+              {col.title}
+            </h3>
+            <ul class="space-y-1">
+              {col.links.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    class="inline-flex min-h-8 items-center py-1 text-ink-secondary hover:text-ink-primary transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
     </div>
 
-    <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-surface-700 pt-5 text-[11px] text-ink-muted">
-      <span class="font-mono">© {year} JSON TOM · 100% Local In-Browser Processing</span>
-      <span class="font-mono">MIT Licensed · Hosted on Cloudflare Workers</span>
+    <!-- Bottom Legal & Technical Strip -->
+    <div class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-surface-700 pt-6 text-xs text-ink-muted">
+      <span>© {year} JSON TOM - Local in-browser JSON workbench.</span>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="/" class="inline-flex min-h-8 items-center hover:text-ink-primary transition-colors">All 70 Tools</a>
+        <a href="/sitemap-index.xml" class="inline-flex min-h-8 items-center hover:text-ink-primary transition-colors">Sitemap</a>
+        <a href="/llms.txt" class="inline-flex min-h-8 items-center font-mono hover:text-ink-primary transition-colors">llms.txt</a>
+        <span>MIT License</span>
+      </div>
     </div>
   </div>
 </footer>

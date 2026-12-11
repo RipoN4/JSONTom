@@ -88,7 +88,7 @@
 >
   {#snippet controls()}
     <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 px-2 h-8 gap-1.5">
-      <span class="font-mono text-[10px] uppercase text-ink-muted">Root</span>
+      <span class="font-mono text-xs uppercase text-ink-muted">Root</span>
       <input bind:value={rootName} type="text" class="w-24 bg-transparent font-mono text-xs text-ink-primary focus:outline-none" />
     </div>
 
@@ -98,7 +98,7 @@
           <button
             type="button"
             onclick={() => (schemaLib = l)}
-            class="h-7 rounded px-2.5 font-mono text-[11px] capitalize cursor-pointer {schemaLib === l
+            class="h-7 rounded px-2.5 font-mono text-xs capitalize cursor-pointer {schemaLib === l
               ? 'bg-accent-soft text-accent-text border border-accent-border'
               : 'text-ink-secondary border border-transparent'}"
           >
@@ -121,7 +121,7 @@
         <button
           type="button"
           onclick={() => (pyStyle = 'pydantic')}
-          class="h-7 rounded px-2.5 font-mono text-[11px] cursor-pointer {pyStyle === 'pydantic'
+          class="h-7 rounded px-2.5 font-mono text-xs cursor-pointer {pyStyle === 'pydantic'
             ? 'bg-accent-soft text-accent-text border border-accent-border'
             : 'text-ink-secondary border border-transparent'}"
         >
@@ -130,7 +130,7 @@
         <button
           type="button"
           onclick={() => (pyStyle = 'dataclass')}
-          class="h-7 rounded px-2.5 font-mono text-[11px] cursor-pointer {pyStyle === 'dataclass'
+          class="h-7 rounded px-2.5 font-mono text-xs cursor-pointer {pyStyle === 'dataclass'
             ? 'bg-accent-soft text-accent-text border border-accent-border'
             : 'text-ink-secondary border border-transparent'}"
         >
@@ -147,7 +147,7 @@
           <button
             type="button"
             onclick={() => (jvmLang = l.id)}
-            class="h-7 rounded px-2.5 font-mono text-[11px] cursor-pointer {jvmLang === l.id
+            class="h-7 rounded px-2.5 font-mono text-xs cursor-pointer {jvmLang === l.id
               ? 'bg-accent-soft text-accent-text border border-accent-border'
               : 'text-ink-secondary border border-transparent'}"
           >
@@ -160,7 +160,7 @@
         <button
           type="button"
           onclick={() => (gqlKind = 'type')}
-          class="h-7 rounded px-2.5 font-mono text-[11px] cursor-pointer {gqlKind === 'type'
+          class="h-7 rounded px-2.5 font-mono text-xs cursor-pointer {gqlKind === 'type'
             ? 'bg-accent-soft text-accent-text border border-accent-border'
             : 'text-ink-secondary border border-transparent'}"
         >
@@ -169,7 +169,7 @@
         <button
           type="button"
           onclick={() => (gqlKind = 'input')}
-          class="h-7 rounded px-2.5 font-mono text-[11px] cursor-pointer {gqlKind === 'input'
+          class="h-7 rounded px-2.5 font-mono text-xs cursor-pointer {gqlKind === 'input'
             ? 'bg-accent-soft text-accent-text border border-accent-border'
             : 'text-ink-secondary border border-transparent'}"
         >
@@ -182,7 +182,7 @@
       </label>
     {:else if mode === 'protobuf'}
       <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 px-2 h-8 gap-1.5">
-        <span class="font-mono text-[10px] uppercase text-ink-muted">Pkg</span>
+        <span class="font-mono text-xs uppercase text-ink-muted">Pkg</span>
         <input bind:value={protoPkg} type="text" class="w-20 bg-transparent font-mono text-xs text-ink-primary focus:outline-none" />
       </div>
     {/if}

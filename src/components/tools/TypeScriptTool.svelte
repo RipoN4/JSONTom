@@ -44,7 +44,7 @@
 >
   {#snippet controls()}
     <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 px-2 h-8 gap-1.5">
-      <span class="font-mono text-[10px] uppercase text-ink-muted">Root</span>
+      <span class="font-mono text-xs uppercase text-ink-muted">Root</span>
       <input
         bind:value={rootName}
         type="text"
@@ -57,7 +57,7 @@
       <button
         type="button"
         onclick={() => (style = 'interface')}
-        class="h-7 rounded px-2.5 font-mono text-[11px] cursor-pointer {style === 'interface'
+        class="h-7 rounded px-2.5 font-mono text-xs cursor-pointer {style === 'interface'
           ? 'bg-accent-soft text-accent-text border border-accent-border'
           : 'text-ink-secondary border border-transparent'}"
       >
@@ -66,7 +66,7 @@
       <button
         type="button"
         onclick={() => (style = 'type')}
-        class="h-7 rounded px-2.5 font-mono text-[11px] cursor-pointer {style === 'type'
+        class="h-7 rounded px-2.5 font-mono text-xs cursor-pointer {style === 'type'
           ? 'bg-accent-soft text-accent-text border border-accent-border'
           : 'text-ink-secondary border border-transparent'}"
       >

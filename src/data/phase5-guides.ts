@@ -8,7 +8,7 @@ export interface Phase5Meta {
 
 export const PHASE5_GUIDES: Record<string, Phase5Meta> = {
   'json-deduplicate': {
-    seoTitle: 'JSON Array Deduplicator — Remove Duplicate Objects by Key or Value',
+    seoTitle: 'JSON Array Deduplicator - Remove Duplicate Objects by Key or Value',
     seoDescription: 'Remove duplicate items from a JSON array by deep equality or any key (id, email), keeping the first or last occurrence locally.',
     guide: {
       summary: 'Remove duplicate records from any JSON array using deep object comparison (ignoring key order) or by deduplicating on a specific field such as email, id, or nested user.id. Choose Keep First or Keep Last and toggle case-insensitive matching.',
@@ -25,7 +25,7 @@ export const PHASE5_GUIDES: Record<string, Phase5Meta> = {
     },
   },
   'json-group-by': {
-    seoTitle: 'JSON Group By & Pivot Aggregator — Count, Sum, Avg, Min & Max',
+    seoTitle: 'JSON Group By & Pivot Aggregator - Count, Sum, Avg, Min & Max',
     seoDescription: 'Group JSON arrays by any key and compute count, sum, average, min, and max aggregations locally in your browser.',
     guide: {
       summary: 'Group any JSON array of objects by a chosen key (like region, status, or category) and optionally aggregate any numeric field (like mrr, latencyMs, or price) to calculate count, sum, avg, min, and max.',
@@ -42,7 +42,7 @@ export const PHASE5_GUIDES: Record<string, Phase5Meta> = {
     },
   },
   'json-splitter': {
-    seoTitle: 'JSON Array Splitter & Chunker — Split Large JSON Into Batches',
+    seoTitle: 'JSON Array Splitter & Chunker - Split Large JSON Into Batches',
     seoDescription: 'Split large JSON arrays into fixed-size chunks or N equal batches for API bulk upload limits locally in your browser.',
     guide: {
       summary: 'Split a large JSON array into smaller batch files either by fixed items per chunk (e.g. 500 records per request for Elasticsearch, Algolia, or DynamoDB bulk limits) or into an exact number of equal chunks.',
@@ -54,12 +54,12 @@ export const PHASE5_GUIDES: Record<string, Phase5Meta> = {
         { title: 'Instant Chunk Preview & Download', detail: 'Click any Chunk tab to inspect, copy, or download that exact batch as chunk-N.json.' },
       ],
       faqs: [
-        { question: 'Does splitting modify any record values?', answer: 'No—every record is preserved identically; only the outer array is sliced into sequential chunks.' },
+        { question: 'Does splitting modify any record values?', answer: 'No-every record is preserved identically; only the outer array is sliced into sequential chunks.' },
       ],
     },
   },
   'json-sampler': {
-    seoTitle: 'JSON Random Sampler — Extract Random Subset From JSON Arrays',
+    seoTitle: 'JSON Random Sampler - Extract Random Subset From JSON Arrays',
     seoDescription: 'Pick N random records or a percentage subset from a JSON array using unbiased Fisher-Yates shuffling locally in your browser.',
     guide: {
       summary: 'Pull an unbiased random sample (by exact count or percentage) from any JSON array using Fisher-Yates shuffling. Optionally preserve original array ordering and reshuffle in one click.',
@@ -79,7 +79,7 @@ export const PHASE5_GUIDES: Record<string, Phase5Meta> = {
     seoTitle: 'MongoDB Extended JSON (EJSON) Cleaner & Converter',
     seoDescription: 'Convert MongoDB Extended JSON ($oid, $date, $numberLong, $numberDecimal) into clean standard JSON and back locally.',
     guide: {
-      summary: 'Clean MongoDB Compass, mongoexport, and Atlas Extended JSON (wrapping values in $oid, $date, $numberLong, $numberInt, $numberDecimal, and $uuid) into clean, standard JSON—or convert standard JSON back into MongoDB EJSON.',
+      summary: 'Clean MongoDB Compass, mongoexport, and Atlas Extended JSON (wrapping values in $oid, $date, $numberLong, $numberInt, $numberDecimal, and $uuid) into clean, standard JSON-or convert standard JSON back into MongoDB EJSON.',
       whenToUse: [
         'Cleaning mongoexport dumps before importing them into PostgreSQL, TypeScript, or CSV.',
         'Removing verbose {"$oid": "..."} and {"$date": {"$numberLong": "..."}} wrappers from MongoDB API logs.',
@@ -110,7 +110,7 @@ export const PHASE5_GUIDES: Record<string, Phase5Meta> = {
     },
   },
   'json-to-ini': {
-    seoTitle: 'JSON to INI & INI to JSON Converter — Config File Tool',
+    seoTitle: 'JSON to INI & INI to JSON Converter - Config File Tool',
     seoDescription: 'Convert JSON objects to .ini configuration files with [section] headers and parse .ini files back into typed JSON locally.',
     guide: {
       summary: 'Bidirectional converter between JSON objects and .ini configuration files (php.ini, .gitconfig, desktop and server configs). Nested top-level objects map cleanly to [section] headers, and INI scalars auto-type back to numbers and booleans.',
@@ -127,7 +127,7 @@ export const PHASE5_GUIDES: Record<string, Phase5Meta> = {
     },
   },
   'json-to-msgpack': {
-    seoTitle: 'JSON to MessagePack & MessagePack Decoder — Hex & Base64',
+    seoTitle: 'JSON to MessagePack & MessagePack Decoder - Hex & Base64',
     seoDescription: 'Encode JSON to binary MessagePack (Hex or Base64) and decode MessagePack payloads back into formatted JSON locally.',
     guide: {
       summary: 'Encode JSON payloads into compact binary MessagePack format (displayed as Hex bytes or Base64) with exact byte counts, or decode MessagePack Hex/Base64 strings from Redis, RPC services, or game protocols back into formatted JSON.',
@@ -144,7 +144,7 @@ export const PHASE5_GUIDES: Record<string, Phase5Meta> = {
     },
   },
   'json-to-cbor': {
-    seoTitle: 'JSON to CBOR & CBOR Decoder (RFC 8949) — WebAuthn & IoT Tool',
+    seoTitle: 'JSON to CBOR & CBOR Decoder (RFC 8949) - WebAuthn & IoT Tool',
     seoDescription: 'Encode JSON to RFC 8949 CBOR (Hex/Base64) and decode CBOR payloads from WebAuthn Passkeys, COSE, and IoT devices into JSON.',
     guide: {
       summary: 'Encode JSON into compact RFC 8949 CBOR (Concise Binary Object Representation) in Hex or Base64, or decode CBOR payloads from WebAuthn / Passkey attestation objects, FIDO2, COSE tokens, and IoT telemetry into readable JSON.',

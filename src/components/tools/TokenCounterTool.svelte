@@ -33,7 +33,7 @@
 <div class="flex h-full flex-1 flex-col min-h-0 overflow-hidden">
   <div class="grid flex-1 min-h-0 overflow-hidden lg:grid-cols-2 lg:divide-x divide-surface-700">
     <div class="flex flex-col min-h-0 overflow-hidden">
-      <div class="flex h-9 shrink-0 items-center justify-between border-b border-surface-700 bg-surface-900/70 px-3 text-[11px] font-semibold uppercase tracking-wider text-ink-muted select-none">
+      <div class="flex h-9 shrink-0 items-center justify-between border-b border-surface-700 bg-surface-900/70 px-3 text-xs font-semibold uppercase tracking-wider text-ink-muted select-none">
         <span>JSON Prompt Payload</span>
         {#if analysis.report}
           <span class="font-mono text-ink-secondary">{formatBytes(analysis.report.bytes)} · {analysis.report.chars.toLocaleString()} chars</span>
@@ -51,17 +51,17 @@
         {@const r = analysis.report}
         <div class="grid grid-cols-2 gap-2.5 font-mono">
           <div class="rounded-lg border border-surface-700 bg-surface-900 p-3.5">
-            <div class="text-[10px] uppercase text-ink-muted">Pretty JSON Tokens</div>
+            <div class="text-xs uppercase text-ink-muted">Pretty JSON Tokens</div>
             <div class="mt-1 text-lg font-semibold text-ink-primary">~{r.prettyTokens.toLocaleString()}</div>
           </div>
           <div class="rounded-lg border border-surface-700 bg-surface-900 p-3.5">
-            <div class="text-[10px] uppercase text-ink-muted">Minified JSON Tokens</div>
+            <div class="text-xs uppercase text-ink-muted">Minified JSON Tokens</div>
             <div class="mt-1 text-lg font-semibold text-emerald-400">~{r.minifiedTokens.toLocaleString()}</div>
           </div>
         </div>
 
         <div class="rounded-lg border border-surface-700 bg-surface-900 p-4 space-y-3">
-          <h2 class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Prompt Format Token Savings</h2>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Prompt Format Token Savings</h2>
           <div class="space-y-3">
             {#each r.comparisons as c}
               {@const barWidth = r.prettyTokens > 0 ? Math.max(8, Math.round((c.tokens / r.prettyTokens) * 100)) : 100}
@@ -71,12 +71,12 @@
                   <div class="flex items-center gap-2">
                     <span class="text-ink-secondary">~{c.tokens.toLocaleString()} tok</span>
                     {#if c.savingsPercent > 0}
-                      <span class="rounded px-1.5 py-0.5 text-[10px] pill-ok">-{c.savingsPercent}%</span>
+                      <span class="rounded px-1.5 py-0.5 text-xs pill-ok">-{c.savingsPercent}%</span>
                     {/if}
                     <button
                       type="button"
                       onclick={() => copyPreview(c.format, c.preview)}
-                      class="inline-flex h-6 items-center gap-1 rounded border border-surface-700 bg-surface-850 px-2 text-[10px] text-ink-secondary hover:text-ink-primary cursor-pointer"
+                      class="inline-flex h-6 items-center gap-1 rounded border border-surface-700 bg-surface-850 px-2 text-xs text-ink-secondary hover:text-ink-primary cursor-pointer"
                     >
                       {#if copiedFormat === c.format}<Check class="h-3 w-3 text-emerald-400" /> Copied{:else}<Copy class="h-3 w-3" /> Copy{/if}
                     </button>
@@ -91,11 +91,11 @@
         </div>
 
         <div class="rounded-lg border border-surface-700 bg-surface-900 overflow-hidden">
-          <div class="border-b border-surface-700 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+          <div class="border-b border-surface-700 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-ink-muted">
             Estimated Input Cost (Per 1,000 API Calls)
           </div>
           <table class="w-full text-left font-mono text-xs">
-            <thead class="border-b border-surface-700 bg-surface-850 text-[10px] uppercase text-ink-muted">
+            <thead class="border-b border-surface-700 bg-surface-850 text-xs uppercase text-ink-muted">
               <tr>
                 <th class="px-4 py-2">Model Tier</th>
                 <th class="px-4 py-2">Price / 1M tok</th>
@@ -118,7 +118,7 @@
   </div>
 
   <CrossToolSyncBar currentSlug="json-token-counter" getPayload={() => input} />
-  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-[11px] text-ink-muted select-none">
+  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-xs text-ink-muted select-none">
     <span>Client-side BPE token estimator & prompt compression benchmark</span>
     <a href="#tool-guide" class="inline-flex items-center gap-1 text-ink-secondary hover:text-ink-primary"><span>Guide</span><ChevronDown class="h-3 w-3" /></a>
   </div>

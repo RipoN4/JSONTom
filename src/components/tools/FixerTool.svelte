@@ -65,7 +65,7 @@
       <button
         type="button"
         onclick={() => (pretty = true)}
-        class="h-7 rounded px-2.5 font-mono text-[11px] cursor-pointer {pretty
+        class="h-7 rounded px-2.5 font-mono text-xs cursor-pointer {pretty
           ? 'bg-accent-soft text-accent-text border border-accent-border'
           : 'text-ink-secondary border border-transparent'}"
       >
@@ -74,7 +74,7 @@
       <button
         type="button"
         onclick={() => (pretty = false)}
-        class="h-7 rounded px-2.5 font-mono text-[11px] cursor-pointer {!pretty
+        class="h-7 rounded px-2.5 font-mono text-xs cursor-pointer {!pretty
           ? 'bg-accent-soft text-accent-text border border-accent-border'
           : 'text-ink-secondary border border-transparent'}"
       >

@@ -100,8 +100,8 @@
 >
   {#snippet controls()}
     <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 p-0.5 text-xs">
-      <button type="button" onclick={() => setReverse(false)} class="h-7 rounded px-2.5 font-mono text-[11px] cursor-pointer {!reverse ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">{meta.fwd}</button>
-      <button type="button" onclick={() => setReverse(true)} class="h-7 rounded px-2.5 font-mono text-[11px] cursor-pointer {reverse ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">{meta.rev}</button>
+      <button type="button" onclick={() => setReverse(false)} class="h-7 rounded px-2.5 font-mono text-xs cursor-pointer {!reverse ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">{meta.fwd}</button>
+      <button type="button" onclick={() => setReverse(true)} class="h-7 rounded px-2.5 font-mono text-xs cursor-pointer {reverse ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">{meta.rev}</button>
     </div>
 
     {#if mode === 'properties' && reverse}
@@ -111,8 +111,8 @@
       </label>
     {:else if mode === 'msgpack' || mode === 'cbor'}
       <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 p-0.5 text-xs">
-        <button type="button" onclick={() => (binEncoding = 'hex')} class="h-7 rounded px-2 font-mono text-[11px] cursor-pointer {binEncoding === 'hex' ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">Hex</button>
-        <button type="button" onclick={() => (binEncoding = 'base64')} class="h-7 rounded px-2 font-mono text-[11px] cursor-pointer {binEncoding === 'base64' ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">Base64</button>
+        <button type="button" onclick={() => (binEncoding = 'hex')} class="h-7 rounded px-2 font-mono text-xs cursor-pointer {binEncoding === 'hex' ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">Hex</button>
+        <button type="button" onclick={() => (binEncoding = 'base64')} class="h-7 rounded px-2 font-mono text-xs cursor-pointer {binEncoding === 'base64' ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">Base64</button>
       </div>
     {/if}
   {/snippet}

@@ -74,7 +74,7 @@ Let me know if you need anything else!`;
 <div class="flex h-full flex-1 flex-col min-h-0 overflow-hidden">
   <div class="flex flex-wrap items-center justify-between gap-2 border-b border-surface-700 bg-surface-900 px-3 py-2 select-none">
     <div class="flex flex-wrap items-center gap-2">
-      <span class="rounded px-2 py-0.5 font-mono text-[11px] {extracted.blocks.length > 0 ? 'pill-ok' : 'pill-warn'}">
+      <span class="rounded px-2 py-0.5 font-mono text-xs {extracted.blocks.length > 0 ? 'pill-ok' : 'pill-warn'}">
         {extracted.blocks.length} JSON {extracted.blocks.length === 1 ? 'block' : 'blocks'} found
       </span>
 
@@ -84,7 +84,7 @@ Let me know if you need anything else!`;
             <button
               type="button"
               onclick={() => (selectedIdx = i)}
-              class="h-7 rounded px-2 font-mono text-[11px] cursor-pointer {selectedIdx === i
+              class="h-7 rounded px-2 font-mono text-xs cursor-pointer {selectedIdx === i
                 ? 'bg-accent-soft text-accent-text border border-accent-border'
                 : 'text-ink-secondary border border-transparent'}"
             >
@@ -94,7 +94,7 @@ Let me know if you need anything else!`;
           <button
             type="button"
             onclick={() => (selectedIdx = 'all')}
-            class="h-7 rounded px-2 font-mono text-[11px] cursor-pointer {selectedIdx === 'all'
+            class="h-7 rounded px-2 font-mono text-xs cursor-pointer {selectedIdx === 'all'
               ? 'bg-accent-soft text-accent-text border border-accent-border'
               : 'text-ink-secondary border border-transparent'}"
           >
@@ -123,10 +123,10 @@ Let me know if you need anything else!`;
   <div class="grid flex-1 min-h-0 overflow-hidden md:grid-cols-2 md:divide-x divide-surface-700">
     <div class="flex flex-col min-h-0 overflow-hidden">
       <div class="flex h-9 shrink-0 items-center justify-between border-b border-surface-700 bg-surface-900/70 px-3 select-none">
-        <span class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Raw LLM / Markdown Response</span>
+        <span class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Raw LLM / Markdown Response</span>
         <div class="flex items-center gap-1">
-          <button type="button" onclick={pasteInput} class="inline-flex h-6 items-center gap-1 rounded px-2 text-[11px] text-ink-secondary hover:bg-surface-800 hover:text-ink-primary cursor-pointer"><ClipboardPaste class="h-3 w-3" /> Paste</button>
-          <button type="button" onclick={() => (input = SAMPLE)} class="inline-flex h-6 items-center gap-1 rounded px-2 text-[11px] text-ink-secondary hover:bg-surface-800 hover:text-ink-primary cursor-pointer"><FileCode2 class="h-3 w-3" /> Sample</button>
+          <button type="button" onclick={pasteInput} class="inline-flex h-6 items-center gap-1 rounded px-2 text-xs text-ink-secondary hover:bg-surface-800 hover:text-ink-primary cursor-pointer"><ClipboardPaste class="h-3 w-3" /> Paste</button>
+          <button type="button" onclick={() => (input = SAMPLE)} class="inline-flex h-6 items-center gap-1 rounded px-2 text-xs text-ink-secondary hover:bg-surface-800 hover:text-ink-primary cursor-pointer"><FileCode2 class="h-3 w-3" /> Sample</button>
           <button type="button" onclick={() => (input = '')} class="inline-flex h-6 w-6 items-center justify-center rounded text-ink-muted hover:text-red-400 cursor-pointer" aria-label="Clear"><Trash2 class="h-3 w-3" /></button>
         </div>
       </div>
@@ -137,7 +137,7 @@ Let me know if you need anything else!`;
 
     <div class="flex flex-col min-h-0 overflow-hidden border-t md:border-t-0 border-surface-700">
       <div class="flex h-9 shrink-0 items-center justify-between border-b border-surface-700 bg-surface-900/70 px-3 select-none">
-        <span class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Extracted Clean JSON</span>
+        <span class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Extracted Clean JSON</span>
       </div>
       <div class="flex-1 min-h-0 overflow-hidden">
         <CodeEditor value={activeOutput} lang="json" readonly={true} placeholder="Clean extracted JSON will appear here..." ariaLabel="Extracted JSON" />
@@ -146,7 +146,7 @@ Let me know if you need anything else!`;
   </div>
 
   <CrossToolSyncBar currentSlug="llm-json-extractor" getPayload={() => activeOutput} />
-  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-[11px] text-ink-muted select-none">
+  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-xs text-ink-muted select-none">
     <span>Extracts fenced ```json blocks & inline JSON objects automatically</span>
     <a href="#tool-guide" class="inline-flex items-center gap-1 text-ink-secondary hover:text-ink-primary"><span>Guide</span><ChevronDown class="h-3 w-3" /></a>
   </div>

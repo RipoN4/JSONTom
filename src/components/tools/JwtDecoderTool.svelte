@@ -44,9 +44,9 @@
 
   <div class="grid flex-1 min-h-0 overflow-hidden lg:grid-cols-2 lg:divide-x divide-surface-700">
     <div class="flex flex-col min-h-0 overflow-hidden">
-      <div class="flex h-9 shrink-0 items-center justify-between border-b border-surface-700 bg-surface-900/70 px-3 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+      <div class="flex h-9 shrink-0 items-center justify-between border-b border-surface-700 bg-surface-900/70 px-3 text-xs font-semibold uppercase tracking-wider text-ink-muted">
         <span>Encoded JWT Token</span>
-        <button type="button" onclick={() => (token = SAMPLE)} class="font-mono text-[11px] normal-case text-ink-secondary hover:text-ink-primary cursor-pointer">Sample</button>
+        <button type="button" onclick={() => (token = SAMPLE)} class="font-mono text-xs normal-case text-ink-secondary hover:text-ink-primary cursor-pointer">Sample</button>
       </div>
       <textarea
         bind:value={token}
@@ -60,7 +60,7 @@
         <div class="p-4"><div class="rounded-md px-3 py-2 font-mono text-xs pill-err">{decoded.error}</div></div>
       {:else}
         <div class="flex h-[34%] min-h-[120px] flex-col overflow-hidden border-b border-surface-700">
-          <div class="flex h-8 shrink-0 items-center border-b border-surface-700 bg-surface-900/70 px-3 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+          <div class="flex h-8 shrink-0 items-center border-b border-surface-700 bg-surface-900/70 px-3 text-xs font-semibold uppercase tracking-wider text-ink-muted">
             Header (JOSE)
           </div>
           <div class="flex-1 min-h-0 overflow-hidden">
@@ -68,7 +68,7 @@
           </div>
         </div>
         <div class="flex flex-1 flex-col min-h-0 overflow-hidden">
-          <div class="flex h-8 shrink-0 items-center border-b border-surface-700 bg-surface-900/70 px-3 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+          <div class="flex h-8 shrink-0 items-center border-b border-surface-700 bg-surface-900/70 px-3 text-xs font-semibold uppercase tracking-wider text-ink-muted">
             Payload (Claims)
           </div>
           <div class="flex-1 min-h-0 overflow-hidden">
@@ -80,8 +80,8 @@
   </div>
 
   <CrossToolSyncBar currentSlug="jwt-decoder" getPayload={() => payloadJson} />
-  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-[11px] text-ink-muted select-none">
-    <span>Decoded 100% locally — tokens never leave your browser</span>
+  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-xs text-ink-muted select-none">
+    <span>Decoded 100% locally - tokens never leave your browser</span>
     <a href="#tool-guide" class="inline-flex items-center gap-1 text-ink-secondary hover:text-ink-primary"><span>Guide</span><ChevronDown class="h-3 w-3" /></a>
   </div>
 </div>

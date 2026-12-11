@@ -84,7 +84,7 @@
 <div class="flex h-full flex-1 flex-col min-h-0 overflow-hidden">
   <!-- Top Controls -->
   <div class="flex flex-wrap items-center justify-between gap-2 border-b border-surface-700 bg-surface-900 px-3 py-2 select-none">
-    <div class="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
+    <div class="flex flex-wrap items-center gap-1.5 font-mono text-xs">
       {#if diffState.summary}
         {#if diffState.summary.identical}
           <span class="rounded px-2.5 py-1 pill-ok">Semantically Identical (0 diffs)</span>
@@ -149,7 +149,7 @@
   <!-- Dual JSON Editors -->
   <div class="grid h-[48%] min-h-[180px] shrink-0 overflow-hidden md:grid-cols-2 md:divide-x divide-surface-700 border-b border-surface-700">
     <div class="flex flex-col min-h-0 overflow-hidden">
-      <div class="flex h-8 shrink-0 items-center border-b border-surface-700 bg-surface-900/70 px-3 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+      <div class="flex h-8 shrink-0 items-center border-b border-surface-700 bg-surface-900/70 px-3 text-xs font-semibold uppercase tracking-wider text-ink-muted">
         Original JSON (Left)
       </div>
       <div class="flex-1 min-h-0 overflow-hidden">
@@ -157,7 +157,7 @@
       </div>
     </div>
     <div class="flex flex-col min-h-0 overflow-hidden border-t md:border-t-0 border-surface-700">
-      <div class="flex h-8 shrink-0 items-center border-b border-surface-700 bg-surface-900/70 px-3 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+      <div class="flex h-8 shrink-0 items-center border-b border-surface-700 bg-surface-900/70 px-3 text-xs font-semibold uppercase tracking-wider text-ink-muted">
         Modified JSON (Right)
       </div>
       <div class="flex-1 min-h-0 overflow-hidden">
@@ -179,7 +179,7 @@
     {:else if visibleEntries.length > 0}
       <div class="overflow-x-auto rounded-lg border border-surface-700 bg-surface-900">
         <table class="w-full text-left font-mono text-xs">
-          <thead class="border-b border-surface-700 bg-surface-850 text-[10px] uppercase tracking-wider text-ink-muted">
+          <thead class="border-b border-surface-700 bg-surface-850 text-xs uppercase tracking-wider text-ink-muted">
             <tr>
               <th class="px-3 py-2">Change</th>
               <th class="px-3 py-2">JSONPath</th>
@@ -192,7 +192,7 @@
               <tr class="hover:bg-surface-800/50">
                 <td class="px-3 py-2 whitespace-nowrap">
                   <span
-                    class="rounded px-1.5 py-0.5 text-[10px] uppercase {entry.kind === 'added'
+                    class="rounded px-1.5 py-0.5 text-xs uppercase {entry.kind === 'added'
                       ? 'pill-ok'
                       : entry.kind === 'removed'
                         ? 'pill-err'
@@ -216,7 +216,7 @@
 
   <CrossToolSyncBar currentSlug="json-diff" getPayload={() => rightInput || leftInput} />
 
-  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-[11px] text-ink-muted select-none">
+  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-xs text-ink-muted select-none">
     <span>Semantic Comparison · Ignores Whitespace & Key Order</span>
     <a href="#tool-guide" class="inline-flex items-center gap-1 text-ink-secondary hover:text-ink-primary">
       <span>Guide & Examples</span>

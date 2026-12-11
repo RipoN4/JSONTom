@@ -103,12 +103,12 @@
   {#snippet controls()}
     {#if mode === 'deduplicate'}
       <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 px-2 h-8 gap-1.5">
-        <span class="font-mono text-[10px] uppercase text-ink-muted">Key</span>
+        <span class="font-mono text-xs uppercase text-ink-muted">Key</span>
         <input bind:value={dedupKey} type="text" placeholder="(full object)" class="w-24 bg-transparent font-mono text-xs text-ink-primary focus:outline-none" />
       </div>
       <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 p-0.5 text-xs">
-        <button type="button" onclick={() => (dedupKeep = 'first')} class="h-7 rounded px-2 font-mono text-[11px] cursor-pointer {dedupKeep === 'first' ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">Keep First</button>
-        <button type="button" onclick={() => (dedupKeep = 'last')} class="h-7 rounded px-2 font-mono text-[11px] cursor-pointer {dedupKeep === 'last' ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">Keep Last</button>
+        <button type="button" onclick={() => (dedupKeep = 'first')} class="h-7 rounded px-2 font-mono text-xs cursor-pointer {dedupKeep === 'first' ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">Keep First</button>
+        <button type="button" onclick={() => (dedupKeep = 'last')} class="h-7 rounded px-2 font-mono text-xs cursor-pointer {dedupKeep === 'last' ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">Keep Last</button>
       </div>
       <label class="inline-flex items-center gap-1.5 rounded-md border border-surface-700 bg-surface-850 px-2.5 h-8 text-xs text-ink-secondary cursor-pointer">
         <input type="checkbox" bind:checked={dedupCaseInsensitive} class="accent-blue-600" />
@@ -116,11 +116,11 @@
       </label>
     {:else if mode === 'groupby'}
       <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 px-2 h-8 gap-1.5">
-        <span class="font-mono text-[10px] uppercase text-ink-muted">Group By</span>
+        <span class="font-mono text-xs uppercase text-ink-muted">Group By</span>
         <input bind:value={groupKey} type="text" class="w-20 bg-transparent font-mono text-xs text-ink-primary focus:outline-none" />
       </div>
       <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 px-2 h-8 gap-1.5">
-        <span class="font-mono text-[10px] uppercase text-ink-muted">Aggregate</span>
+        <span class="font-mono text-xs uppercase text-ink-muted">Aggregate</span>
         <input bind:value={aggKey} type="text" placeholder="(optional)" class="w-20 bg-transparent font-mono text-xs text-ink-primary focus:outline-none" />
       </div>
       <label class="inline-flex items-center gap-1.5 rounded-md border border-surface-700 bg-surface-850 px-2.5 h-8 text-xs text-ink-secondary cursor-pointer">
@@ -129,8 +129,8 @@
       </label>
     {:else}
       <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 p-0.5 text-xs">
-        <button type="button" onclick={() => (sampleMode = 'count')} class="h-7 rounded px-2 font-mono text-[11px] cursor-pointer {sampleMode === 'count' ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">Count</button>
-        <button type="button" onclick={() => (sampleMode = 'percent')} class="h-7 rounded px-2 font-mono text-[11px] cursor-pointer {sampleMode === 'percent' ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">Percent %</button>
+        <button type="button" onclick={() => (sampleMode = 'count')} class="h-7 rounded px-2 font-mono text-xs cursor-pointer {sampleMode === 'count' ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">Count</button>
+        <button type="button" onclick={() => (sampleMode = 'percent')} class="h-7 rounded px-2 font-mono text-xs cursor-pointer {sampleMode === 'percent' ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">Percent %</button>
       </div>
       <input bind:value={sampleValue} type="number" min="1" max={sampleMode === 'percent' ? 100 : 10000} class="h-8 w-18 rounded-md border border-surface-700 bg-surface-850 px-2 font-mono text-xs text-ink-primary focus:border-accent-border focus:outline-none" />
       <label class="inline-flex items-center gap-1.5 rounded-md border border-surface-700 bg-surface-850 px-2.5 h-8 text-xs text-ink-secondary cursor-pointer">

@@ -156,7 +156,7 @@
   <div class="grid flex-1 min-h-0 overflow-hidden md:grid-cols-2 md:divide-x divide-surface-700">
     <!-- Left: Raw JSON -->
     <div class="flex flex-col min-h-0 overflow-hidden {mobileTab === 'editor' ? 'flex' : 'hidden md:flex'}">
-      <div class="flex h-9 shrink-0 items-center justify-between border-b border-surface-700 bg-surface-900/70 px-3 text-[11px] font-semibold uppercase tracking-wider text-ink-muted select-none">
+      <div class="flex h-9 shrink-0 items-center justify-between border-b border-surface-700 bg-surface-900/70 px-3 text-xs font-semibold uppercase tracking-wider text-ink-muted select-none">
         <span>Raw JSON Input</span>
       </div>
       <div class="flex-1 min-h-0">
@@ -167,7 +167,7 @@
     <!-- Right: Interactive Tree -->
     <div class="flex flex-col min-h-0 overflow-hidden bg-surface-850 {mobileTab === 'tree' ? 'flex' : 'hidden md:flex'}">
       <div class="flex h-9 shrink-0 items-center justify-between border-b border-surface-700 bg-surface-900/70 px-3 select-none">
-        <span class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+        <span class="text-xs font-semibold uppercase tracking-wider text-ink-muted">
           Interactive Tree (Hover any node to copy JSONPath)
         </span>
       </div>
@@ -195,7 +195,7 @@
 
   <CrossToolSyncBar currentSlug="json-tree-viewer" getPayload={() => input} />
 
-  <div class="flex flex-wrap items-center justify-between gap-2 border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-[11px] text-ink-muted select-none">
+  <div class="flex flex-wrap items-center justify-between gap-2 border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-xs text-ink-muted select-none">
     <div class="flex items-center gap-2 min-w-0">
       {#if lastCopiedPath}
         <span class="rounded px-2 py-0.5 pill-ok truncate">

@@ -53,7 +53,7 @@
   <nav class="flex-1 overflow-y-auto p-2 space-y-4">
     {#each grouped as group (group.id)}
       <div>
-        <div class="mb-1 px-2 text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+        <div class="mb-1 px-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">
           {group.shortName}
         </div>
         <ul class="space-y-0.5">
@@ -123,7 +123,7 @@
       <nav class="flex-1 overflow-y-auto p-2.5 space-y-4">
         {#each grouped as group (group.id)}
           <div>
-            <div class="mb-1 px-2 text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+            <div class="mb-1 px-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">
               {group.name}
             </div>
             <ul class="space-y-0.5">

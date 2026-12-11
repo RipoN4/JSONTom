@@ -75,8 +75,8 @@
   <div class="grid flex-1 min-h-0 overflow-hidden lg:grid-cols-[340px_1fr] lg:divide-x divide-surface-700">
     <div class="flex flex-col min-h-0 overflow-hidden bg-surface-900">
       <div class="flex h-9 shrink-0 items-center justify-between border-b border-surface-700 px-3">
-        <span class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Fields</span>
-        <button type="button" onclick={addField} class="inline-flex h-6 items-center gap-1 rounded border border-surface-700 bg-surface-850 px-2 text-[11px] text-ink-primary hover:border-accent-border cursor-pointer">
+        <span class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Fields</span>
+        <button type="button" onclick={addField} class="inline-flex h-6 items-center gap-1 rounded border border-surface-700 bg-surface-850 px-2 text-xs text-ink-primary hover:border-accent-border cursor-pointer">
           <Plus class="h-3 w-3" /> Add Field
         </button>
       </div>
@@ -109,7 +109,7 @@
   </div>
 
   <CrossToolSyncBar currentSlug="json-mock-generator" getPayload={() => output} />
-  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-[11px] text-ink-muted select-none">
+  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-xs text-ink-muted select-none">
     <span>Generated {count} mock records locally</span>
     <a href="#tool-guide" class="inline-flex items-center gap-1 text-ink-secondary hover:text-ink-primary"><span>Guide</span><ChevronDown class="h-3 w-3" /></a>
   </div>

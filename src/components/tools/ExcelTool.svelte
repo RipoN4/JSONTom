@@ -105,7 +105,7 @@
       />
 
       <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 px-2 h-8 gap-1.5">
-        <span class="font-mono text-[10px] uppercase text-ink-muted">Sheet</span>
+        <span class="font-mono text-xs uppercase text-ink-muted">Sheet</span>
         <input bind:value={sheetName} type="text" class="w-20 bg-transparent font-mono text-xs text-ink-primary focus:outline-none" />
       </div>
     </div>
@@ -132,7 +132,7 @@
 
   <div class="grid flex-1 min-h-0 overflow-hidden md:grid-cols-2 md:divide-x divide-surface-700">
     <div class="flex flex-col min-h-0 overflow-hidden">
-      <div class="flex h-9 shrink-0 items-center justify-between border-b border-surface-700 bg-surface-900/70 px-3 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+      <div class="flex h-9 shrink-0 items-center justify-between border-b border-surface-700 bg-surface-900/70 px-3 text-xs font-semibold uppercase tracking-wider text-ink-muted">
         <span>JSON Data</span>
         <span class="font-mono">{parsedRows.rows.length} rows</span>
       </div>
@@ -142,7 +142,7 @@
     </div>
 
     <div class="flex flex-col min-h-0 overflow-hidden bg-surface-850 border-t md:border-t-0 border-surface-700">
-      <div class="flex h-9 items-center justify-between border-b border-surface-700 bg-surface-900/70 px-3 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+      <div class="flex h-9 items-center justify-between border-b border-surface-700 bg-surface-900/70 px-3 text-xs font-semibold uppercase tracking-wider text-ink-muted">
         <span class="inline-flex items-center gap-1.5"><FileSpreadsheet class="h-3.5 w-3.5" /> Spreadsheet Preview</span>
         <span class="font-mono">{parsedRows.headers.length} columns</span>
       </div>
@@ -155,7 +155,7 @@
         {:else if parsedRows.rows.length > 0}
           <div class="overflow-x-auto rounded-md border border-surface-700 bg-surface-900">
             <table class="w-full text-left font-mono text-xs">
-              <thead class="border-b border-surface-700 bg-surface-850 text-[11px] text-ink-muted">
+              <thead class="border-b border-surface-700 bg-surface-850 text-xs text-ink-muted">
                 <tr>
                   {#each parsedRows.headers as h}
                     <th class="px-3 py-2 whitespace-nowrap">{h}</th>
@@ -186,7 +186,7 @@
 
   <CrossToolSyncBar currentSlug="json-to-excel" getPayload={() => jsonText} />
 
-  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-[11px] text-ink-muted select-none">
+  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-xs text-ink-muted select-none">
     <span>{statusMsg || 'Upload an .xlsx workbook or edit JSON to download Excel'}</span>
     <a href="#tool-guide" class="inline-flex items-center gap-1 text-ink-secondary hover:text-ink-primary">
       <span>Guide</span>

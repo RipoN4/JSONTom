@@ -5,7 +5,7 @@ import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
 
 const guide: ToolGuideContent = {
   summary:
-    'Compare two JSON documents semantically rather than line-by-line. JSON Diff ignores formatting, indentation, and object key ordering so you only see real data changes—grouped into Added, Removed, Modified, and Type-Changed paths with filterable pills.',
+    'Compare two JSON documents semantically rather than line-by-line. JSON Diff ignores formatting, indentation, and object key ordering so you only see real data changes-grouped into Added, Removed, Modified, and Type-Changed paths with filterable pills.',
   whenToUse: [
     'Comparing staging vs. production API responses to spot missing fields or breaking type changes.',
     'Auditing configuration drift between two Kubernetes manifests, package.json files, or feature flag snapshots.',
@@ -35,7 +35,7 @@ const guide: ToolGuideContent = {
     {
       question: 'Are my compared JSON files private?',
       answer:
-        'Yes. Both JSON documents are parsed and diffed entirely in your browser tab—nothing is ever transmitted to a server.',
+        'Yes. Both JSON documents are parsed and diffed entirely in your browser tab-nothing is ever transmitted to a server.',
     },
   ],
 };
@@ -43,7 +43,7 @@ const guide: ToolGuideContent = {
 
 <ToolLayout
   slug="json-diff"
-  seoTitle="JSON Diff & Compare — Semantic Side-by-Side JSON Comparator"
+  seoTitle="JSON Diff & Compare - Semantic Side-by-Side JSON Comparator"
   seoDescription="Compare two JSON files semantically online. Ignores whitespace and key order, highlighting added, removed, modified, and type-changed JSONPaths locally."
   guide={guide}
 >

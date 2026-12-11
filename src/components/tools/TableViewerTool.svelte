@@ -90,7 +90,7 @@
       {:else if table.cols.length > 0}
         <div class="overflow-x-auto rounded-lg border border-surface-700 bg-surface-900">
           <table class="w-full text-left font-mono text-xs">
-            <thead class="border-b border-surface-700 bg-surface-850 text-[11px] text-ink-secondary">
+            <thead class="border-b border-surface-700 bg-surface-850 text-xs text-ink-secondary">
               <tr>
                 {#each table.cols as col}
                   <th class="px-3 py-2 whitespace-nowrap">
@@ -120,7 +120,7 @@
   </div>
 
   <CrossToolSyncBar currentSlug="json-table-viewer" getPayload={() => input} />
-  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-[11px] text-ink-muted select-none">
+  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-xs text-ink-muted select-none">
     <span>Click any column header to sort</span>
     <a href="#tool-guide" class="inline-flex items-center gap-1 text-ink-secondary hover:text-ink-primary"><span>Guide</span><ChevronDown class="h-3 w-3" /></a>
   </div>

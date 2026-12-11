@@ -107,7 +107,7 @@ function walkDiff(
 }
 
 export function previewValue(val: unknown): string {
-  if (val === undefined) return '—';
+  if (val === undefined) return '-';
   const str = JSON.stringify(val);
   if (str.length > 100) return `${str.slice(0, 97)}...`;
   return str;

@@ -59,9 +59,9 @@
 <div class="flex h-full flex-1 flex-col min-h-0 overflow-hidden">
   <div class="flex flex-wrap items-center justify-between gap-2 border-b border-surface-700 bg-surface-900 px-3 py-2 select-none">
     <div class="flex flex-wrap items-center gap-1.5">
-      <span class="font-mono text-[10px] uppercase text-ink-muted pr-1">Templates:</span>
+      <span class="font-mono text-xs uppercase text-ink-muted pr-1">Templates:</span>
       {#each Object.keys(TEMPLATES) as name}
-        <button type="button" onclick={() => (input = TEMPLATES[name])} class="h-7 rounded-md border border-surface-700 bg-surface-850 px-2.5 font-mono text-[11px] text-ink-secondary hover:border-accent-border hover:text-ink-primary cursor-pointer">
+        <button type="button" onclick={() => (input = TEMPLATES[name])} class="h-7 rounded-md border border-surface-700 bg-surface-850 px-2.5 font-mono text-xs text-ink-secondary hover:border-accent-border hover:text-ink-primary cursor-pointer">
           {name}
         </button>
       {/each}
@@ -85,8 +85,8 @@
 
     <div class="flex flex-col min-h-0 overflow-auto bg-surface-900 p-4 space-y-3 border-t lg:border-t-0 border-surface-700">
       <div class="flex items-center justify-between">
-        <span class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Policy Audit</span>
-        <span class="font-mono text-[11px] text-ink-muted">{report.statementCount} statement{report.statementCount === 1 ? '' : 's'}</span>
+        <span class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Policy Audit</span>
+        <span class="font-mono text-xs text-ink-muted">{report.statementCount} statement{report.statementCount === 1 ? '' : 's'}</span>
       </div>
 
       {#if report.parseError}
@@ -99,7 +99,7 @@
       {:else}
         {#each report.findings as f}
           <div class="rounded-lg p-3 space-y-1 {f.severity === 'error' ? 'pill-err' : 'pill-warn'}">
-            <div class="flex items-center gap-1.5 font-mono text-[11px] font-semibold">
+            <div class="flex items-center gap-1.5 font-mono text-xs font-semibold">
               {#if f.severity === 'error'}<XCircle class="h-3.5 w-3.5 shrink-0" />{:else}<AlertTriangle class="h-3.5 w-3.5 shrink-0" />{/if}
               <span>{f.statement}</span>
             </div>
@@ -111,7 +111,7 @@
   </div>
 
   <CrossToolSyncBar currentSlug="aws-iam-json-validator" getPayload={() => input} />
-  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-[11px] text-ink-muted select-none">
+  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-xs text-ink-muted select-none">
     <span>AWS IAM Structural & Least-Privilege Linter</span>
     <a href="#tool-guide" class="inline-flex items-center gap-1 text-ink-secondary hover:text-ink-primary"><span>Guide</span><ChevronDown class="h-3 w-3" /></a>
   </div>

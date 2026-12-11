@@ -49,7 +49,7 @@
       <button
         type="button"
         onclick={() => setDirection('escape')}
-        class="h-7 rounded px-2.5 font-mono text-[11px] cursor-pointer {direction === 'escape'
+        class="h-7 rounded px-2.5 font-mono text-xs cursor-pointer {direction === 'escape'
           ? 'bg-accent-soft text-accent-text border border-accent-border'
           : 'text-ink-secondary border border-transparent'}"
       >
@@ -58,7 +58,7 @@
       <button
         type="button"
         onclick={() => setDirection('unescape')}
-        class="h-7 rounded px-2.5 font-mono text-[11px] cursor-pointer {direction === 'unescape'
+        class="h-7 rounded px-2.5 font-mono text-xs cursor-pointer {direction === 'unescape'
           ? 'bg-accent-soft text-accent-text border border-accent-border'
           : 'text-ink-secondary border border-transparent'}"
       >
@@ -68,7 +68,7 @@
 
     {#if direction === 'escape'}
       <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 p-0.5 text-xs">
-        <span class="px-2 font-mono text-[10px] uppercase text-ink-muted">Target</span>
+        <span class="px-2 font-mono text-xs uppercase text-ink-muted">Target</span>
         {#each ([
           { id: 'json', label: 'JS / JSON' },
           { id: 'sql', label: 'SQL' },
@@ -77,7 +77,7 @@
           <button
             type="button"
             onclick={() => (target = opt.id)}
-            class="h-7 rounded px-2 font-mono text-[11px] cursor-pointer {target === opt.id
+            class="h-7 rounded px-2 font-mono text-xs cursor-pointer {target === opt.id
               ? 'bg-accent-soft text-accent-text border border-accent-border'
               : 'text-ink-secondary border border-transparent'}"
           >

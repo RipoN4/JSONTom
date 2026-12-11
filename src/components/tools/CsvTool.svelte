@@ -75,7 +75,7 @@
       <button
         type="button"
         onclick={() => setDirection('json-to-csv')}
-        class="h-7 rounded px-2.5 font-mono text-[11px] cursor-pointer {direction === 'json-to-csv'
+        class="h-7 rounded px-2.5 font-mono text-xs cursor-pointer {direction === 'json-to-csv'
           ? 'bg-accent-soft text-accent-text border border-accent-border'
           : 'text-ink-secondary border border-transparent'}"
       >
@@ -84,7 +84,7 @@
       <button
         type="button"
         onclick={() => setDirection('csv-to-json')}
-        class="h-7 rounded px-2.5 font-mono text-[11px] cursor-pointer {direction === 'csv-to-json'
+        class="h-7 rounded px-2.5 font-mono text-xs cursor-pointer {direction === 'csv-to-json'
           ? 'bg-accent-soft text-accent-text border border-accent-border'
           : 'text-ink-secondary border border-transparent'}"
       >
@@ -94,7 +94,7 @@
 
     {#if direction === 'json-to-csv'}
       <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 p-0.5 text-xs">
-        <span class="px-2 font-mono text-[10px] uppercase text-ink-muted">Delim</span>
+        <span class="px-2 font-mono text-xs uppercase text-ink-muted">Delim</span>
         {#each ([
           { val: ',' as const, label: 'Comma' },
           { val: '\t' as const, label: 'Tab (TSV)' },
@@ -103,7 +103,7 @@
           <button
             type="button"
             onclick={() => (delimiter = opt.val)}
-            class="h-7 rounded px-2 font-mono text-[11px] cursor-pointer {delimiter === opt.val
+            class="h-7 rounded px-2 font-mono text-xs cursor-pointer {delimiter === opt.val
               ? 'bg-accent-soft text-accent-text border border-accent-border'
               : 'text-ink-secondary border border-transparent'}"
           >

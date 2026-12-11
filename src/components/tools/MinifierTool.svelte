@@ -37,11 +37,11 @@
 >
   {#snippet controls()}
     {#if result.output}
-      <span class="inline-flex items-center rounded-md px-2.5 py-1 font-mono text-[11px] pill-ok">
+      <span class="inline-flex items-center rounded-md px-2.5 py-1 font-mono text-xs pill-ok">
         -{result.savedPercent}% smaller · {formatBytes(result.outputBytes)}
       </span>
     {:else}
-      <span class="font-mono text-[11px] text-ink-muted">
+      <span class="font-mono text-xs text-ink-muted">
         Strips all unnecessary whitespace & newlines
       </span>
     {/if}

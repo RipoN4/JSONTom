@@ -65,7 +65,7 @@
         class="flex items-center justify-between gap-2 rounded-md border border-surface-700 bg-surface-850 px-2.5 py-1.5 text-left hover:border-accent-border cursor-pointer"
       >
         <div class="min-w-0">
-          <div class="font-mono text-[10px] uppercase text-ink-muted">{f.label}</div>
+          <div class="font-mono text-xs uppercase text-ink-muted">{f.label}</div>
           <div class="truncate font-mono text-xs text-ink-primary">{f.value}</div>
         </div>
         {#if copiedFormat === f.id}
@@ -91,7 +91,7 @@
   </div>
 
   <CrossToolSyncBar currentSlug="json-path-finder" getPayload={() => input} />
-  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-[11px] text-ink-muted select-none">
+  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-xs text-ink-muted select-none">
     <span>Click any node in the tree to generate JSONPath, JS, Python & jq selectors</span>
     <a href="#tool-guide" class="inline-flex items-center gap-1 text-ink-secondary hover:text-ink-primary"><span>Guide</span><ChevronDown class="h-3 w-3" /></a>
   </div>

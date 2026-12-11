@@ -151,7 +151,7 @@
         <button
           type="button"
           onclick={() => setReverse(false)}
-          class="h-7 rounded px-2.5 font-mono text-[11px] cursor-pointer {!reverse
+          class="h-7 rounded px-2.5 font-mono text-xs cursor-pointer {!reverse
             ? 'bg-accent-soft text-accent-text border border-accent-border'
             : 'text-ink-secondary border border-transparent'}"
         >
@@ -160,7 +160,7 @@
         <button
           type="button"
           onclick={() => setReverse(true)}
-          class="h-7 rounded px-2.5 font-mono text-[11px] cursor-pointer {reverse
+          class="h-7 rounded px-2.5 font-mono text-xs cursor-pointer {reverse
             ? 'bg-accent-soft text-accent-text border border-accent-border'
             : 'text-ink-secondary border border-transparent'}"
         >
@@ -171,7 +171,7 @@
 
     {#if mode === 'xml' && !reverse}
       <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 px-2 h-8 gap-1.5">
-        <span class="font-mono text-[10px] uppercase text-ink-muted">Root</span>
+        <span class="font-mono text-xs uppercase text-ink-muted">Root</span>
         <input bind:value={xmlRoot} type="text" class="w-20 bg-transparent font-mono text-xs text-ink-primary focus:outline-none" />
       </div>
     {:else if mode === 'query' && !reverse}
@@ -203,7 +203,7 @@
           <button
             type="button"
             onclick={() => (mdAlign = a)}
-            class="h-7 rounded px-2 font-mono text-[11px] capitalize cursor-pointer {mdAlign === a
+            class="h-7 rounded px-2 font-mono text-xs capitalize cursor-pointer {mdAlign === a
               ? 'bg-accent-soft text-accent-text border border-accent-border'
               : 'text-ink-secondary border border-transparent'}"
           >
@@ -213,12 +213,12 @@
       </div>
     {:else if mode === 'html'}
       <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 px-2 h-8 gap-1.5">
-        <span class="font-mono text-[10px] uppercase text-ink-muted">Class</span>
+        <span class="font-mono text-xs uppercase text-ink-muted">Class</span>
         <input bind:value={htmlClass} type="text" class="w-24 bg-transparent font-mono text-xs text-ink-primary focus:outline-none" />
       </div>
     {:else if mode === 'sql'}
       <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 px-2 h-8 gap-1.5">
-        <span class="font-mono text-[10px] uppercase text-ink-muted">Table</span>
+        <span class="font-mono text-xs uppercase text-ink-muted">Table</span>
         <input bind:value={sqlTable} type="text" class="w-20 bg-transparent font-mono text-xs text-ink-primary focus:outline-none" />
       </div>
       <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 p-0.5 text-xs">
@@ -226,7 +226,7 @@
           <button
             type="button"
             onclick={() => (sqlDialect = d)}
-            class="h-7 rounded px-2 font-mono text-[11px] capitalize cursor-pointer {sqlDialect === d
+            class="h-7 rounded px-2 font-mono text-xs capitalize cursor-pointer {sqlDialect === d
               ? 'bg-accent-soft text-accent-text border border-accent-border'
               : 'text-ink-secondary border border-transparent'}"
           >

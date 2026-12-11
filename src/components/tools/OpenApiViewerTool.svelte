@@ -103,7 +103,7 @@
                 class="flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left hover:bg-surface-800/60 cursor-pointer"
               >
                 <div class="flex items-center gap-2.5 min-w-0 font-mono text-xs">
-                  <span class={`rounded px-2 py-0.5 text-[10px] font-semibold ${methodPill(ep.method)}`}>{ep.method}</span>
+                  <span class={`rounded px-2 py-0.5 text-xs font-semibold ${methodPill(ep.method)}`}>{ep.method}</span>
                   <span class="truncate font-semibold text-ink-primary">{ep.path}</span>
                 </div>
                 <span class="truncate text-xs text-ink-secondary">{ep.summary}</span>
@@ -113,19 +113,19 @@
                 <div class="border-t border-surface-700 bg-surface-850 p-3 space-y-2.5 font-mono text-xs">
                   {#if ep.parameters.length > 0}
                     <div>
-                      <div class="text-[10px] uppercase text-ink-muted mb-1">Parameters</div>
+                      <div class="text-xs uppercase text-ink-muted mb-1">Parameters</div>
                       <div class="flex flex-wrap gap-1.5">
                         {#each ep.parameters as p}
-                          <span class="rounded border border-surface-700 bg-surface-900 px-2 py-0.5 text-[11px]">{p.name} ({p.in}){p.required ? '*' : ''}</span>
+                          <span class="rounded border border-surface-700 bg-surface-900 px-2 py-0.5 text-xs">{p.name} ({p.in}){p.required ? '*' : ''}</span>
                         {/each}
                       </div>
                     </div>
                   {/if}
                   {#if ep.responses.length > 0}
                     <div>
-                      <div class="text-[10px] uppercase text-ink-muted mb-1">Responses</div>
+                      <div class="text-xs uppercase text-ink-muted mb-1">Responses</div>
                       {#each ep.responses as res}
-                        <div class="text-[11px] text-ink-secondary"><span class="text-ink-primary font-semibold">{res.code}</span> — {res.description}</div>
+                        <div class="text-xs text-ink-secondary"><span class="text-ink-primary font-semibold">{res.code}</span> - {res.description}</div>
                       {/each}
                     </div>
                   {/if}
@@ -137,7 +137,7 @@
 
         {#if analysis.report.schemaNames.length > 0}
           <div class="rounded-lg border border-surface-700 bg-surface-900 p-3 space-y-2">
-            <div class="text-[10px] font-semibold uppercase tracking-wider text-ink-muted">Components / Schemas</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Components / Schemas</div>
             <div class="flex flex-wrap gap-1.5 font-mono text-xs">
               {#each analysis.report.schemaNames as s}
                 <span class="rounded border border-surface-700 bg-surface-850 px-2 py-0.5 text-ink-primary">{s}</span>
@@ -150,7 +150,7 @@
   </div>
 
   <CrossToolSyncBar currentSlug="openapi-json-viewer" getPayload={() => selected?.rawOperation || input} />
-  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-[11px] text-ink-muted select-none">
+  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-xs text-ink-muted select-none">
     <span>OpenAPI 3.x & Swagger 2.0 Local Spec Explorer</span>
     <a href="#tool-guide" class="inline-flex items-center gap-1 text-ink-secondary hover:text-ink-primary"><span>Guide</span><ChevronDown class="h-3 w-3" /></a>
   </div>

@@ -74,26 +74,26 @@
   <div class="flex flex-wrap items-center justify-between gap-2 border-b border-surface-700 bg-surface-900 px-3 py-2 select-none">
     <div class="flex items-center gap-2">
       {#if !input.trim()}
-        <span class="rounded px-2 py-0.5 font-mono text-[11px] pill-info">Waiting for JSON</span>
+        <span class="rounded px-2 py-0.5 font-mono text-xs pill-info">Waiting for JSON</span>
       {:else if report.valid && report.issues.length === 0}
-        <span class="inline-flex items-center gap-1.5 rounded px-2.5 py-1 font-mono text-[11px] pill-ok">
+        <span class="inline-flex items-center gap-1.5 rounded px-2.5 py-1 font-mono text-xs pill-ok">
           <CheckCircle2 class="h-3.5 w-3.5" />
           Valid RFC 8259 JSON
         </span>
       {:else if report.valid}
-        <span class="inline-flex items-center gap-1.5 rounded px-2.5 py-1 font-mono text-[11px] pill-warn">
+        <span class="inline-flex items-center gap-1.5 rounded px-2.5 py-1 font-mono text-xs pill-warn">
           <AlertTriangle class="h-3.5 w-3.5" />
           Valid with {report.issues.length} warning{report.issues.length > 1 ? 's' : ''}
         </span>
       {:else}
-        <span class="inline-flex items-center gap-1.5 rounded px-2.5 py-1 font-mono text-[11px] pill-err">
+        <span class="inline-flex items-center gap-1.5 rounded px-2.5 py-1 font-mono text-xs pill-err">
           <XCircle class="h-3.5 w-3.5" />
           Invalid JSON
         </span>
       {/if}
 
       {#if syncedFrom}
-        <span class="rounded px-2 py-0.5 font-mono text-[11px] pill-info">Synced from {syncedFrom}</span>
+        <span class="rounded px-2 py-0.5 font-mono text-xs pill-info">Synced from {syncedFrom}</span>
       {/if}
     </div>
 
@@ -143,10 +143,10 @@
 
     <div class="flex flex-col min-h-0 overflow-hidden border-t lg:border-t-0 border-surface-700 bg-surface-900">
       <div class="flex h-9 items-center justify-between border-b border-surface-700 px-3 select-none">
-        <span class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+        <span class="text-xs font-semibold uppercase tracking-wider text-ink-muted">
           Validation Diagnostics
         </span>
-        <span class="font-mono text-[11px] text-ink-muted">
+        <span class="font-mono text-xs text-ink-muted">
           {report.issues.length} issue{report.issues.length === 1 ? '' : 's'}
         </span>
       </div>
@@ -173,7 +173,7 @@
                 ? 'pill-err'
                 : 'pill-warn'}"
             >
-              <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
+              <div class="flex items-center justify-between gap-2 font-mono text-xs">
                 <span class="font-semibold uppercase">{issue.severity}</span>
                 <span>Line {issue.line}, Col {issue.column}</span>
               </div>
@@ -187,24 +187,24 @@
 
         {#if stats.valid && input.trim()}
           <div class="rounded-lg border border-surface-700 bg-surface-850 p-3 space-y-2">
-            <div class="text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+            <div class="text-xs font-semibold uppercase tracking-wider text-ink-muted">
               Payload Metrics
             </div>
             <div class="grid grid-cols-2 gap-2 font-mono text-xs">
               <div>
-                <div class="text-[10px] text-ink-muted">Size</div>
+                <div class="text-xs text-ink-muted">Size</div>
                 <div class="text-ink-primary">{formatBytes(stats.bytes)}</div>
               </div>
               <div>
-                <div class="text-[10px] text-ink-muted">Lines</div>
+                <div class="text-xs text-ink-muted">Lines</div>
                 <div class="text-ink-primary">{stats.lines}</div>
               </div>
               <div>
-                <div class="text-[10px] text-ink-muted">Object Keys</div>
+                <div class="text-xs text-ink-muted">Object Keys</div>
                 <div class="text-ink-primary">{stats.keys}</div>
               </div>
               <div>
-                <div class="text-[10px] text-ink-muted">Max Depth</div>
+                <div class="text-xs text-ink-muted">Max Depth</div>
                 <div class="text-ink-primary">{stats.depth}</div>
               </div>
             </div>
@@ -216,7 +216,7 @@
 
   <CrossToolSyncBar currentSlug="json-validator" getPayload={() => input} />
 
-  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-[11px] text-ink-muted select-none">
+  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-xs text-ink-muted select-none">
     <span>RFC 8259 Strict Parser · Duplicate Key Detector</span>
     <a href="#tool-guide" class="inline-flex items-center gap-1 text-ink-secondary hover:text-ink-primary">
       <span>Guide & Examples</span>

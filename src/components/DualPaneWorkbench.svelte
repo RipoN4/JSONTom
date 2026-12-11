@@ -178,7 +178,7 @@
       {/if}
 
       {#if syncedFrom}
-        <span class="inline-flex items-center gap-1 rounded px-2 py-0.5 font-mono text-[11px] pill-info">
+        <span class="inline-flex items-center gap-1 rounded px-2 py-0.5 font-mono text-xs pill-info">
           Synced from {syncedFrom}
         </span>
       {/if}
@@ -235,7 +235,7 @@
           <Check class="h-3.5 w-3.5 text-emerald-400" />
           <span class="hidden sm:inline text-emerald-400">Link Copied</span>
         {:else if sharedState === 'too-large'}
-          <span class="text-[11px] text-amber-400">Max 24KB</span>
+          <span class="text-xs text-amber-400">Max 24KB</span>
         {:else}
           <Share2 class="h-3.5 w-3.5" />
           <span class="hidden sm:inline">Share</span>
@@ -284,14 +284,14 @@
     <!-- Input Pane -->
     <div class="flex flex-col min-h-0 overflow-hidden {mobileTab === 'input' ? 'flex' : 'hidden md:flex'}">
       <div class="flex h-9 shrink-0 items-center justify-between border-b border-surface-700 bg-surface-900/70 px-3 select-none">
-        <span class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+        <span class="text-xs font-semibold uppercase tracking-wider text-ink-muted">
           {inputLabel}
         </span>
         <div class="flex items-center gap-1">
           <button
             type="button"
             onclick={pasteInput}
-            class="inline-flex h-6 items-center gap-1 rounded px-2 text-[11px] text-ink-secondary hover:bg-surface-800 hover:text-ink-primary cursor-pointer"
+            class="inline-flex h-6 items-center gap-1 rounded px-2 text-xs text-ink-secondary hover:bg-surface-800 hover:text-ink-primary cursor-pointer"
             title="Paste from clipboard"
           >
             <ClipboardPaste class="h-3 w-3" />
@@ -300,7 +300,7 @@
           <button
             type="button"
             onclick={() => fileInputEl?.click()}
-            class="inline-flex h-6 items-center gap-1 rounded px-2 text-[11px] text-ink-secondary hover:bg-surface-800 hover:text-ink-primary cursor-pointer"
+            class="inline-flex h-6 items-center gap-1 rounded px-2 text-xs text-ink-secondary hover:bg-surface-800 hover:text-ink-primary cursor-pointer"
             title="Upload file"
           >
             <Upload class="h-3 w-3" />
@@ -320,7 +320,7 @@
                 input = sampleInput;
                 syncedFrom = null;
               }}
-              class="inline-flex h-6 items-center gap-1 rounded px-2 text-[11px] text-ink-secondary hover:bg-surface-800 hover:text-ink-primary cursor-pointer"
+              class="inline-flex h-6 items-center gap-1 rounded px-2 text-xs text-ink-secondary hover:bg-surface-800 hover:text-ink-primary cursor-pointer"
               title="Load sample data"
             >
               <FileCode2 class="h-3 w-3" />
@@ -355,10 +355,10 @@
     <!-- Output Pane -->
     <div class="flex flex-col min-h-0 overflow-hidden {mobileTab === 'output' ? 'flex' : 'hidden md:flex'}">
       <div class="flex h-9 shrink-0 items-center justify-between border-b border-surface-700 bg-surface-900/70 px-3 select-none">
-        <span class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+        <span class="text-xs font-semibold uppercase tracking-wider text-ink-muted">
           {outputLabel}
         </span>
-        <span class="font-mono text-[11px] text-ink-muted">
+        <span class="font-mono text-xs text-ink-muted">
           {formatBytes(new TextEncoder().encode(output).length)}
         </span>
       </div>
@@ -388,7 +388,7 @@
   <CrossToolSyncBar currentSlug={slug} getPayload={resolveHandoff} />
 
   <!-- Bottom Status Dock -->
-  <div class="flex flex-wrap items-center justify-between gap-2 border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-[11px] text-ink-muted select-none">
+  <div class="flex flex-wrap items-center justify-between gap-2 border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-xs text-ink-muted select-none">
     <div class="flex flex-wrap items-center gap-2">
       {#if errorMessage}
         <span class="rounded px-2 py-0.5 pill-err">Error</span>

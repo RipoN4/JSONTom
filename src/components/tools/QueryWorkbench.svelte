@@ -66,7 +66,7 @@
   {#snippet controls()}
     <div class="flex flex-wrap items-center gap-1.5">
       <div class="inline-flex items-center rounded-md border border-accent-border bg-surface-850 px-2.5 h-8 gap-2">
-        <span class="font-mono text-[10px] uppercase text-ink-muted">{mode}</span>
+        <span class="font-mono text-xs uppercase text-ink-muted">{mode}</span>
         <input
           bind:value={query}
           type="text"
@@ -80,7 +80,7 @@
           <button
             type="button"
             onclick={() => (query = p.expr)}
-            class="h-7 rounded-md border border-surface-700 bg-surface-850 px-2 font-mono text-[11px] text-ink-secondary hover:border-accent-border hover:text-ink-primary cursor-pointer"
+            class="h-7 rounded-md border border-surface-700 bg-surface-850 px-2 font-mono text-xs text-ink-secondary hover:border-accent-border hover:text-ink-primary cursor-pointer"
           >
             {p.label}
           </button>

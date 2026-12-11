@@ -29,7 +29,7 @@
 <div class="flex h-full flex-1 flex-col min-h-0 overflow-hidden">
   <div class="grid flex-1 min-h-0 overflow-hidden lg:grid-cols-2 lg:divide-x divide-surface-700">
     <div class="flex flex-col min-h-0 overflow-hidden">
-      <div class="flex h-9 shrink-0 items-center border-b border-surface-700 bg-surface-900/70 px-3 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+      <div class="flex h-9 shrink-0 items-center border-b border-surface-700 bg-surface-900/70 px-3 text-xs font-semibold uppercase tracking-wider text-ink-muted">
         Input JSON Payload
       </div>
       <div class="flex-1 min-h-0 overflow-hidden">
@@ -44,34 +44,34 @@
         {@const r = analysis.report}
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 font-mono">
           <div class="rounded-lg border border-surface-700 bg-surface-900 p-3">
-            <div class="text-[10px] uppercase text-ink-muted">Raw Size</div>
+            <div class="text-xs uppercase text-ink-muted">Raw Size</div>
             <div class="mt-1 text-sm font-semibold text-ink-primary">{formatBytes(r.rawBytes)}</div>
           </div>
           <div class="rounded-lg border border-surface-700 bg-surface-900 p-3">
-            <div class="text-[10px] uppercase text-ink-muted">Minified</div>
+            <div class="text-xs uppercase text-ink-muted">Minified</div>
             <div class="mt-1 text-sm font-semibold text-ink-primary">{formatBytes(r.minifiedBytes)}</div>
           </div>
           <div class="rounded-lg border border-surface-700 bg-surface-900 p-3">
-            <div class="text-[10px] uppercase text-ink-muted">Est. Gzip</div>
+            <div class="text-xs uppercase text-ink-muted">Est. Gzip</div>
             <div class="mt-1 text-sm font-semibold text-emerald-400">~{formatBytes(r.estGzipBytes)}</div>
           </div>
           <div class="rounded-lg border border-surface-700 bg-surface-900 p-3">
-            <div class="text-[10px] uppercase text-ink-muted">Total Keys</div>
+            <div class="text-xs uppercase text-ink-muted">Total Keys</div>
             <div class="mt-1 text-sm font-semibold text-ink-primary">{r.totalKeys}</div>
           </div>
           <div class="rounded-lg border border-surface-700 bg-surface-900 p-3">
-            <div class="text-[10px] uppercase text-ink-muted">Total Nodes</div>
+            <div class="text-xs uppercase text-ink-muted">Total Nodes</div>
             <div class="mt-1 text-sm font-semibold text-ink-primary">{r.totalNodes}</div>
           </div>
           <div class="rounded-lg border border-surface-700 bg-surface-900 p-3">
-            <div class="text-[10px] uppercase text-ink-muted">Max Depth</div>
+            <div class="text-xs uppercase text-ink-muted">Max Depth</div>
             <div class="mt-1 text-sm font-semibold text-ink-primary">{r.maxDepth}</div>
           </div>
         </div>
 
         {#if r.branches.length > 0}
           <div class="rounded-lg border border-surface-700 bg-surface-900 p-4 space-y-3">
-            <h2 class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Weight Breakdown by Top-Level Key</h2>
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Weight Breakdown by Top-Level Key</h2>
             <div class="space-y-2.5">
               {#each r.branches as b}
                 <div class="space-y-1 font-mono text-xs">
@@ -90,7 +90,7 @@
 
         {#if r.duplicateStrings.length > 0}
           <div class="rounded-lg border border-surface-700 bg-surface-900 p-4 space-y-2">
-            <h2 class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Repeated Strings (Compression Candidates)</h2>
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Repeated Strings (Compression Candidates)</h2>
             <div class="divide-y divide-surface-700 font-mono text-xs">
               {#each r.duplicateStrings as d}
                 <div class="flex items-center justify-between gap-3 py-1.5">
@@ -106,7 +106,7 @@
   </div>
 
   <CrossToolSyncBar currentSlug="json-analyzer" getPayload={() => input} />
-  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-[11px] text-ink-muted select-none">
+  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-xs text-ink-muted select-none">
     <span>Payload Size, Depth & Duplicate String Analyzer</span>
     <a href="#tool-guide" class="inline-flex items-center gap-1 text-ink-secondary hover:text-ink-primary"><span>Guide</span><ChevronDown class="h-3 w-3" /></a>
   </div>

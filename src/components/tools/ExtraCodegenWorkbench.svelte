@@ -69,7 +69,7 @@
   {#snippet controls()}
     {#if mode !== 'php' || phpMode === 'dto'}
       <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 px-2 h-8 gap-1.5">
-        <span class="font-mono text-[10px] uppercase text-ink-muted">Root</span>
+        <span class="font-mono text-xs uppercase text-ink-muted">Root</span>
         <input bind:value={rootName} type="text" class="w-24 bg-transparent font-mono text-xs text-ink-primary focus:outline-none" />
       </div>
     {/if}
@@ -89,13 +89,13 @@
         <span>Sendable & Equatable</span>
       </label>
       <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 p-0.5 text-xs">
-        <button type="button" onclick={() => (swiftLet = true)} class="h-7 rounded px-2 font-mono text-[11px] cursor-pointer {swiftLet ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">let</button>
-        <button type="button" onclick={() => (swiftLet = false)} class="h-7 rounded px-2 font-mono text-[11px] cursor-pointer {!swiftLet ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">var</button>
+        <button type="button" onclick={() => (swiftLet = true)} class="h-7 rounded px-2 font-mono text-xs cursor-pointer {swiftLet ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">let</button>
+        <button type="button" onclick={() => (swiftLet = false)} class="h-7 rounded px-2 font-mono text-xs cursor-pointer {!swiftLet ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">var</button>
       </div>
     {:else if mode === 'php'}
       <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 p-0.5 text-xs">
-        <button type="button" onclick={() => (phpMode = 'array')} class="h-7 rounded px-2.5 font-mono text-[11px] cursor-pointer {phpMode === 'array' ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">PHP Array</button>
-        <button type="button" onclick={() => (phpMode = 'dto')} class="h-7 rounded px-2.5 font-mono text-[11px] cursor-pointer {phpMode === 'dto' ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">PHP 8.2 DTO</button>
+        <button type="button" onclick={() => (phpMode = 'array')} class="h-7 rounded px-2.5 font-mono text-xs cursor-pointer {phpMode === 'array' ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">PHP Array</button>
+        <button type="button" onclick={() => (phpMode = 'dto')} class="h-7 rounded px-2.5 font-mono text-xs cursor-pointer {phpMode === 'dto' ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">PHP 8.2 DTO</button>
       </div>
       {#if phpMode === 'array'}
         <label class="inline-flex items-center gap-1.5 rounded-md border border-surface-700 bg-surface-850 px-2.5 h-8 text-xs text-ink-secondary cursor-pointer">
@@ -105,7 +105,7 @@
       {/if}
     {:else if mode === 'cpp'}
       <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 px-2 h-8 gap-1.5">
-        <span class="font-mono text-[10px] uppercase text-ink-muted">Namespace</span>
+        <span class="font-mono text-xs uppercase text-ink-muted">Namespace</span>
         <input bind:value={cppNamespace} type="text" class="w-20 bg-transparent font-mono text-xs text-ink-primary focus:outline-none" />
       </div>
     {/if}

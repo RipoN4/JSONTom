@@ -9,7 +9,8 @@
     "preview": "astro preview",
     "cf:dev": "astro build && wrangler dev",
     "cf:deploy": "astro build && wrangler deploy",
-    "check": "astro check"
+    "check": "astro check",
+    "indexnow": "node scripts/submit-indexnow.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.3.0",

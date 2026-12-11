@@ -51,7 +51,7 @@
 <div class="flex h-full flex-1 flex-col min-h-0 overflow-hidden">
   <div class="grid flex-1 min-h-0 overflow-hidden lg:grid-cols-2 lg:divide-x divide-surface-700">
     <div class="flex flex-col min-h-0 overflow-hidden">
-      <div class="flex h-9 shrink-0 items-center border-b border-surface-700 bg-surface-900/70 px-3 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+      <div class="flex h-9 shrink-0 items-center border-b border-surface-700 bg-surface-900/70 px-3 text-xs font-semibold uppercase tracking-wider text-ink-muted">
         Input JSON
       </div>
       <div class="flex-1 min-h-0 overflow-hidden">
@@ -65,7 +65,7 @@
       {:else}
         <div class="rounded-lg border border-surface-700 bg-surface-900 overflow-hidden">
           <div class="flex items-center justify-between border-b border-surface-700 px-3 py-2">
-            <span class="font-mono text-[11px] font-semibold uppercase text-ink-muted">Canonical JSON (RFC 8785 JCS)</span>
+            <span class="font-mono text-xs font-semibold uppercase text-ink-muted">Canonical JSON (RFC 8785 JCS)</span>
             <button type="button" onclick={() => copyVal('jcs', canon.output)} class="inline-flex items-center gap-1 font-mono text-xs text-accent-text cursor-pointer">
               {#if copiedKey === 'jcs'}<Check class="h-3.5 w-3.5" /> Copied{:else}<Copy class="h-3.5 w-3.5" /> Copy{/if}
             </button>
@@ -80,12 +80,12 @@
         ]) as h}
           <div class="rounded-lg border border-surface-700 bg-surface-900 p-3 space-y-1.5">
             <div class="flex items-center justify-between">
-              <span class="font-mono text-[10px] font-semibold uppercase text-ink-muted">{h.label}</span>
-              <button type="button" onclick={() => copyVal(h.key, h.val)} class="inline-flex items-center gap-1 font-mono text-[11px] text-ink-secondary hover:text-ink-primary cursor-pointer">
+              <span class="font-mono text-xs font-semibold uppercase text-ink-muted">{h.label}</span>
+              <button type="button" onclick={() => copyVal(h.key, h.val)} class="inline-flex items-center gap-1 font-mono text-xs text-ink-secondary hover:text-ink-primary cursor-pointer">
                 {#if copiedKey === h.key}<Check class="h-3 w-3 text-emerald-400" /> Copied{:else}<Copy class="h-3 w-3" /> Copy{/if}
               </button>
             </div>
-            <div class="font-mono text-xs text-ink-primary break-all select-all">{h.val || '—'}</div>
+            <div class="font-mono text-xs text-ink-primary break-all select-all">{h.val || '-'}</div>
           </div>
         {/each}
       {/if}
@@ -93,7 +93,7 @@
   </div>
 
   <CrossToolSyncBar currentSlug="json-canonicalizer" getPayload={() => canon.output || input} />
-  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-[11px] text-ink-muted select-none">
+  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-xs text-ink-muted select-none">
     <span>RFC 8785 JCS + Native Web Crypto API</span>
     <a href="#tool-guide" class="inline-flex items-center gap-1 text-ink-secondary hover:text-ink-primary"><span>Guide</span><ChevronDown class="h-3 w-3" /></a>
   </div>

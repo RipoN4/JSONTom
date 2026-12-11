@@ -91,7 +91,7 @@
 
   <div class="grid flex-1 min-h-0 overflow-hidden md:grid-cols-2 md:divide-x divide-surface-700">
     <div class="flex flex-col min-h-0 overflow-hidden bg-surface-900">
-      <div class="flex h-9 shrink-0 items-center justify-between border-b border-surface-700 px-3 font-mono text-[11px] text-ink-muted">
+      <div class="flex h-9 shrink-0 items-center justify-between border-b border-surface-700 px-3 font-mono text-xs text-ink-muted">
         <span>{fileName ? `${fileName} (${formatBytes(fileSize)})` : 'No file loaded'}</span>
         <span>{filtered.length} entries</span>
       </div>
@@ -127,7 +127,7 @@
     </div>
 
     <div class="flex flex-col min-h-0 overflow-hidden bg-surface-850 border-t md:border-t-0 border-surface-700">
-      <div class="flex h-9 shrink-0 items-center border-b border-surface-700 bg-surface-900/70 px-3 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+      <div class="flex h-9 shrink-0 items-center border-b border-surface-700 bg-surface-900/70 px-3 text-xs font-semibold uppercase tracking-wider text-ink-muted">
         Selected Node Inspector
       </div>
       <pre class="flex-1 overflow-auto p-3.5 font-mono text-xs leading-relaxed text-ink-primary select-text">{selectedRaw || '// Click any record on the left to inspect its full JSON'}</pre>
@@ -135,7 +135,7 @@
   </div>
 
   <CrossToolSyncBar currentSlug="large-json-viewer" getPayload={() => selectedRaw} />
-  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-[11px] text-ink-muted select-none">
+  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-xs text-ink-muted select-none">
     <span>Chunked Virtual Pagination · 50 Records Per Page</span>
     <a href="#tool-guide" class="inline-flex items-center gap-1 text-ink-secondary hover:text-ink-primary"><span>Guide</span><ChevronDown class="h-3 w-3" /></a>
   </div>

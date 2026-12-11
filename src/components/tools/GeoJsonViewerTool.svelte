@@ -137,7 +137,7 @@
 
         {#if r.bbox}
           <div class="rounded-lg border border-surface-700 bg-surface-900 p-3 font-mono text-xs">
-            <div class="text-[10px] uppercase text-ink-muted mb-1">Bounding Box (RFC 7946 bbox)</div>
+            <div class="text-xs uppercase text-ink-muted mb-1">Bounding Box (RFC 7946 bbox)</div>
             <div class="text-ink-primary select-all">[{r.bbox.map((n) => Number(n.toFixed(5))).join(', ')}]</div>
           </div>
         {/if}
@@ -162,7 +162,7 @@
   </div>
 
   <CrossToolSyncBar currentSlug="geojson-viewer" getPayload={() => input} />
-  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-[11px] text-ink-muted select-none">
+  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-xs text-ink-muted select-none">
     <span>RFC 7946 GeoJSON Validator & Bounding Box Inspector</span>
     <a href="#tool-guide" class="inline-flex items-center gap-1 text-ink-secondary hover:text-ink-primary"><span>Guide</span><ChevronDown class="h-3 w-3" /></a>
   </div>

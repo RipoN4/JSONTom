@@ -127,7 +127,7 @@ function inferFixHint(raw: string, msg: string): string {
     return 'Comments (// or /* */) are not allowed in standard JSON. Remove them or use Auto-Fixer.';
   }
   if (lower.includes('unexpected end')) {
-    return 'The JSON ends abruptly—likely a missing closing brace }, bracket ], or quote ".';
+    return 'The JSON ends abruptly-likely a missing closing brace }, bracket ], or quote ".';
   }
   if (lower.includes('property name')) {
     return 'Object keys must be wrapped in double quotes (e.g. "key": value).';

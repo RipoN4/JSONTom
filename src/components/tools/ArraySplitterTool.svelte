@@ -52,8 +52,8 @@
   <div class="flex flex-wrap items-center justify-between gap-2 border-b border-surface-700 bg-surface-900 px-3 py-2 select-none">
     <div class="flex flex-wrap items-center gap-2">
       <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 p-0.5 text-xs">
-        <button type="button" onclick={() => (mode = 'bySize')} class="h-7 rounded px-2.5 font-mono text-[11px] cursor-pointer {mode === 'bySize' ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">Items / Chunk</button>
-        <button type="button" onclick={() => (mode = 'byCount')} class="h-7 rounded px-2.5 font-mono text-[11px] cursor-pointer {mode === 'byCount' ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">Total Chunks</button>
+        <button type="button" onclick={() => (mode = 'bySize')} class="h-7 rounded px-2.5 font-mono text-xs cursor-pointer {mode === 'bySize' ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">Items / Chunk</button>
+        <button type="button" onclick={() => (mode = 'byCount')} class="h-7 rounded px-2.5 font-mono text-xs cursor-pointer {mode === 'byCount' ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">Total Chunks</button>
       </div>
       <input bind:value type="number" min="1" max="50000" class="h-8 w-20 rounded-md border border-surface-700 bg-surface-850 px-2 font-mono text-xs text-ink-primary focus:border-accent-border focus:outline-none" />
       <span class="font-mono text-xs text-ink-muted">{split.chunks.length} chunks · {split.totalItems} items</span>
@@ -72,7 +72,7 @@
 
   <div class="grid flex-1 min-h-0 overflow-hidden md:grid-cols-2 md:divide-x divide-surface-700">
     <div class="flex flex-col min-h-0 overflow-hidden">
-      <div class="flex h-9 shrink-0 items-center border-b border-surface-700 bg-surface-900/70 px-3 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+      <div class="flex h-9 shrink-0 items-center border-b border-surface-700 bg-surface-900/70 px-3 text-xs font-semibold uppercase tracking-wider text-ink-muted">
         Source JSON Array
       </div>
       <div class="flex-1 min-h-0 overflow-hidden">
@@ -86,7 +86,7 @@
           <button
             type="button"
             onclick={() => (activeChunk = i)}
-            class="h-6 shrink-0 rounded px-2 font-mono text-[11px] cursor-pointer {Math.min(activeChunk, split.chunks.length - 1) === i
+            class="h-6 shrink-0 rounded px-2 font-mono text-xs cursor-pointer {Math.min(activeChunk, split.chunks.length - 1) === i
               ? 'bg-accent-soft text-accent-text border border-accent-border'
               : 'text-ink-secondary hover:bg-surface-800 border border-transparent'}"
           >
@@ -106,7 +106,7 @@
   </div>
 
   <CrossToolSyncBar currentSlug="json-splitter" getPayload={() => currentChunkText || input} />
-  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-[11px] text-ink-muted select-none">
+  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-xs text-ink-muted select-none">
     <span>Split large arrays into API-safe batch chunks</span>
     <a href="#tool-guide" class="inline-flex items-center gap-1 text-ink-secondary hover:text-ink-primary"><span>Guide</span><ChevronDown class="h-3 w-3" /></a>
   </div>

@@ -102,7 +102,7 @@
 
     {#if isArray}
       <span class="text-ink-muted">[</span>
-      <span class="rounded border border-surface-700 bg-surface-900 px-1.5 text-[10px] text-ink-muted">
+      <span class="rounded border border-surface-700 bg-surface-900 px-1.5 text-xs text-ink-muted">
         {entries.length} {entries.length === 1 ? 'item' : 'items'}
       </span>
       {#if !expanded}
@@ -110,7 +110,7 @@
       {/if}
     {:else if isObject}
       <span class="text-ink-muted">{'{'}</span>
-      <span class="rounded border border-surface-700 bg-surface-900 px-1.5 text-[10px] text-ink-muted">
+      <span class="rounded border border-surface-700 bg-surface-900 px-1.5 text-xs text-ink-muted">
         {entries.length} {entries.length === 1 ? 'key' : 'keys'}
       </span>
       {#if !expanded}
@@ -130,7 +130,7 @@
       type="button"
       onclick={copyPath}
       title={`Copy JSONPath: ${path}`}
-      class="ml-auto opacity-0 group-hover:opacity-100 inline-flex items-center gap-1 rounded border border-surface-700 bg-surface-900 px-1.5 py-0.5 text-[10px] text-ink-muted hover:text-ink-primary transition-opacity cursor-pointer"
+      class="ml-auto opacity-0 group-hover:opacity-100 inline-flex items-center gap-1 rounded border border-surface-700 bg-surface-900 px-1.5 py-0.5 text-xs text-ink-muted hover:text-ink-primary transition-opacity cursor-pointer"
     >
       {#if copiedHere}
         <Check class="h-2.5 w-2.5 text-emerald-400" />

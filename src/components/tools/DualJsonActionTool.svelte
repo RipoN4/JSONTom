@@ -74,23 +74,23 @@
     <div class="flex flex-wrap items-center gap-2">
       {#if mode === 'merge'}
         <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 p-0.5 text-xs">
-          <span class="px-2 font-mono text-[10px] uppercase text-ink-muted">Arrays</span>
+          <span class="px-2 font-mono text-xs uppercase text-ink-muted">Arrays</span>
           {#each (['unique', 'concat', 'replace'] as const) as st}
-            <button type="button" onclick={() => (arrayStrategy = st)} class="h-7 rounded px-2 font-mono text-[11px] capitalize cursor-pointer {arrayStrategy === st ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">{st}</button>
+            <button type="button" onclick={() => (arrayStrategy = st)} class="h-7 rounded px-2 font-mono text-xs capitalize cursor-pointer {arrayStrategy === st ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">{st}</button>
           {/each}
         </div>
       {:else if mode === 'patch'}
         <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 p-0.5 text-xs">
-          <button type="button" onclick={() => (patchAction = 'generate')} class="h-7 rounded px-2.5 font-mono text-[11px] cursor-pointer {patchAction === 'generate' ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">Generate Patch</button>
-          <button type="button" onclick={() => (patchAction = 'apply')} class="h-7 rounded px-2.5 font-mono text-[11px] cursor-pointer {patchAction === 'apply' ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">Apply Patch</button>
+          <button type="button" onclick={() => (patchAction = 'generate')} class="h-7 rounded px-2.5 font-mono text-xs cursor-pointer {patchAction === 'generate' ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">Generate Patch</button>
+          <button type="button" onclick={() => (patchAction = 'apply')} class="h-7 rounded px-2.5 font-mono text-xs cursor-pointer {patchAction === 'apply' ? 'bg-accent-soft text-accent-text border border-accent-border' : 'text-ink-secondary border border-transparent'}">Apply Patch</button>
         </div>
       {:else if schemaRes}
         {#if schemaRes.parseError}
-          <span class="rounded px-2.5 py-1 font-mono text-[11px] pill-err">Syntax Error</span>
+          <span class="rounded px-2.5 py-1 font-mono text-xs pill-err">Syntax Error</span>
         {:else if schemaRes.valid}
-          <span class="rounded px-2.5 py-1 font-mono text-[11px] pill-ok">Valid Against Schema</span>
+          <span class="rounded px-2.5 py-1 font-mono text-xs pill-ok">Valid Against Schema</span>
         {:else}
-          <span class="rounded px-2.5 py-1 font-mono text-[11px] pill-err">{schemaRes.violations.length} Schema Violations</span>
+          <span class="rounded px-2.5 py-1 font-mono text-xs pill-err">{schemaRes.violations.length} Schema Violations</span>
         {/if}
       {/if}
     </div>
@@ -109,7 +109,7 @@
   <!-- 2 Input Editors (top half) -->
   <div class="grid h-[48%] min-h-[180px] shrink-0 overflow-hidden md:grid-cols-2 md:divide-x divide-surface-700 border-b border-surface-700">
     <div class="flex flex-col min-h-0 overflow-hidden">
-      <div class="flex h-8 shrink-0 items-center border-b border-surface-700 bg-surface-900/70 px-3 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+      <div class="flex h-8 shrink-0 items-center border-b border-surface-700 bg-surface-900/70 px-3 text-xs font-semibold uppercase tracking-wider text-ink-muted">
         {DEFAULTS[mode].labelA}
       </div>
       <div class="flex-1 min-h-0 overflow-hidden">
@@ -117,7 +117,7 @@
       </div>
     </div>
     <div class="flex flex-col min-h-0 overflow-hidden border-t md:border-t-0 border-surface-700">
-      <div class="flex h-8 shrink-0 items-center border-b border-surface-700 bg-surface-900/70 px-3 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+      <div class="flex h-8 shrink-0 items-center border-b border-surface-700 bg-surface-900/70 px-3 text-xs font-semibold uppercase tracking-wider text-ink-muted">
         {mode === 'patch' && patchAction === 'apply' ? 'RFC 6902 Patch Array' : DEFAULTS[mode].labelB}
       </div>
       <div class="flex-1 min-h-0 overflow-hidden">
@@ -159,7 +159,7 @@
 
   <CrossToolSyncBar currentSlug={slug} getPayload={() => outputText || leftInput} />
 
-  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-[11px] text-ink-muted select-none">
+  <div class="flex items-center justify-between border-t border-surface-700 bg-surface-900 px-3 py-2 font-mono text-xs text-ink-muted select-none">
     <span>{mode === 'merge' ? 'Deep Recursive Merge' : mode === 'patch' ? 'RFC 6902 JSON Patch' : 'JSON Schema Validator'}</span>
     <a href="#tool-guide" class="inline-flex items-center gap-1 text-ink-secondary hover:text-ink-primary">
       <span>Guide</span>

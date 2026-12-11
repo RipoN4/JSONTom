@@ -44,7 +44,7 @@
         <button
           type="button"
           onclick={() => (provider = p.id)}
-          class="h-7 rounded px-2.5 font-mono text-[11px] cursor-pointer {provider === p.id
+          class="h-7 rounded px-2.5 font-mono text-xs cursor-pointer {provider === p.id
             ? 'bg-accent-soft text-accent-text border border-accent-border'
             : 'text-ink-secondary border border-transparent'}"
         >
@@ -55,7 +55,7 @@
 
     {#if provider !== 'gemini'}
       <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 px-2 h-8 gap-1.5">
-        <span class="font-mono text-[10px] uppercase text-ink-muted">Name</span>
+        <span class="font-mono text-xs uppercase text-ink-muted">Name</span>
         <input bind:value={schemaName} type="text" class="w-28 bg-transparent font-mono text-xs text-ink-primary focus:outline-none" />
       </div>
     {/if}

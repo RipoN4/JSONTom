@@ -59,7 +59,7 @@
       <button
         type="button"
         onclick={() => setDirection('json-to-yaml')}
-        class="h-7 rounded px-2.5 font-mono text-[11px] cursor-pointer {direction === 'json-to-yaml'
+        class="h-7 rounded px-2.5 font-mono text-xs cursor-pointer {direction === 'json-to-yaml'
           ? 'bg-accent-soft text-accent-text border border-accent-border'
           : 'text-ink-secondary border border-transparent'}"
       >
@@ -68,7 +68,7 @@
       <button
         type="button"
         onclick={() => setDirection('yaml-to-json')}
-        class="h-7 rounded px-2.5 font-mono text-[11px] cursor-pointer {direction === 'yaml-to-json'
+        class="h-7 rounded px-2.5 font-mono text-xs cursor-pointer {direction === 'yaml-to-json'
           ? 'bg-accent-soft text-accent-text border border-accent-border'
           : 'text-ink-secondary border border-transparent'}"
       >
@@ -77,12 +77,12 @@
     </div>
 
     <div class="inline-flex items-center rounded-md border border-surface-700 bg-surface-850 p-0.5 text-xs">
-      <span class="px-2 font-mono text-[10px] uppercase text-ink-muted">Indent</span>
+      <span class="px-2 font-mono text-xs uppercase text-ink-muted">Indent</span>
       {#each [2, 4] as sp}
         <button
           type="button"
           onclick={() => (indent = sp)}
-          class="h-7 rounded px-2 font-mono text-[11px] cursor-pointer {indent === sp
+          class="h-7 rounded px-2 font-mono text-xs cursor-pointer {indent === sp
             ? 'bg-accent-soft text-accent-text border border-accent-border'
             : 'text-ink-secondary border border-transparent'}"
         >

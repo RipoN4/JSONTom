@@ -45,7 +45,7 @@
 
   <!-- Subtitle -->
   <text x="88" y="424" fill="#64748b" font-family="Inter, system-ui, sans-serif" font-size="24">
-    Format · Validate · Auto-Fix · Diff · Tree · Query · Convert · Codegen — 100% Local
+    Format · Validate · Auto-Fix · Diff · Tree · Query · Convert · Codegen - 100% Local
   </text>
 
   <!-- Bottom feature strip -->
