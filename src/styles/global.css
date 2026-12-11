@@ -63,6 +63,10 @@
   --pill-info-bg: rgba(168, 85, 247, 0.14);
   --pill-info-border: rgba(168, 85, 247, 0.35);
   --pill-info-text: #d8b4fe;
+
+  --ambient-glow-1: rgba(59, 130, 246, 0.34);
+  --ambient-glow-2: rgba(99, 102, 241, 0.22);
+  --ambient-glow-3: rgba(16, 185, 129, 0.18);
 }
 
 [data-theme="light"] {
@@ -105,6 +109,10 @@
   --pill-info-bg: rgba(168, 85, 247, 0.12);
   --pill-info-border: rgba(168, 85, 247, 0.30);
   --pill-info-text: #6d28d9;
+
+  --ambient-glow-1: rgba(59, 130, 246, 0.16);
+  --ambient-glow-2: rgba(99, 102, 241, 0.12);
+  --ambient-glow-3: rgba(16, 185, 129, 0.11);
 }
 
 @layer base {
@@ -119,6 +127,11 @@
 
   body {
     background-color: var(--surface-950);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -12%, var(--ambient-glow-1), transparent 65%),
+      radial-gradient(ellipse 50% 50% at 92% 20%, var(--ambient-glow-2), transparent 62%),
+      radial-gradient(ellipse 50% 48% at 8% 90%, var(--ambient-glow-3), transparent 62%);
+    background-attachment: fixed;
     color: var(--text-primary);
     min-height: 100dvh;
     overflow-x: hidden;

@@ -7,6 +7,16 @@
 
   let mobileOpen = $state(false);
   let filter = $state('');
+  let desktopNav: HTMLElement | undefined = $state();
+  let mobileNav: HTMLElement | undefined = $state();
+
+  function scrollActiveIntoView(container: HTMLElement | undefined) {
+    if (!container) return;
+    const active = container.querySelector<HTMLElement>('[data-active="true"]');
+    if (!active) return;
+    const targetTop = active.offsetTop - container.clientHeight / 2 + active.clientHeight / 2;
+    container.scrollTop = Math.max(0, targetTop);
+  }
 
   const grouped = $derived.by(() => {
     const q = filter.trim().toLowerCase();
@@ -24,8 +34,12 @@
   });
 
   onMount(() => {
+    scrollActiveIntoView(desktopNav);
     const onToggle = () => {
       mobileOpen = !mobileOpen;
+      if (mobileOpen) {
+        requestAnimationFrame(() => scrollActiveIntoView(mobileNav));
+      }
     };
     window.addEventListener('jsontom:toggle-sidebar', onToggle);
     return () => window.removeEventListener('jsontom:toggle-sidebar', onToggle);
@@ -50,7 +64,7 @@
     </div>
   </div>
 
-  <nav class="flex-1 overflow-y-auto p-2 space-y-4">
+  <nav bind:this={desktopNav} class="relative flex-1 overflow-y-auto p-2 space-y-4">
     {#each grouped as group (group.id)}
       <div>
         <div class="mb-1 px-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">
@@ -63,6 +77,8 @@
               {#if tool.ready}
                 <a
                   href={`/${tool.slug}`}
+                  data-active={isActive ? 'true' : undefined}
+                  aria-current={isActive ? 'page' : undefined}
                   class="flex items-center justify-between gap-2 rounded-md px-2 py-1.5 text-xs transition-colors {isActive
                     ? 'bg-accent-soft text-accent-text border border-accent-border font-medium'
                     : 'text-ink-secondary hover:bg-surface-800 hover:text-ink-primary border border-transparent'}"
@@ -120,7 +136,7 @@
         />
       </div>
 
-      <nav class="flex-1 overflow-y-auto p-2.5 space-y-4">
+      <nav bind:this={mobileNav} class="relative flex-1 overflow-y-auto p-2.5 space-y-4">
         {#each grouped as group (group.id)}
           <div>
             <div class="mb-1 px-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">
@@ -133,6 +149,8 @@
                   {#if tool.ready}
                     <a
                       href={`/${tool.slug}`}
+                      data-active={isActive ? 'true' : undefined}
+                      aria-current={isActive ? 'page' : undefined}
                       onclick={() => (mobileOpen = false)}
                       class="flex items-center justify-between rounded-md px-2.5 py-2 text-xs {isActive
                         ? 'bg-accent-soft text-accent-text border border-accent-border font-medium'

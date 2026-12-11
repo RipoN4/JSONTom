@@ -2,65 +2,152 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import StudioHeader from '@/components/StudioHeader.astro';
 import StudioFooter from '@/components/StudioFooter.astro';
+import CliTerminalDemo from '@/components/CliTerminalDemo.svelte';
 
 const commands = [
-  { cmd: 'npx jsontom format data.json --sort', desc: 'Pretty-print JSON and recursively sort keys A–Z' },
-  { cmd: 'cat payload.json | npx jsontom minify', desc: 'Minify JSON from stdin into a single compact line' },
-  { cmd: 'npx jsontom validate config.json', desc: 'Strict RFC 8259 check (exits 0 on valid, 1 on error for CI)' },
-  { cmd: 'npx jsontom to-ts response.json --root ApiResponse', desc: 'Generate TypeScript interfaces from a JSON file' },
-  { cmd: 'npx jsontom to-csv users.json > users.csv', desc: 'Flatten JSON array objects into CSV' },
-  { cmd: 'npx jsontom diff staging.json prod.json', desc: 'Semantic diff ignoring whitespace and key ordering' },
-  { cmd: 'npx jsontom redact logs.json', desc: 'Mask emails, passwords, tokens, and API keys' },
-  { cmd: 'npx jsontom flatten locale.json', desc: 'Flatten nested JSON to dot-notation key maps' },
-  { cmd: 'npx jsontom unflatten flat.json', desc: 'Reconstruct nested JSON from dot-notation keys' },
-  { cmd: 'npx jsontom stats payload.json', desc: 'Print raw bytes, minified bytes, key count, and max depth' },
+  { cmd: 'npx jsontom format data.json --sort', flags: '--sort, --indent <n>', desc: 'Pretty-print JSON and optionally sort all keys A-Z recursively.' },
+  { cmd: 'cat payload.json | npx jsontom minify', flags: 'stdin or file', desc: 'Strip whitespace and newlines into a single compact line.' },
+  { cmd: 'npx jsontom validate config.json', flags: 'Exit 0 / 1', desc: 'Strict RFC 8259 check. Exits 0 on valid JSON and 1 on errors for CI.' },
+  { cmd: 'npx jsontom to-ts response.json --root ApiResponse', flags: '--root <Name>', desc: 'Generate clean TypeScript interfaces directly from a JSON file.' },
+  { cmd: 'npx jsontom to-csv users.json > users.csv', flags: 'stdout redirect', desc: 'Flatten an array of JSON objects into RFC-4180 CSV.' },
+  { cmd: 'npx jsontom diff staging.json prod.json', flags: '2 file args', desc: 'Semantic JSON diff ignoring whitespace and object key order.' },
+  { cmd: 'npx jsontom redact logs.json', flags: 'stdin or file', desc: 'Mask emails, API keys, passwords, and bearer tokens before sharing.' },
+  { cmd: 'npx jsontom flatten locale.json', flags: 'stdin or file', desc: 'Flatten nested JSON objects into dot-notation key maps.' },
+  { cmd: 'npx jsontom unflatten flat.json', flags: 'stdin or file', desc: 'Reconstruct nested JSON objects from dot-notation keys.' },
+  { cmd: 'npx jsontom stats payload.json', flags: 'stdin or file', desc: 'Print raw size, minified size, total keys, and maximum nesting depth.' },
 ];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'JSON TOM CLI (jsontom)',
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Windows, macOS, Linux',
+  url: 'https://jsontom.com/cli',
+  downloadUrl: 'https://www.npmjs.com/package/jsontom',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  description: 'Zero-dependency Node.js CLI for formatting, validating, sorting, diffing, redacting, and converting JSON to TypeScript or CSV.',
+};
 ---
 
 <BaseLayout
   title="JSON TOM CLI (npx jsontom) - Zero-Dependency JSON Command Line Tool"
-  description="Format, validate, sort, diff, redact, and convert JSON to TypeScript or CSV directly from your terminal with npx jsontom."
+  description="Format, validate, sort, diff, redact, and convert JSON to TypeScript or CSV from your terminal or CI/CD pipeline using npx jsontom. Zero dependencies on Node.js 18+."
   canonicalPath="/cli"
+  jsonLd={jsonLd}
 >
   <div class="flex min-h-dvh flex-col">
     <StudioHeader currentToolName="CLI (npx jsontom)" />
 
-    <main class="mx-auto w-full max-w-4xl flex-1 space-y-8 px-4 py-8 sm:px-6">
-      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between border-b border-surface-700 pb-5">
-        <div class="space-y-1.5">
-          <h1 class="text-2xl font-semibold tracking-tight text-ink-primary">JSON TOM CLI (<code class="font-mono text-accent-text">npx jsontom</code>)</h1>
+    <main class="mx-auto w-full max-w-5xl flex-1 space-y-12 px-4 py-10 sm:px-6">
+      <!-- Hero -->
+      <section class="flex flex-col gap-4 border-b border-surface-700 pb-8 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-2xl space-y-2">
+          <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink-primary">
+            JSON TOM CLI (<code class="font-mono text-accent-text">npx jsontom</code>)
+          </h1>
           <p class="text-sm leading-relaxed text-ink-secondary">
-            Zero-dependency Node.js CLI companion to JSONTom.com. Pipe JSON via stdin or pass file paths for instant local terminal and CI/CD automation.
+            Zero-dependency Node.js CLI for formatting, validating, diffing, redacting, and converting JSON in your terminal or CI/CD pipelines. Works via stdin pipes or file paths with no global install required.
           </p>
         </div>
-        <a
-          href="https://github.com/RipoN4/JSONTom/tree/main/packages/cli"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex h-9 shrink-0 items-center rounded-md border border-accent-border bg-accent px-4 text-xs font-medium text-white hover:bg-accent-hover transition-colors"
-        >
-          View CLI on GitHub →
-        </a>
-      </div>
 
-      <div class="overflow-x-auto rounded-lg border border-surface-700 bg-surface-900">
-        <table class="w-full text-left text-xs">
-          <thead class="border-b border-surface-700 bg-surface-850 font-mono text-xs uppercase text-ink-muted">
-            <tr>
-              <th class="px-4 py-2.5">Command</th>
-              <th class="px-4 py-2.5">What It Does</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-surface-700">
-            {commands.map((c) => (
-              <tr class="hover:bg-surface-800/50">
-                <td class="px-4 py-2.5 font-mono text-accent-text whitespace-nowrap select-all">{c.cmd}</td>
-                <td class="px-4 py-2.5 text-ink-secondary">{c.desc}</td>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a
+            href="https://www.npmjs.com/package/jsontom"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-9 items-center gap-2 rounded-md border border-rose-500/40 bg-rose-500/15 px-3.5 py-2 text-xs font-semibold text-rose-300 hover:bg-rose-500/25 transition-colors"
+          >
+            <img src="/images/brands/npm.svg" alt="npm" width="14" height="14" class="h-3.5 w-3.5 object-contain" />
+            View on npm ↗
+          </a>
+          <a
+            href="https://github.com/RipoN4/JSONTom/tree/main/packages/cli"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-9 items-center rounded-md border border-surface-700 bg-surface-900 px-3.5 py-2 text-xs font-medium text-ink-primary hover:border-accent-border transition-colors"
+          >
+            Source on GitHub ↗
+          </a>
+        </div>
+      </section>
+
+      <!-- Live Animated Interactive Terminal -->
+      <section class="space-y-3">
+        <div class="flex items-baseline justify-between gap-2">
+          <h2 class="text-sm font-semibold text-ink-primary">Interactive Terminal Preview</h2>
+          <span class="text-xs text-ink-muted">Click any command tab to watch it run</span>
+        </div>
+        <CliTerminalDemo client:load />
+      </section>
+
+      <!-- Install Options -->
+      <section class="grid gap-4 md:grid-cols-2">
+        <div class="rounded-lg border border-surface-700 bg-surface-900 p-5 space-y-2.5">
+          <h2 class="text-sm font-semibold text-ink-primary">Run Instantly (No Install)</h2>
+          <p class="text-xs text-ink-secondary">Run any command directly with <code class="font-mono">npx</code> on Node.js 18+:</p>
+          <pre class="overflow-x-auto rounded-md border border-surface-700 bg-surface-950 p-3 font-mono text-xs text-accent-text select-all">npx jsontom format data.json --sort</pre>
+        </div>
+
+        <div class="rounded-lg border border-surface-700 bg-surface-900 p-5 space-y-2.5">
+          <h2 class="text-sm font-semibold text-ink-primary">Install Globally</h2>
+          <p class="text-xs text-ink-secondary">Install once to use the short <code class="font-mono">jsontom</code> binary anywhere:</p>
+          <pre class="overflow-x-auto rounded-md border border-surface-700 bg-surface-950 p-3 font-mono text-xs text-accent-text select-all">npm install -g jsontom</pre>
+        </div>
+      </section>
+
+      <!-- Full Command Reference -->
+      <section class="space-y-3">
+        <div class="space-y-1">
+          <h2 class="text-base font-semibold text-ink-primary">Command &amp; Flag Reference</h2>
+          <p class="text-xs text-ink-secondary">Every command accepts either a file path argument or piped <code class="font-mono">stdin</code> and writes clean output to <code class="font-mono">stdout</code>.</p>
+        </div>
+
+        <div class="overflow-x-auto rounded-lg border border-surface-700 bg-surface-900">
+          <table class="w-full text-left text-xs">
+            <thead class="border-b border-surface-700 bg-surface-850 font-mono text-xs uppercase text-ink-muted">
+              <tr>
+                <th class="px-4 py-3">Command</th>
+                <th class="px-4 py-3">Flags / Input</th>
+                <th class="px-4 py-3">What It Does</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody class="divide-y divide-surface-700">
+              {commands.map((c) => (
+                <tr class="hover:bg-surface-800/50">
+                  <td class="px-4 py-3 font-mono text-accent-text whitespace-nowrap select-all">{c.cmd}</td>
+                  <td class="px-4 py-3 font-mono text-ink-muted whitespace-nowrap">{c.flags}</td>
+                  <td class="px-4 py-3 text-ink-secondary">{c.desc}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Real-World Workflow & CI Recipes -->
+      <section class="space-y-4">
+        <h2 class="text-base font-semibold text-ink-primary">Real-World Terminal &amp; CI Recipes</h2>
+        <div class="grid gap-4 md:grid-cols-2">
+          <div class="rounded-lg border border-surface-700 bg-surface-900 p-5 space-y-2.5">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-ink-primary">Validate JSON in GitHub Actions</h3>
+            <p class="text-xs text-ink-secondary">Fail pull requests automatically if any config file has broken JSON syntax:</p>
+            <pre class="overflow-x-auto rounded-md border border-surface-700 bg-surface-950 p-3 font-mono text-xs text-ink-primary">{`- name: Validate JSON configs
+  run: |
+    for f in config/*.json; do
+      npx --yes jsontom validate "$f"
+    done`}</pre>
+          </div>
+
+          <div class="rounded-lg border border-surface-700 bg-surface-900 p-5 space-y-2.5">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-ink-primary">Pipe Live API to TypeScript Types</h3>
+            <p class="text-xs text-ink-secondary">Fetch an endpoint with <code class="font-mono">curl</code> and write typed interfaces straight into your repo:</p>
+            <pre class="overflow-x-auto rounded-md border border-surface-700 bg-surface-950 p-3 font-mono text-xs text-ink-primary">{`curl -s https://api.github.com/repos/RipoN4/JSONTom \\
+  | npx jsontom to-ts --root RepoInfo \\
+  > src/types/repo.ts`}</pre>
+          </div>
+        </div>
+      </section>
     </main>
 
     <StudioFooter />

@@ -6,19 +6,63 @@ import QuickPasteLauncher from '@/components/QuickPasteLauncher.svelte';
 import { TOOL_CATEGORIES, getToolsByCategory } from '@/data/tools';
 import { getToolIcon } from '@/data/tool-icons';
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'JSON TOM',
-  url: 'https://jsontom.com',
-  description:
-    'Fast, browser-based JSON workbench. Format, validate, repair, diff, inspect, and convert JSON to YAML, CSV, XML, TOML, SQL, Excel, TypeScript, Go, Rust, Python, and more.',
-};
+const faqs = [
+  {
+    q: 'Is my JSON data uploaded to a server?',
+    a: 'No. Every formatter, validator, diff engine, and converter on JSON TOM executes 100% locally inside your browser using JavaScript. Sensitive API responses, JWTs, and production configs never leave your device.',
+  },
+  {
+    q: 'What makes JSON TOM different from other online JSON formatters?',
+    a: 'All 70 tools share live Cross-Tool Sync in sessionStorage, so you can auto-fix broken JSON, inspect it in the interactive Tree Viewer, and convert it to TypeScript, CSV, or SQL without re-pasting.',
+  },
+  {
+    q: 'Can I fix broken JSON with trailing commas, comments, or single quotes?',
+    a: 'Yes. Open the Broken JSON Fixer (/json-fixer) to repair malformed JSON, strip JS-style comments, fix unquoted keys, and extract clean JSON blocks from LLM outputs.',
+  },
+  {
+    q: 'Does JSON TOM work offline or inside VS Code and the terminal?',
+    a: 'Yes. The web app works offline as a PWA, and you can also install our native Chrome, Firefox, and Edge extensions, the VS Code / Open VSX extension (12 local commands), or run npx jsontom in any terminal.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'JSON TOM',
+    url: 'https://jsontom.com',
+    description:
+      'Free online JSON formatter, validator, viewer, fixer, diff, and converter suite with 70 local browser tools.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'JSON TOM',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Any',
+    url: 'https://jsontom.com',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description:
+      '70 client-side JSON tools to format, validate, repair, diff, query, and convert JSON to CSV, YAML, XML, Excel, SQL, TypeScript, Go, Rust, and Python.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  },
+];
 ---
 
 <BaseLayout
-  title="JSON TOM - Fast Browser Workbench for Everything JSON"
-  description="Format, validate, auto-fix, diff, inspect, and convert JSON to YAML, CSV, XML, TOML, SQL, Excel, TypeScript, Go, Rust, and Python right in your browser."
+  title="JSON TOM - Free Online JSON Formatter, Validator, Viewer & 70 Local Tools"
+  description="Format, validate, fix, diff, inspect, and convert JSON to CSV, YAML, XML, Excel, SQL, TypeScript, Go, Rust, and Python. 70 fast, 100% local browser JSON tools."
   canonicalPath="/"
   jsonLd={jsonLd}
 >
@@ -32,10 +76,10 @@ const jsonLd = {
           <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div class="max-w-2xl space-y-1.5">
               <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-ink-primary">
-                Everything JSON, in One Fast Workbench
+                Free Online JSON Formatter, Validator &amp; Converter Tools
               </h1>
               <p class="text-xs sm:text-sm leading-relaxed text-ink-secondary">
-                Format, repair, diff, convert, and generate code from JSON locally in your browser. Every tool carries your active JSON straight into the next.
+                70 fast JSON tools that run 100% locally in your browser. Format, repair broken JSON, compare diffs, query with JSONPath or jq, and convert to CSV, YAML, Excel, SQL, TypeScript, Go, and Python with zero server uploads.
               </p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
@@ -122,6 +166,46 @@ const jsonLd = {
           );
         })}
       </div>
+
+      <!-- Below-the-fold SEO Intent & Developer Workflows Section -->
+      <section class="border-t border-surface-700 bg-surface-900/50 px-4 py-12 sm:px-6">
+        <div class="mx-auto max-w-7xl space-y-10">
+          <!-- 3 Core Engineering Pillars -->
+          <div class="grid gap-5 md:grid-cols-3">
+            <div class="rounded-lg border border-surface-700 bg-surface-900 p-5 space-y-2">
+              <h2 class="text-sm font-semibold text-ink-primary">100% Client-Side Privacy</h2>
+              <p class="text-xs leading-relaxed text-ink-secondary">
+                Paste production API responses, JWT payloads, AWS IAM policies, or HAR traces safely. Every parser and converter runs directly in your browser memory with zero network calls or server logs.
+              </p>
+            </div>
+            <div class="rounded-lg border border-surface-700 bg-surface-900 p-5 space-y-2">
+              <h2 class="text-sm font-semibold text-ink-primary">Seamless Cross-Tool Sync</h2>
+              <p class="text-xs leading-relaxed text-ink-secondary">
+                Chain JSON workflows without copy-pasting. Repair syntax errors in the <a href="/json-fixer" class="text-accent-hover hover:underline">JSON Fixer</a>, inspect keys in the <a href="/json-tree-viewer" class="text-accent-hover hover:underline">Tree Viewer</a>, and export straight to <a href="/json-to-typescript" class="text-accent-hover hover:underline">TypeScript</a> or <a href="/json-to-csv" class="text-accent-hover hover:underline">CSV</a>.
+              </p>
+            </div>
+            <div class="rounded-lg border border-surface-700 bg-surface-900 p-5 space-y-2">
+              <h2 class="text-sm font-semibold text-ink-primary">Web, Browser, Editor &amp; CLI</h2>
+              <p class="text-xs leading-relaxed text-ink-secondary">
+                Use all 70 tools online or offline as a PWA, install our <a href="/extensions" class="text-accent-hover hover:underline">Chrome, Edge, Firefox &amp; VS Code extensions</a>, or pipe JSON in your terminal with <a href="/cli" class="text-accent-hover hover:underline">npx jsontom</a>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Concise Developer FAQ -->
+          <div class="space-y-4">
+            <h2 class="text-base font-semibold tracking-tight text-ink-primary">Frequently Asked Questions</h2>
+            <div class="grid gap-4 md:grid-cols-2">
+              {faqs.map((item) => (
+                <div class="rounded-lg border border-surface-700 bg-surface-900 p-4 space-y-1.5">
+                  <h3 class="text-xs font-semibold text-ink-primary">{item.q}</h3>
+                  <p class="text-xs leading-relaxed text-ink-secondary">{item.a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <StudioFooter />
