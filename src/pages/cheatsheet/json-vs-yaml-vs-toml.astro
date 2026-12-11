@@ -1,0 +1,39 @@
+---
+import CheatsheetLayout from '@/layouts/CheatsheetLayout.astro';
+---
+
+<CheatsheetLayout
+  slug="json-vs-yaml-vs-toml"
+  title="JSON vs YAML vs TOML vs JSON5 — Which Config Format Should You Pick?"
+  seoTitle="JSON vs YAML vs TOML vs JSON5 — Complete Developer Comparison"
+  description="Side-by-side comparison of JSON, YAML, TOML, and JSON5 for APIs, Kubernetes, Rust, Python, and frontend configuration files."
+  primaryToolHref="/json-to-yaml"
+  primaryToolLabel="Convert JSON ↔ YAML"
+>
+  <div class="overflow-x-auto rounded-lg border border-surface-700 bg-surface-900">
+    <table class="w-full text-left text-xs">
+      <thead class="border-b border-surface-700 bg-surface-850 font-mono text-[10px] uppercase text-ink-muted">
+        <tr>
+          <th class="px-4 py-2.5">Feature</th>
+          <th class="px-4 py-2.5">JSON</th>
+          <th class="px-4 py-2.5">YAML</th>
+          <th class="px-4 py-2.5">TOML</th>
+          <th class="px-4 py-2.5">JSON5 / JSONC</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-surface-700">
+        <tr><td class="px-4 py-2.5 font-medium text-ink-primary">Comments</td><td class="px-4 py-2.5">No</td><td class="px-4 py-2.5">Yes (#)</td><td class="px-4 py-2.5">Yes (#)</td><td class="px-4 py-2.5">Yes (//, /* */)</td></tr>
+        <tr><td class="px-4 py-2.5 font-medium text-ink-primary">Trailing Commas</td><td class="px-4 py-2.5">No</td><td class="px-4 py-2.5">N/A</td><td class="px-4 py-2.5">Yes</td><td class="px-4 py-2.5">Yes</td></tr>
+        <tr><td class="px-4 py-2.5 font-medium text-ink-primary">Null Type</td><td class="px-4 py-2.5">Yes</td><td class="px-4 py-2.5">Yes</td><td class="px-4 py-2.5">No</td><td class="px-4 py-2.5">Yes</td></tr>
+        <tr><td class="px-4 py-2.5 font-medium text-ink-primary">Whitespace-Sensitive</td><td class="px-4 py-2.5">No</td><td class="px-4 py-2.5">Yes (indentation)</td><td class="px-4 py-2.5">No</td><td class="px-4 py-2.5">No</td></tr>
+        <tr><td class="px-4 py-2.5 font-medium text-ink-primary">Best Used For</td><td class="px-4 py-2.5">APIs, webhooks, data exchange</td><td class="px-4 py-2.5">Kubernetes, CI/CD, OpenAPI</td><td class="px-4 py-2.5">Cargo, pyproject, wrangler</td><td class="px-4 py-2.5">tsconfig, VS Code settings</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="flex flex-wrap gap-2">
+    <a href="/json-to-yaml" class="rounded-md border border-surface-700 bg-surface-900 px-3 py-2 text-xs text-ink-primary hover:border-accent-border">JSON ↔ YAML Converter →</a>
+    <a href="/json-to-toml" class="rounded-md border border-surface-700 bg-surface-900 px-3 py-2 text-xs text-ink-primary hover:border-accent-border">JSON ↔ TOML Converter →</a>
+    <a href="/json5-to-json" class="rounded-md border border-surface-700 bg-surface-900 px-3 py-2 text-xs text-ink-primary hover:border-accent-border">JSON5 to Strict JSON →</a>
+  </div>
+</CheatsheetLayout>

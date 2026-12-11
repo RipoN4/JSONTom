@@ -1,0 +1,38 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import StructuredOutputTool from '@/components/tools/StructuredOutputTool.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Convert any sample JSON response into ready-to-paste structured output schemas for OpenAI Structured Outputs (strict: true, additionalProperties: false, all keys required), Google Gemini responseSchema (uppercase OBJECT/ARRAY/STRING/INTEGER types), or Anthropic Claude tool input_schema.',
+  whenToUse: [
+    'Building OpenAI response_format json_schema payloads without forgetting additionalProperties: false on nested objects.',
+    'Translating sample API objects into Gemini generationConfig.responseSchema format.',
+    'Defining Claude tool-use input_schema blocks for deterministic JSON extraction.',
+  ],
+  edgeCases: [
+    {
+      title: 'OpenAI Strict Mode Requirements',
+      detail:
+        'OpenAI strict: true rejects any object schema missing additionalProperties: false or omitting keys from required. This tool adds both recursively at every nesting level.',
+    },
+  ],
+  faqs: [
+    {
+      question: 'Why does Gemini use uppercase type names?',
+      answer:
+        'Google Gemini responseSchema follows the OpenAPI 3.0 / Protobuf Schema enum convention (OBJECT, ARRAY, STRING, INTEGER, NUMBER, BOOLEAN).',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="llm-structured-output"
+  seoTitle="LLM Structured Output Schema Generator — OpenAI, Gemini & Claude"
+  seoDescription="Generate strict OpenAI response_format JSON Schema, Gemini responseSchema, and Claude tool input_schema from sample JSON locally."
+  guide={guide}
+>
+  <StructuredOutputTool client:load />
+</ToolLayout>

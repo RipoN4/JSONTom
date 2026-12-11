@@ -1,0 +1,94 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import StudioHeader from '@/components/StudioHeader.astro';
+import StudioFooter from '@/components/StudioFooter.astro';
+
+const releases = [
+  {
+    version: 'v1.4.0',
+    date: 'December 2026',
+    title: 'Developer Ecosystem: Extensions, CLI, PWA & Cheatsheets',
+    items: [
+      'Shipped Manifest V3 Browser Extension for Chrome, Edge, Brave, and Firefox (raw JSON auto-formatter + context menus + quick popup).',
+      'Shipped zero-dependency npx jsontom CLI and VS Code / Open VSX extension.',
+      'Added Offline PWA support (manifest + Service Worker) and zero-server gzip Shareable Links (#z=...).',
+      'Published 4 evergreen developer cheatsheets (JSONPath, jq, JSON Errors, JSON vs YAML vs TOML) plus /docs, /extensions, /cli, /about, and /privacy.',
+    ],
+  },
+  {
+    version: 'v1.3.0',
+    date: 'December 2026',
+    title: 'Specialized Inspectors & Binary Serialization (70 Tools Live)',
+    items: [
+      'Added GeoJSON Viewer & Validator with interactive SVG map preview and RFC 7946 bounding box calculation.',
+      'Added local HAR File (Chrome DevTools) Network Waterfall Analyzer, OpenAPI / Swagger JSON Inspector, and AWS IAM Policy Security Linter.',
+      'Added pure client-side MessagePack and RFC 8949 CBOR (WebAuthn / IoT) binary codecs, MongoDB Extended JSON cleaner, Java .properties, and INI converters.',
+      'Added JSON Array Deduplicator, Group By & Pivot Aggregator, Array Splitter / Chunker, and Random Sampler.',
+    ],
+  },
+  {
+    version: 'v1.2.0',
+    date: 'December 2026',
+    title: 'AI / LLM JSON Suite & Multi-Language Codegen',
+    items: [
+      'Added LLM JSON Extractor, JSON Token Counter & API Cost Estimator, and Strict Structured Output Schema Builder (OpenAI, Gemini, Claude).',
+      'Added Dart/Flutter (fromJson/toJson/copyWith), Swift (Codable + CodingKeys), PHP (Array & 8.2 Readonly DTO), and C++ (nlohmann/json) code generators.',
+      'Unified all 70 tool icons on thin 1.65px Tabler Icons with refined color-tinted hairline tiles.',
+    ],
+  },
+  {
+    version: 'v1.0.0',
+    date: 'December 2026',
+    title: 'JSON TOM Initial Workbench Launch',
+    items: [
+      'Launched 50 core JSON micro-tools built on Astro 5 (static HTML) + Svelte 5 + Tailwind CSS v4 + CodeMirror 6.',
+      'Introduced FOUC-proof device-synced Dark/Light studio theming, independent sidebar scroll, bounded scrollable editors, and Cross-Tool Live Sync handoff.',
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Changelog — JSON TOM"
+  description="Release history and changelog for JSON TOM: 70 browser JSON tools, AI/LLM suite, GeoJSON/HAR/OpenAPI inspectors, PWA, CLI, and extensions."
+  canonicalPath="/changelog"
+>
+  <div class="flex min-h-dvh flex-col">
+    <StudioHeader currentToolName="Changelog" />
+
+    <main class="mx-auto w-full max-w-3xl flex-1 space-y-8 px-4 py-8 sm:px-6">
+      <div class="space-y-2 border-b border-surface-700 pb-5">
+        <h1 class="text-2xl font-semibold tracking-tight text-ink-primary">Changelog</h1>
+        <p class="text-sm text-ink-secondary">
+          Every major release and improvement shipped to JSONTom.com and its open-source packages.
+        </p>
+      </div>
+
+      <div class="space-y-6">
+        {releases.map((r) => (
+          <article class="rounded-lg border border-surface-700 bg-surface-900 p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="rounded border border-accent-border bg-accent-soft px-2 py-0.5 font-mono text-xs font-semibold text-accent-text">
+                  {r.version}
+                </span>
+                <h2 class="text-sm font-semibold text-ink-primary">{r.title}</h2>
+              </div>
+              <span class="font-mono text-xs text-ink-muted">{r.date}</span>
+            </div>
+            <ul class="space-y-2 text-xs leading-relaxed text-ink-secondary">
+              {r.items.map((item) => (
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-hover"></span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </main>
+
+    <StudioFooter />
+  </div>
+</BaseLayout>

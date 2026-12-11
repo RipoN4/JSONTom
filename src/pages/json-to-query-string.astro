@@ -1,0 +1,43 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import ConverterWorkbench from '@/components/tools/ConverterWorkbench.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Serialize JSON objects into properly percent-encoded URL query strings, or paste any full URL or query string to decode its parameters into clean, typed JSON.',
+  whenToUse: [
+    'Debugging complex OAuth redirects, UTM tracking links, or search filter URLs.',
+    'Building URL-encoded GET query parameters from a JSON filter payload.',
+    'Handling repeated array parameters (?tag=a&tag=b) or PHP/Express bracket notation (?tag[]=a&tag[]=b).',
+  ],
+  edgeCases: [
+    {
+      title: 'Full URLs Work Automatically',
+      detail:
+        'In Query String → JSON mode, you can paste an entire https://example.com/search?q=json&page=2 URL—the path and host are stripped automatically.',
+    },
+    {
+      title: 'Spaces & Special Characters',
+      detail:
+        'Values are encoded using standard URLSearchParams rules so &, =, +, and Unicode characters never break your URL.',
+    },
+  ],
+  faqs: [
+    {
+      question: 'How are duplicate query keys handled when converting to JSON?',
+      answer:
+        'Repeated keys like ?id=1&id=2 are automatically grouped into a JSON array: {"id": [1, 2]}.',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="json-to-query-string"
+  seoTitle="JSON to Query String & URL Params Parser — Bidirectional Tool"
+  seoDescription="Convert JSON objects to URL query strings and parse URL search parameters back into clean JSON online. Supports array brackets and full URLs."
+  guide={guide}
+>
+  <ConverterWorkbench client:load mode="query" slug="json-to-query-string" />
+</ToolLayout>

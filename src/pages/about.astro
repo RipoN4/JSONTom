@@ -1,0 +1,43 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import StudioHeader from '@/components/StudioHeader.astro';
+import StudioFooter from '@/components/StudioFooter.astro';
+---
+
+<BaseLayout
+  title="About JSON TOM — Privacy-First Open-Source JSON Workbench"
+  description="Why we built JSON TOM: 70 fast, 100% client-side JSON tools with zero ads, zero tracking, zero server uploads, and open-source code."
+  canonicalPath="/about"
+>
+  <div class="flex min-h-dvh flex-col">
+    <StudioHeader currentToolName="About" />
+
+    <main class="mx-auto w-full max-w-3xl flex-1 space-y-7 px-4 py-8 sm:px-6 text-sm leading-relaxed text-ink-secondary">
+      <div class="space-y-2 border-b border-surface-700 pb-5">
+        <h1 class="text-2xl font-semibold tracking-tight text-ink-primary">About JSON TOM</h1>
+        <p>
+          Most online JSON tools are slow, cluttered with popups, and send your sensitive API payloads to unknown backend servers. JSON TOM was built to be the opposite.
+        </p>
+      </div>
+
+      <section class="space-y-2.5">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-ink-primary">100% Local by Architecture</h2>
+        <p>
+          JSON TOM is compiled to pure static HTML and lightweight client-side Svelte 5 islands hosted on Cloudflare's global edge network. There is no backend database and no upload endpoint—every byte of JSON, CSV, Excel, HAR, JWT, or `.env` you paste stays strictly inside your browser tab.
+        </p>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-ink-primary">Open Source & Transparent</h2>
+        <p>
+          The entire web app, Manifest V3 browser extension, VS Code extension, and CLI are open source under the MIT License at{' '}
+          <a href="https://github.com/RipoN4/JSONTom" target="_blank" rel="noopener noreferrer" class="text-accent-hover hover:underline">
+            github.com/RipoN4/JSONTom
+          </a>.
+        </p>
+      </section>
+    </main>
+
+    <StudioFooter />
+  </div>
+</BaseLayout>

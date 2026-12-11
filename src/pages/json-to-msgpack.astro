@@ -1,0 +1,10 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import SerializationWorkbench from '@/components/tools/SerializationWorkbench.svelte';
+import { PHASE5_GUIDES } from '@/data/phase5-guides';
+
+const meta = PHASE5_GUIDES['json-to-msgpack'];
+---
+<ToolLayout slug="json-to-msgpack" seoTitle={meta.seoTitle} seoDescription={meta.seoDescription} guide={meta.guide}>
+  <SerializationWorkbench client:load mode="msgpack" slug="json-to-msgpack" />
+</ToolLayout>

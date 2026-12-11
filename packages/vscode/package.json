@@ -1,0 +1,111 @@
+{
+  "name": "jsontom-vscode",
+  "displayName": "JSON TOM — Format, Fix, Sort, Flatten, Redact & Convert JSON",
+  "description": "12 local in-editor JSON tools: Format & Sort, Minify, Auto-Fix Broken JSON, Flatten/Unflatten, Convert Keys (camelCase/snake_case), JSON to TypeScript/CSV, Escape/Unescape, Redact PII, and Decode JWT.",
+  "version": "1.0.0",
+  "publisher": "ripon",
+  "icon": "icon.png",
+  "homepage": "https://jsontom.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RipoN4/JSONTom.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Formatters",
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "jsontom.formatSort",
+        "title": "JSON TOM: Format & Sort Keys"
+      },
+      {
+        "command": "jsontom.minify",
+        "title": "JSON TOM: Minify JSON"
+      },
+      {
+        "command": "jsontom.autoFix",
+        "title": "JSON TOM: Auto-Fix Broken JSON"
+      },
+      {
+        "command": "jsontom.flatten",
+        "title": "JSON TOM: Flatten JSON (Dot Notation)"
+      },
+      {
+        "command": "jsontom.unflatten",
+        "title": "JSON TOM: Unflatten JSON"
+      },
+      {
+        "command": "jsontom.keysCamel",
+        "title": "JSON TOM: Convert Keys to camelCase"
+      },
+      {
+        "command": "jsontom.keysSnake",
+        "title": "JSON TOM: Convert Keys to snake_case"
+      },
+      {
+        "command": "jsontom.toTypeScript",
+        "title": "JSON TOM: Convert JSON to TypeScript"
+      },
+      {
+        "command": "jsontom.toCsv",
+        "title": "JSON TOM: Convert JSON to CSV"
+      },
+      {
+        "command": "jsontom.escapeToggle",
+        "title": "JSON TOM: Escape / Unescape JSON String"
+      },
+      {
+        "command": "jsontom.redactPii",
+        "title": "JSON TOM: Redact PII & Secrets"
+      },
+      {
+        "command": "jsontom.decodeJwt",
+        "title": "JSON TOM: Decode JWT at Selection"
+      },
+      {
+        "command": "jsontom.openWeb",
+        "title": "JSON TOM: Open in JSONTom.com (Visual Diff / Graph / Map)"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "jsontom.formatSort",
+          "group": "jsontom@1"
+        },
+        {
+          "command": "jsontom.autoFix",
+          "group": "jsontom@2"
+        },
+        {
+          "command": "jsontom.minify",
+          "group": "jsontom@3"
+        },
+        {
+          "command": "jsontom.toTypeScript",
+          "group": "jsontom@4"
+        },
+        {
+          "command": "jsontom.toCsv",
+          "group": "jsontom@5"
+        },
+        {
+          "command": "jsontom.redactPii",
+          "group": "jsontom@6"
+        },
+        {
+          "command": "jsontom.decodeJwt",
+          "group": "jsontom@7"
+        }
+      ]
+    }
+  }
+}

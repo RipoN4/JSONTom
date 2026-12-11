@@ -1,0 +1,59 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import TypeScriptTool from '@/components/tools/TypeScriptTool.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Generate clean, idiomatic TypeScript interfaces or type aliases directly from any JSON API response. Automatically infers nested interfaces, union types across mixed arrays, optional properties (?) when keys are missing in some array items, and optional readonly modifiers.',
+  whenToUse: [
+    'Typing third-party REST or webhook JSON responses in seconds without writing boilerplate interfaces by hand.',
+    'Creating immutable DTO types with readonly properties for React, Svelte, or Cloudflare Worker handlers.',
+    'Discovering optional fields across real paginated API responses where some records omit nullable keys.',
+  ],
+  edgeCases: [
+    {
+      title: 'Optional Fields Across Array Elements',
+      detail:
+        'If item 1 has "tags": ["a"] and item 2 omits "tags", JSON TOM merges all array elements and automatically marks tags?: string[].',
+    },
+    {
+      title: 'Special Characters in Keys',
+      detail:
+        'Keys with hyphens or spaces like "content-type" are automatically quoted ("content-type": string) so the generated TypeScript compiles without syntax errors.',
+    },
+  ],
+  examples: [
+    {
+      title: 'Paginated API Response',
+      description: 'Generates root ApiResponse + nested Item with optional fields',
+      input:
+        '{"page":1,"hasMore":true,"items":[{"id":1,"title":"Edge Cache","published":true},{"id":2,"title":"Draft Post","published":false,"archivedAt":"2026-03-10"}]}',
+    },
+  ],
+  cliEquivalent: [
+    { label: 'quicktype', command: 'npx quicktype response.json -o types.ts --just-types' },
+  ],
+  faqs: [
+    {
+      question: 'Should I choose interface or type?',
+      answer:
+        'Use interface for standard object shapes that may be extended later; use type if you prefer type aliases or plan to compose them with intersections and mapped types.',
+    },
+    {
+      question: 'Does it handle null values in JSON?',
+      answer:
+        'Yes. Null fields are inferred as null (or string | null when some array elements contain strings and others contain null).',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="json-to-typescript"
+  seoTitle="JSON to TypeScript Converter — Generate Interfaces & Types"
+  seoDescription="Convert JSON into clean TypeScript interfaces or type aliases online. Automatically detects optional fields, union types, and nested objects locally in your browser."
+  guide={guide}
+>
+  <TypeScriptTool client:load />
+</ToolLayout>

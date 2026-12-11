@@ -1,0 +1,37 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import CodegenWorkbench from '@/components/tools/CodegenWorkbench.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Convert JSON payloads into idiomatic Go struct definitions with exported PascalCase fields, accurate int64/float64/bool/string types, exact json:"..." struct tags, and optional omitempty modifiers.',
+  whenToUse: [
+    'Unmarshaling REST or webhook JSON responses in Go services using encoding/json.',
+    'Generating strongly typed nested Go structs from large API responses without manual field tagging.',
+  ],
+  edgeCases: [
+    {
+      title: 'int64 vs float64 Inference',
+      detail:
+        'Whole numbers infer as int64 while decimals infer as float64. If a numeric field can receive both integers and decimals, change it to float64.',
+    },
+  ],
+  faqs: [
+    {
+      question: 'When should I enable omitempty?',
+      answer:
+        'Enable omitempty when marshaling Go structs back to JSON and you want zero-value fields (empty strings, 0, false, nil slices) omitted from the output.',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="json-to-go"
+  seoTitle="JSON to Go Struct Generator — Idiomatic Golang Types & Tags"
+  seoDescription="Convert JSON to Go structs with json tags and omitempty options instantly in your browser. Supports nested objects and slices."
+  guide={guide}
+>
+  <CodegenWorkbench client:load mode="go" slug="json-to-go" />
+</ToolLayout>

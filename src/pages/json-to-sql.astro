@@ -1,0 +1,42 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import ConverterWorkbench from '@/components/tools/ConverterWorkbench.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Generate ready-to-run CREATE TABLE schemas and multi-row INSERT INTO statements from JSON arrays for PostgreSQL, MySQL, and SQLite. Automatically infers integer, float, boolean, text, and JSONB/JSON column types.',
+  whenToUse: [
+    'Seeding local PostgreSQL, MySQL, or Cloudflare D1 (SQLite) databases from sample JSON API fixtures.',
+    'Quickly turning a JSON export into a runnable migration or ad-hoc SQL table for analytics queries.',
+  ],
+  edgeCases: [
+    {
+      title: 'Dialect-Specific Identifier Quoting & Types',
+      detail:
+        'PostgreSQL and SQLite use double quotes ("col") while MySQL uses backticks (`col`). Nested objects automatically map to JSONB in Postgres, JSON in MySQL, and TEXT in SQLite.',
+    },
+    {
+      title: 'Safe Single-Quote Escaping',
+      detail:
+        'Single quotes inside string values are automatically doubled (\'\') to produce valid SQL string literals.',
+    },
+  ],
+  faqs: [
+    {
+      question: 'Can I generate INSERT statements without CREATE TABLE?',
+      answer:
+        'Yes. Uncheck CREATE TABLE in the toolbar to output only the batched INSERT INTO ... VALUES statement.',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="json-to-sql"
+  seoTitle="JSON to SQL Generator — CREATE TABLE & INSERT for Postgres, MySQL, SQLite"
+  seoDescription="Convert JSON arrays into SQL CREATE TABLE DDL and batched INSERT statements for PostgreSQL, MySQL, and SQLite locally in your browser."
+  guide={guide}
+>
+  <ConverterWorkbench client:load mode="sql" slug="json-to-sql" />
+</ToolLayout>

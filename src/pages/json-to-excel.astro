@@ -1,0 +1,42 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import ExcelTool from '@/components/tools/ExcelTool.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Upload Excel (.xlsx / .xls) workbooks to extract clean JSON arrays, or paste any JSON array to preview it as a spreadsheet and download a real .xlsx workbook—100% client-side with zero file uploads to any server.',
+  whenToUse: [
+    'Sharing structured API responses or database exports with non-technical stakeholders as native Excel (.xlsx) files.',
+    'Converting client-provided Excel spreadsheets into JSON arrays for web apps, API seeds, or SQL import.',
+  ],
+  edgeCases: [
+    {
+      title: 'Nested Objects in Excel Cells',
+      detail:
+        'Nested JSON objects and arrays are serialized cleanly as JSON strings inside their cell instead of rendering as [object Object].',
+    },
+    {
+      title: 'Zero File Uploads',
+      detail:
+        'Your Excel files are parsed directly in browser memory using Web APIs—confidential financial or customer spreadsheets never leave your device.',
+    },
+  ],
+  faqs: [
+    {
+      question: 'Which Excel formats can I upload?',
+      answer:
+        'You can upload .xlsx, .xls, and .csv files. The first worksheet is extracted automatically into formatted JSON.',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="json-to-excel"
+  seoTitle="JSON to Excel (.xlsx) & Excel to JSON Converter — 100% Local"
+  seoDescription="Convert JSON arrays to downloadable Excel (.xlsx) workbooks or upload .xlsx spreadsheets to extract clean JSON locally in your browser."
+  guide={guide}
+>
+  <ExcelTool client:load />
+</ToolLayout>

@@ -1,0 +1,62 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import StudioHeader from '@/components/StudioHeader.astro';
+import StudioFooter from '@/components/StudioFooter.astro';
+---
+
+<BaseLayout
+  title="Privacy Policy — JSON TOM"
+  description="JSON TOM Privacy Policy for jsontom.com, the Chrome/Edge/Firefox browser extension, VS Code extension, and CLI. Zero data collection, zero server uploads."
+  canonicalPath="/privacy"
+>
+  <div class="flex min-h-dvh flex-col">
+    <StudioHeader currentToolName="Privacy Policy" />
+
+    <main class="mx-auto w-full max-w-3xl flex-1 space-y-6 px-4 py-8 sm:px-6 text-sm leading-relaxed text-ink-secondary">
+      <div class="space-y-1.5 border-b border-surface-700 pb-4">
+        <h1 class="text-2xl font-semibold tracking-tight text-ink-primary">Privacy Policy</h1>
+        <p class="font-mono text-xs text-ink-muted">Last updated: December 2026 · Applies to jsontom.com, Browser Extensions, VS Code Extension & CLI</p>
+      </div>
+
+      <section class="space-y-2">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-ink-primary">1. Zero Data Collection</h2>
+        <p>
+          JSON TOM processes all JSON, YAML, CSV, XML, Excel, HAR, JWT, and configuration data <strong>100% locally on your device</strong>. We do not transmit, log, store, or sell any content you paste, upload, or edit in our web app or extensions.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-ink-primary">2. Local Browser Storage</h2>
+        <p>
+          JSON TOM uses your browser's <code class="font-mono">localStorage</code> solely to remember your Dark/Light theme preference, and <code class="font-mono">sessionStorage</code> to carry your active JSON when you click between related tools via Cross-Tool Sync. Clearing your browser data removes this immediately.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-ink-primary">3. Zero-Server Shareable Links</h2>
+        <p>
+          When you click <strong>Share</strong>, your payload is compressed into the URL hash fragment (<code class="font-mono">#z=...</code>). URL hash fragments are never transmitted to web servers by browsers. Only people with whom you explicitly share the link can view its contents.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-ink-primary">4. Browser & Editor Extensions</h2>
+        <p>
+          The JSON TOM browser extension only requests minimal permissions (<code class="font-mono">contextMenus</code>, <code class="font-mono">activeTab</code>, and <code class="font-mono">scripting</code>) to format raw JSON pages locally and copy right-click formatted snippets to your clipboard. Neither the browser extension nor the VS Code extension collects telemetry, browsing history, or personal information.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-ink-primary">5. Contact & Open Source Verification</h2>
+        <p>
+          You can inspect our full source code or open an issue anytime at{' '}
+          <a href="https://github.com/RipoN4/JSONTom" target="_blank" rel="noopener noreferrer" class="text-accent-hover hover:underline">
+            github.com/RipoN4/JSONTom
+          </a>.
+        </p>
+      </section>
+    </main>
+
+    <StudioFooter />
+  </div>
+</BaseLayout>

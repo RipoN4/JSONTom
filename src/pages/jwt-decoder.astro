@@ -1,0 +1,10 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import JwtDecoderTool from '@/components/tools/JwtDecoderTool.svelte';
+import { PHASE3_GUIDES } from '@/data/phase3-guides';
+
+const meta = PHASE3_GUIDES['jwt-decoder'];
+---
+<ToolLayout slug="jwt-decoder" seoTitle={meta.seoTitle} seoDescription={meta.seoDescription} guide={meta.guide}>
+  <JwtDecoderTool client:load />
+</ToolLayout>

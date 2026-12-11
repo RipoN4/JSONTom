@@ -1,0 +1,37 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import AwsIamValidatorTool from '@/components/tools/AwsIamValidatorTool.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Validate AWS IAM Policy JSON documents for structural accuracy (Version, Statement, Effect, Action, Resource, ARN syntax) and catch high-risk security anti-patterns like Allow Action:* + Resource:* or unrestricted Principal:* before applying with Terraform or AWS CLI.',
+  whenToUse: [
+    'Reviewing IAM policies in pull requests for accidental full-admin wildcards or malformed ARNs.',
+    'Bootstrapping least-privilege S3 or DynamoDB policies from clean starter templates.',
+  ],
+  edgeCases: [
+    {
+      title: 'ARN Prefix Validation',
+      detail:
+        'Every Resource entry must be either "*" or start with "arn:". Typos like "aws:s3:::bucket" are flagged immediately as errors.',
+    },
+  ],
+  faqs: [
+    {
+      question: 'Why does the validator flag Action: "*" with Resource: "*"?',
+      answer:
+        'Combining Effect: Allow with wildcard Action and Resource grants full Administrator permissions across the entire AWS account, violating least-privilege best practices.',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="aws-iam-json-validator"
+  seoTitle="AWS IAM Policy JSON Validator & Security Linter — Local Tool"
+  seoDescription="Validate AWS IAM Policy JSON syntax, ARN format, and least-privilege wildcard security risks locally in your browser."
+  guide={guide}
+>
+  <AwsIamValidatorTool client:load />
+</ToolLayout>

@@ -1,0 +1,43 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import ConverterWorkbench from '@/components/tools/ConverterWorkbench.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Convert JSON to well-formed XML with configurable root tags and @attribute prefixes, or parse SOAP, RSS, and legacy XML payloads into clean JSON directly in your browser.',
+  whenToUse: [
+    'Integrating modern JSON REST services with legacy SOAP or enterprise XML endpoints.',
+    'Inspecting RSS feeds, Atom feeds, or Maven pom.xml files as structured JSON.',
+    'Mapping XML attributes cleanly via the @ prefix without losing metadata during round-trip conversion.',
+  ],
+  edgeCases: [
+    {
+      title: 'Single Root Element Requirement',
+      detail:
+        'Valid XML documents must have exactly one root element. If your JSON has multiple top-level keys or is an array, JSON TOM wraps it automatically in your chosen Root tag.',
+    },
+    {
+      title: 'XML Attributes vs Child Elements',
+      detail:
+        'Keys prefixed with @ (such as "@id": "b1") serialize into XML attributes (<book id="b1">), while standard keys become nested elements.',
+    },
+  ],
+  faqs: [
+    {
+      question: 'Can I convert XML back into JSON?',
+      answer:
+        'Yes. Switch the top toggle to XML → JSON or click Swap to reverse direction immediately.',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="json-to-xml"
+  seoTitle="JSON to XML & XML to JSON Converter — Fast Browser Tool"
+  seoDescription="Convert JSON to XML and XML to JSON online with attribute (@) support and custom root elements. 100% client-side with zero uploads."
+  guide={guide}
+>
+  <ConverterWorkbench client:load mode="xml" slug="json-to-xml" />
+</ToolLayout>

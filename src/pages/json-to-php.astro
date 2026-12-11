@@ -1,0 +1,37 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import ExtraCodegenWorkbench from '@/components/tools/ExtraCodegenWorkbench.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Convert JSON into clean PHP associative arrays (supporting both modern [] short syntax and legacy array() syntax) or PHP 8.2+ final readonly class DTOs with typed constructor property promotion and static fromArray() hydrators.',
+  whenToUse: [
+    'Turning JSON API fixtures into PHPUnit test arrays for Laravel, Symfony, or WordPress.',
+    'Scaffolding strongly typed PHP 8.2+ readonly DTO classes from webhook payloads.',
+  ],
+  edgeCases: [
+    {
+      title: 'Safe Single-Quote Escaping',
+      detail:
+        'Backslashes and single quotes inside JSON strings are properly escaped for PHP single-quoted string literals.',
+    },
+  ],
+  faqs: [
+    {
+      question: 'Does PHP 8.2 DTO mode support nested objects?',
+      answer:
+        'Yes. Nested JSON objects generate their own readonly DTO classes and hydrate via ChildDto::fromArray().',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="json-to-php"
+  seoTitle="JSON to PHP Array & PHP 8.2 Readonly DTO Generator"
+  seoDescription="Convert JSON to PHP associative arrays ([] or array()) or PHP 8.2+ readonly class DTOs with fromArray() locally in your browser."
+  guide={guide}
+>
+  <ExtraCodegenWorkbench client:load mode="php" slug="json-to-php" />
+</ToolLayout>

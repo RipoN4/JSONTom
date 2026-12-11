@@ -1,0 +1,94 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import StudioHeader from '@/components/StudioHeader.astro';
+import StudioFooter from '@/components/StudioFooter.astro';
+import ToolSidebar from '@/components/ToolSidebar.svelte';
+import EditorialGuide, { type ToolGuideContent } from '@/components/EditorialGuide.astro';
+import { getToolBySlug, TOOL_CATEGORIES } from '@/data/tools';
+
+interface Props {
+  slug: string;
+  seoTitle: string;
+  seoDescription: string;
+  guide: ToolGuideContent;
+}
+
+const { slug, seoTitle, seoDescription, guide } = Astro.props;
+const tool = getToolBySlug(slug);
+const category = TOOL_CATEGORIES.find((c) => c.id === tool?.category);
+const siteUrl = 'https://jsontom.com';
+const pageUrl = `${siteUrl}/${slug}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: tool?.name ?? seoTitle,
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Any (Web Browser)',
+    url: pageUrl,
+    description: seoDescription,
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+    featureList: guide.whenToUse.join(', '),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'JSON TOM', item: siteUrl },
+      ...(category
+        ? [{ '@type': 'ListItem', position: 2, name: category.name, item: `${siteUrl}/#${category.id}` }]
+        : []),
+      { '@type': 'ListItem', position: category ? 3 : 2, name: tool?.name ?? seoTitle, item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: guide.faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={seoTitle}
+  description={seoDescription}
+  canonicalPath={`/${slug}`}
+  jsonLd={jsonLd}
+>
+  <div class="flex min-h-dvh flex-col">
+    <StudioHeader
+      currentSlug={slug}
+      currentToolName={tool?.name}
+      showMobileMenuBtn={true}
+    />
+
+    <div class="flex flex-1 min-h-0">
+      <ToolSidebar client:load currentSlug={slug} />
+
+      <main class="flex min-w-0 flex-1 flex-col">
+        <!-- Above-the-fold Studio Workbench (locked to viewport height; editors scroll internally) -->
+        <div class="flex h-[calc(100dvh-3.5rem)] min-h-[540px] flex-col overflow-hidden bg-surface-950">
+          <slot />
+        </div>
+
+        <!-- Below-the-fold Human-Written Documentation & SEO Guide -->
+        <EditorialGuide toolName={tool?.name ?? seoTitle} guide={guide} />
+
+        <!-- Global Studio Footer -->
+        <StudioFooter />
+      </main>
+    </div>
+  </div>
+</BaseLayout>

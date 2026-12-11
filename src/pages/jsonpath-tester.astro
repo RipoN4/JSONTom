@@ -1,0 +1,10 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import QueryWorkbench from '@/components/tools/QueryWorkbench.svelte';
+import { PHASE3_GUIDES } from '@/data/phase3-guides';
+
+const meta = PHASE3_GUIDES['jsonpath-tester'];
+---
+<ToolLayout slug="jsonpath-tester" seoTitle={meta.seoTitle} seoDescription={meta.seoDescription} guide={meta.guide}>
+  <QueryWorkbench client:load mode="jsonpath" slug="jsonpath-tester" />
+</ToolLayout>

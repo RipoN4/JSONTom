@@ -1,0 +1,56 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import TreeViewerTool from '@/components/tools/TreeViewerTool.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Navigate deeply nested JSON payloads visually with collapsible branches, live key/value highlighting, item-count badges, and 1-click JSONPath copying. Hover any node to copy its exact $.path expression for use in jq, JSONPath queries, or frontend selectors.',
+  whenToUse: [
+    'Exploring unfamiliar third-party REST or GraphQL API responses with dozens of nested objects.',
+    'Finding the exact JSONPath (e.g. $.store.books[1].price) without manually counting array indices.',
+    'Collapsing noisy metadata arrays so you can focus only on the branch you are debugging.',
+  ],
+  edgeCases: [
+    {
+      title: 'Keys With Spaces or Hyphens',
+      detail:
+        'When a key contains special characters like "content-type", JSON TOM automatically copies bracket notation ($["content-type"]) instead of broken dot notation.',
+    },
+    {
+      title: 'Mobile Exploration',
+      detail:
+        'On small screens, switch cleanly between Interactive Tree and Raw JSON tabs using the top segmented toggle—no cramped horizontal scrolling.',
+    },
+  ],
+  examples: [
+    {
+      title: 'Nested E-Commerce Order',
+      description: 'Explore line items, shipping address, and payment metadata',
+      input:
+        '{"orderId":"ORD-902","status":"shipped","customer":{"id":"c_44","tier":"pro"},"items":[{"sku":"M-01","qty":2,"price":29.5},{"sku":"K-09","qty":1,"price":110}]}',
+    },
+  ],
+  faqs: [
+    {
+      question: 'How do I copy the JSONPath of a specific field?',
+      answer:
+        'Hover over any key or value in the interactive tree and click the path pill on the right side of the row. The full JSONPath (starting with $) is copied straight to your clipboard.',
+    },
+    {
+      question: 'Can I edit the JSON while viewing the tree?',
+      answer:
+        'Yes. Any edit you make in the Raw JSON pane updates the Interactive Tree immediately in real time.',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="json-tree-viewer"
+  seoTitle="JSON Tree Viewer & Explorer — Interactive Collapsible Viewer"
+  seoDescription="Explore nested JSON in a fast collapsible tree view with live search, item counts, and 1-click JSONPath copy. 100% client-side."
+  guide={guide}
+>
+  <TreeViewerTool client:load />
+</ToolLayout>

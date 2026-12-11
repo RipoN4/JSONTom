@@ -1,0 +1,10 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import VisualGraphTool from '@/components/tools/VisualGraphTool.svelte';
+import { PHASE3_GUIDES } from '@/data/phase3-guides';
+
+const meta = PHASE3_GUIDES['json-graph'];
+---
+<ToolLayout slug="json-graph" seoTitle={meta.seoTitle} seoDescription={meta.seoDescription} guide={meta.guide}>
+  <VisualGraphTool client:load />
+</ToolLayout>

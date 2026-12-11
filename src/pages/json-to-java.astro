@@ -1,0 +1,38 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import CodegenWorkbench from '@/components/tools/CodegenWorkbench.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Generate modern Java 17+ records, Kotlin data classes, or C# records with [JsonPropertyName] attributes from any JSON payload. Switch languages in one click without re-pasting.',
+  whenToUse: [
+    'Creating immutable Spring Boot DTOs (Java records) from REST API responses.',
+    'Generating Kotlin data classes for Android Retrofit / kotlinx.serialization models.',
+    'Building C# ASP.NET Core records ready for System.Text.Json deserialization.',
+  ],
+  edgeCases: [
+    {
+      title: 'Naming Conventions Automatically Adapted',
+      detail:
+        'Java and Kotlin fields use camelCase while C# properties use PascalCase paired with exact [JsonPropertyName("...")] attributes.',
+    },
+  ],
+  faqs: [
+    {
+      question: 'Does the C# output work with System.Text.Json?',
+      answer:
+        'Yes. Every property uses [JsonPropertyName] from System.Text.Json.Serialization so snake_case or camelCase JSON maps cleanly to PascalCase C# properties.',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="json-to-java"
+  seoTitle="JSON to Java, Kotlin & C# Class Generator — Records & Data Classes"
+  seoDescription="Convert JSON to Java records, Kotlin data classes, or C# records with System.Text.Json attributes instantly in your browser."
+  guide={guide}
+>
+  <CodegenWorkbench client:load mode="java" slug="json-to-java" />
+</ToolLayout>

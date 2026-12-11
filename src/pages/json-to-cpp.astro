@@ -1,0 +1,37 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import ExtraCodegenWorkbench from '@/components/tools/ExtraCodegenWorkbench.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Generate modern C++17/20 structs with std::string, int64_t, double, bool, std::vector, and std::optional fields paired with NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE macros for zero-boilerplate nlohmann/json serialization.',
+  whenToUse: [
+    'Deserializing JSON configuration or REST responses in C++ services, game engines, or embedded tools using nlohmann/json.',
+    'Wrapping nested structs inside a clean custom C++ namespace with proper declaration order.',
+  ],
+  edgeCases: [
+    {
+      title: 'Bottom-Up Struct Ordering',
+      detail:
+        'Nested child structs are declared before parent structs so the generated .hpp header compiles cleanly without forward declarations.',
+    },
+  ],
+  faqs: [
+    {
+      question: 'How do I deserialize JSON using the generated C++ structs?',
+      answer:
+        'Include nlohmann/json.hpp, parse your JSON string into nlohmann::json j, and call auto obj = j.get<api::UserProfile>();.',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="json-to-cpp"
+  seoTitle="JSON to C++ Struct Generator — nlohmann/json Macros"
+  seoDescription="Convert JSON to modern C++ structs with std::vector, std::optional, and NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE macros locally."
+  guide={guide}
+>
+  <ExtraCodegenWorkbench client:load mode="cpp" slug="json-to-cpp" />
+</ToolLayout>

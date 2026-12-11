@@ -1,0 +1,43 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import ConverterWorkbench from '@/components/tools/ConverterWorkbench.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Encode JSON payloads into UTF-8 safe Base64 or Base64URL strings (with optional pre-minification), or decode Base64 strings from headers, Kubernetes Secrets, and JWT segments straight into formatted JSON.',
+  whenToUse: [
+    'Decoding Base64-encoded JSON stored inside Kubernetes Secrets, HTTP headers, or Pub/Sub messages.',
+    'Generating URL-safe Base64 (Base64URL without + / =) for OAuth state parameters or JWT payloads.',
+    'Minifying JSON before Base64 encoding to keep tokens and cookies as short as possible.',
+  ],
+  edgeCases: [
+    {
+      title: 'Full UTF-8 & Emoji Support',
+      detail:
+        'Standard browser btoa() throws on non-ASCII characters. JSON TOM encodes through TextEncoder UTF-8 bytes so accents, CJK characters, and emojis round-trip cleanly.',
+    },
+    {
+      title: 'Base64URL Padding Handling',
+      detail:
+        'When decoding Base64URL strings that omit trailing = padding, padding is restored automatically before decoding.',
+    },
+  ],
+  faqs: [
+    {
+      question: 'What is the difference between Base64 and URL-Safe Base64?',
+      answer:
+        'Standard Base64 uses + and / plus = padding, which can break URLs. URL-Safe Base64 (RFC 4648) replaces + with -, / with _, and trims trailing = characters.',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="json-to-base64"
+  seoTitle="JSON to Base64 & Base64 to JSON — UTF-8 & Base64URL Tool"
+  seoDescription="Encode JSON to Base64 or Base64URL and decode Base64 strings into formatted JSON online. Full UTF-8 support, 100% browser-based."
+  guide={guide}
+>
+  <ConverterWorkbench client:load mode="base64" slug="json-to-base64" />
+</ToolLayout>

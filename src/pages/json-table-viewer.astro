@@ -1,0 +1,10 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import TableViewerTool from '@/components/tools/TableViewerTool.svelte';
+import { PHASE3_GUIDES } from '@/data/phase3-guides';
+
+const meta = PHASE3_GUIDES['json-table-viewer'];
+---
+<ToolLayout slug="json-table-viewer" seoTitle={meta.seoTitle} seoDescription={meta.seoDescription} guide={meta.guide}>
+  <TableViewerTool client:load />
+</ToolLayout>

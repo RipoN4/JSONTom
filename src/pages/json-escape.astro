@@ -1,0 +1,54 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import EscapeTool from '@/components/tools/EscapeTool.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Escape JSON into a safe, single-line string literal for embedding inside JavaScript, Java, C#, Python, SQL queries, or .env files—or unescape double-encoded JSON strings pulled from log aggregators like Datadog, CloudWatch, and Sentry.',
+  whenToUse: [
+    'Unescaping double-encoded JSON strings (full of \\" and \\n) copied from application logs or AWS SQS messages.',
+    'Escaping a JSON payload so it can be safely pasted inside a SQL INSERT statement or shell .env variable.',
+    'Embedding sample JSON fixtures inside Java, Go, or C# unit tests without manual backslash escaping.',
+  ],
+  edgeCases: [
+    {
+      title: 'Double-Encoded JSON Strings',
+      detail:
+        'When a JSON object is serialized twice, you end up with "{\\"id\\":1}". Switching to Unescape mode strips the outer layer and formats the inner JSON automatically.',
+    },
+    {
+      title: 'SQL vs JS Escaping Rules',
+      detail:
+        'SQL escapes single quotes by doubling them (\'\'), whereas JavaScript/JSON uses backslashes (\\"). Use the Target toggle to match your destination language.',
+    },
+  ],
+  examples: [
+    {
+      title: 'Double-Encoded Log Payload',
+      description: 'Switch to Unescape mode to turn this back into clean JSON',
+      input: '"{\\"level\\":\\"error\\",\\"msg\\":\\"Timeout on \\\\\\"checkout\\\\\\"\\",\\"code\\":504}"',
+    },
+  ],
+  cliEquivalent: [
+    { label: 'jq (escape)', command: "jq -Rs '.' payload.json" },
+    { label: 'jq (unescape)', command: "jq -r '.' escaped.txt | jq '.'" },
+  ],
+  faqs: [
+    {
+      question: 'Why do my logs have backslashes before every quote?',
+      answer:
+        'Structured loggers often serialize an object to a JSON string and then embed that string inside an outer JSON log envelope. Unescape mode reverses that cleanly.',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="json-escape"
+  seoTitle="JSON Escape & Unescape Online — JS, SQL & .env String Tool"
+  seoDescription="Escape JSON strings for JavaScript, Python, Java, SQL, or .env files, and unescape double-encoded JSON log payloads instantly in your browser."
+  guide={guide}
+>
+  <EscapeTool client:load />
+</ToolLayout>

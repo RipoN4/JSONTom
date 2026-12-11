@@ -1,0 +1,10 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import LargeJsonViewerTool from '@/components/tools/LargeJsonViewerTool.svelte';
+import { PHASE3_GUIDES } from '@/data/phase3-guides';
+
+const meta = PHASE3_GUIDES['large-json-viewer'];
+---
+<ToolLayout slug="large-json-viewer" seoTitle={meta.seoTitle} seoDescription={meta.seoDescription} guide={meta.guide}>
+  <LargeJsonViewerTool client:load />
+</ToolLayout>

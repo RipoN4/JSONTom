@@ -1,0 +1,36 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import StudioHeader from '@/components/StudioHeader.astro';
+---
+
+<BaseLayout
+  title="Page Not Found"
+  description="The requested JSON TOM tool page could not be found."
+  canonicalPath="/404"
+  noindex={true}
+>
+  <div class="flex min-h-dvh flex-col">
+    <StudioHeader />
+    <main class="flex flex-1 items-center justify-center p-6">
+      <div class="w-full max-w-md rounded-lg border border-surface-700 bg-surface-900 p-6 text-center space-y-4">
+        <div class="inline-flex rounded-md px-2.5 py-1 font-mono text-xs pill-err">
+          404 · NOT FOUND
+        </div>
+        <h1 class="text-lg font-semibold text-ink-primary">
+          This JSON tool route doesn't exist
+        </h1>
+        <p class="text-xs leading-relaxed text-ink-secondary">
+          Press <kbd class="rounded border border-surface-700 bg-surface-850 px-1.5 py-0.5 font-mono text-[11px]">Ctrl K</kbd> to jump to any live JSON tool, or return to the directory.
+        </p>
+        <div class="pt-1">
+          <a
+            href="/"
+            class="inline-flex h-9 items-center rounded-md border border-accent-border bg-accent px-4 text-xs font-medium text-white hover:bg-accent-hover transition-colors"
+          >
+            Back to All JSON Tools
+          </a>
+        </div>
+      </div>
+    </main>
+  </div>
+</BaseLayout>

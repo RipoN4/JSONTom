@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jsontom",
+  "compatibility_date": "2026-12-11",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    {
+      "pattern": "jsontom.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.jsontom.com",
+      "custom_domain": true
+    }
+  ]
+}

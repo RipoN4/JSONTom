@@ -1,0 +1,43 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import ConverterWorkbench from '@/components/tools/ConverterWorkbench.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Convert nested or flat JSON configuration objects into clean .env KEY=VALUE files, or parse .env files (including export prefixes and comments) back into structured JSON.',
+  whenToUse: [
+    'Exporting AWS Secrets Manager or GCP Secret Manager JSON blobs into a local .env file.',
+    'Converting a project .env file into JSON for Cloudflare Workers, Docker, or CI secret bulk import.',
+    'Flattening nested config keys like database.url into DATABASE_URL automatically.',
+  ],
+  edgeCases: [
+    {
+      title: 'Quoting Values With Spaces or # Characters',
+      detail:
+        'Values containing whitespace, #, =, or quotes are automatically wrapped in double quotes so dotenv parsers do not truncate them as comments.',
+    },
+    {
+      title: 'Never Paste Production Secrets Into Server-Backed Sites',
+      detail:
+        'JSON TOM converts your .env and JSON locally in your browser with zero network requests.',
+    },
+  ],
+  faqs: [
+    {
+      question: 'Does .env to JSON ignore comment lines?',
+      answer:
+        'Yes. Lines starting with # and blank lines are skipped cleanly, and optional leading export keywords are stripped.',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="json-to-env"
+  seoTitle="JSON to .env & .env to JSON Converter — Local Config Tool"
+  seoDescription="Convert JSON configs to .env KEY=VALUE pairs and parse .env files back to JSON locally in your browser with zero uploads."
+  guide={guide}
+>
+  <ConverterWorkbench client:load mode="env" slug="json-to-env" />
+</ToolLayout>

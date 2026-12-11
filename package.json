@@ -1,0 +1,45 @@
+{
+  "name": "jsontom",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "cf:dev": "astro build && wrangler dev",
+    "cf:deploy": "astro build && wrangler deploy",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.3.0",
+    "@astrojs/svelte": "^7.0.0",
+    "@codemirror/commands": "^6.8.0",
+    "@codemirror/lang-javascript": "^6.2.3",
+    "@codemirror/lang-json": "^6.0.1",
+    "@codemirror/lang-yaml": "^6.1.1",
+    "@codemirror/language": "^6.11.0",
+    "@codemirror/search": "^6.5.10",
+    "@codemirror/state": "^6.5.2",
+    "@codemirror/view": "^6.36.5",
+    "@lezer/highlight": "^1.2.1",
+    "@tailwindcss/vite": "^4.1.0",
+    "astro": "^5.7.0",
+    "fast-xml-parser": "^5.12.1",
+    "js-yaml": "^4.1.0",
+    "jsonrepair": "^3.12.0",
+    "lucide-svelte": "^0.511.0",
+    "papaparse": "^5.5.2",
+    "smol-toml": "^1.9.1",
+    "svelte": "^5.28.0",
+    "tailwindcss": "^4.1.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@types/js-yaml": "^4.0.9",
+    "@types/papaparse": "^5.3.15",
+    "typescript": "^5.8.3",
+    "wrangler": "^4.14.0"
+  }
+}

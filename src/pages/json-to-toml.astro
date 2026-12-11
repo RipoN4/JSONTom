@@ -1,0 +1,43 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import ConverterWorkbench from '@/components/tools/ConverterWorkbench.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Convert between JSON and TOML in both directions. Built for migrating wrangler.toml to wrangler.jsonc, inspecting Rust Cargo.toml files, editing Python pyproject.toml configs, and converting Hugo settings.',
+  whenToUse: [
+    'Migrating Cloudflare Workers configs between wrangler.toml and wrangler.jsonc.',
+    'Converting Cargo.toml or pyproject.toml into JSON for CI scripts or programmatic inspection.',
+    'Validating TOML syntax and nested table headers ([section.subsection]).',
+  ],
+  edgeCases: [
+    {
+      title: 'TOML Does Not Have a Null Type',
+      detail:
+        'Unlike JSON, the TOML specification has no null literal. Null fields are omitted cleanly when converting JSON → TOML.',
+    },
+    {
+      title: 'Root Must Be a Table (Object)',
+      detail:
+        'TOML documents always represent a top-level key-value table, so top-level JSON arrays should be wrapped inside an object key first.',
+    },
+  ],
+  faqs: [
+    {
+      question: 'Does this support TOML v1.0 tables and inline arrays?',
+      answer:
+        'Yes. It uses a spec-compliant TOML v1.0 parser and serializer supporting tables, arrays of tables, dates, and multiline strings.',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="json-to-toml"
+  seoTitle="JSON to TOML & TOML to JSON Converter — Cargo & Wrangler Configs"
+  seoDescription="Convert JSON to TOML and TOML to JSON online. Ideal for wrangler.toml, Cargo.toml, and pyproject.toml configuration files."
+  guide={guide}
+>
+  <ConverterWorkbench client:load mode="toml" slug="json-to-toml" />
+</ToolLayout>

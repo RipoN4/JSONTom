@@ -1,0 +1,10 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import PathFinderTool from '@/components/tools/PathFinderTool.svelte';
+import { PHASE3_GUIDES } from '@/data/phase3-guides';
+
+const meta = PHASE3_GUIDES['json-path-finder'];
+---
+<ToolLayout slug="json-path-finder" seoTitle={meta.seoTitle} seoDescription={meta.seoDescription} guide={meta.guide}>
+  <PathFinderTool client:load />
+</ToolLayout>

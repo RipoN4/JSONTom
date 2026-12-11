@@ -1,0 +1,51 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import DiffTool from '@/components/tools/DiffTool.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Compare two JSON documents semantically rather than line-by-line. JSON Diff ignores formatting, indentation, and object key ordering so you only see real data changes—grouped into Added, Removed, Modified, and Type-Changed paths with filterable pills.',
+  whenToUse: [
+    'Comparing staging vs. production API responses to spot missing fields or breaking type changes.',
+    'Auditing configuration drift between two Kubernetes manifests, package.json files, or feature flag snapshots.',
+    'Verifying that a backend refactor produces semantically identical JSON even when object keys come back in a different order.',
+  ],
+  edgeCases: [
+    {
+      title: 'Type Changes vs Value Changes',
+      detail:
+        'Changing "id": "42" (string) to "id": 42 (number) can silently break strict TypeScript or Go decoders. JSON Diff highlights these specifically as type-changed.',
+    },
+    {
+      title: 'Array Order Matters',
+      detail:
+        'Object key order is ignored during semantic comparison, but array elements are compared by index ([0], [1], ...) since order in JSON arrays is meaningful.',
+    },
+  ],
+  cliEquivalent: [
+    { label: 'jq + diff', command: 'diff -u <(jq -S . a.json) <(jq -S . b.json)' },
+  ],
+  faqs: [
+    {
+      question: 'Why is semantic JSON diff better than a plain text diff?',
+      answer:
+        'A plain text diff flags every line if one file is minified and the other is indented, or if object keys are reordered. Semantic diff parses both documents and reports only actual data differences.',
+    },
+    {
+      question: 'Are my compared JSON files private?',
+      answer:
+        'Yes. Both JSON documents are parsed and diffed entirely in your browser tab—nothing is ever transmitted to a server.',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="json-diff"
+  seoTitle="JSON Diff & Compare — Semantic Side-by-Side JSON Comparator"
+  seoDescription="Compare two JSON files semantically online. Ignores whitespace and key order, highlighting added, removed, modified, and type-changed JSONPaths locally."
+  guide={guide}
+>
+  <DiffTool client:load />
+</ToolLayout>

@@ -1,0 +1,10 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import SerializationWorkbench from '@/components/tools/SerializationWorkbench.svelte';
+import { PHASE5_GUIDES } from '@/data/phase5-guides';
+
+const meta = PHASE5_GUIDES['mongodb-json-converter'];
+---
+<ToolLayout slug="mongodb-json-converter" seoTitle={meta.seoTitle} seoDescription={meta.seoDescription} guide={meta.guide}>
+  <SerializationWorkbench client:load mode="mongodb" slug="mongodb-json-converter" />
+</ToolLayout>

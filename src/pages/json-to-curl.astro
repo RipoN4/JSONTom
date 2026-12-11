@@ -1,0 +1,10 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import TransformWorkbench from '@/components/tools/TransformWorkbench.svelte';
+import { PHASE3_GUIDES } from '@/data/phase3-guides';
+
+const meta = PHASE3_GUIDES['json-to-curl'];
+---
+<ToolLayout slug="json-to-curl" seoTitle={meta.seoTitle} seoDescription={meta.seoDescription} guide={meta.guide}>
+  <TransformWorkbench client:load mode="curl" slug="json-to-curl" />
+</ToolLayout>

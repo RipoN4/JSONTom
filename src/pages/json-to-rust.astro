@@ -1,0 +1,37 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import CodegenWorkbench from '@/components/tools/CodegenWorkbench.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Generate Rust structs annotated with serde Serialize and Deserialize derives directly from JSON. Automatically converts camelCase JSON keys into idiomatic snake_case Rust fields paired with #[serde(rename = "...")] attributes.',
+  whenToUse: [
+    'Typing reqwest or Axum JSON payloads in Rust microservices and CLI tools.',
+    'Avoiding manual #[serde(rename)] boilerplate when consuming camelCase JavaScript APIs.',
+  ],
+  edgeCases: [
+    {
+      title: 'Null Fields Map to Option<serde_json::Value>',
+      detail:
+        'Any null field in the sample JSON becomes Option<serde_json::Value> so deserialization never panics on missing or null values.',
+    },
+  ],
+  faqs: [
+    {
+      question: 'Which Cargo dependencies are needed for the generated code?',
+      answer:
+        'Add serde = { version = "1", features = ["derive"] } and serde_json = "1" to your Cargo.toml.',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="json-to-rust"
+  seoTitle="JSON to Rust Serde Struct Generator — Serialize & Deserialize"
+  seoDescription="Convert JSON to Rust structs with serde Serialize/Deserialize derives and automatic snake_case rename attributes locally in your browser."
+  guide={guide}
+>
+  <CodegenWorkbench client:load mode="rust" slug="json-to-rust" />
+</ToolLayout>

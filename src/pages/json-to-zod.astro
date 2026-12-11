@@ -1,0 +1,37 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import CodegenWorkbench from '@/components/tools/CodegenWorkbench.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Generate runtime validation schemas for Zod, Valibot, or Yup directly from sample JSON—complete with inferred TypeScript types (z.infer / v.InferOutput) ready to drop into API route handlers, forms, or Cloudflare Workers.',
+  whenToUse: [
+    'Validating incoming POST request bodies in Next.js, Hono, tRPC, or Cloudflare Workers.',
+    'Bootstrapping Zod or Valibot schemas from third-party webhook payloads without writing nested z.object() blocks by hand.',
+  ],
+  edgeCases: [
+    {
+      title: 'Refining String Formats',
+      detail:
+        'Generated schemas infer z.string() for strings—add .email(), .url(), or .uuid() where you want stricter runtime constraints.',
+    },
+  ],
+  faqs: [
+    {
+      question: 'Does it include TypeScript type inference?',
+      answer:
+        'Yes. Every generated schema includes the matching exported TypeScript type (z.infer, v.InferOutput, or yup.InferType).',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="json-to-zod"
+  seoTitle="JSON to Zod, Valibot & Yup Schema Generator"
+  seoDescription="Generate Zod, Valibot, and Yup runtime validation schemas with TypeScript type inference from any JSON payload locally in your browser."
+  guide={guide}
+>
+  <CodegenWorkbench client:load mode="zod" slug="json-to-zod" />
+</ToolLayout>

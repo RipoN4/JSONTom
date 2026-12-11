@@ -1,0 +1,37 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import OpenApiViewerTool from '@/components/tools/OpenApiViewerTool.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Paste any OpenAPI 3.0, OpenAPI 3.1, or Swagger 2.0 JSON specification to browse base servers, search all HTTP endpoints, inspect path/query parameters and response status codes, and list reusable component schemas.',
+  whenToUse: [
+    'Quickly exploring an unfamiliar openapi.json or swagger.json spec without setting up Swagger UI locally.',
+    'Verifying endpoint paths, HTTP methods, and component schema names before generating client SDKs.',
+  ],
+  edgeCases: [
+    {
+      title: 'Have a YAML OpenAPI File?',
+      detail:
+        'Convert openapi.yaml to JSON using JSON ↔ YAML, then click OpenAPI Viewer in the Continue bar to inspect it immediately.',
+    },
+  ],
+  faqs: [
+    {
+      question: 'Does it support both Swagger 2.0 and OpenAPI 3.1?',
+      answer:
+        'Yes. It detects both swagger: "2.0" (definitions) and openapi: "3.x" (components.schemas) specifications automatically.',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="openapi-json-viewer"
+  seoTitle="OpenAPI & Swagger JSON Inspector — Local API Spec Explorer"
+  seoDescription="Inspect OpenAPI 3.0, 3.1, and Swagger 2.0 JSON specifications locally. Search endpoints, parameters, response codes, and schemas in your browser."
+  guide={guide}
+>
+  <OpenApiViewerTool client:load />
+</ToolLayout>

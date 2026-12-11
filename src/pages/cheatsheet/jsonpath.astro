@@ -1,0 +1,51 @@
+---
+import CheatsheetLayout from '@/layouts/CheatsheetLayout.astro';
+
+const rows = [
+  { expr: '$', desc: 'Root object or array' },
+  { expr: '$.store.book', desc: 'Direct child property using dot notation' },
+  { expr: "$['store']['book']", desc: 'Bracket notation (required for keys with spaces or hyphens)' },
+  { expr: '$.books[0]', desc: 'First element of an array (0-indexed)' },
+  { expr: '$.books[-1]', desc: 'Last element of an array' },
+  { expr: '$.books[0:2]', desc: 'Array slice from index 0 up to (not including) index 2' },
+  { expr: '$.books[*].author', desc: 'Wildcard — author field of every book in the array' },
+  { expr: '$..price', desc: 'Recursive descent — find every "price" key at any nesting depth' },
+  { expr: '$.books[?(@.price < 20)]', desc: 'Filter predicate — books where price is less than 20' },
+  { expr: "$.books[?(@.category == 'tech')].title", desc: 'Filter by string equality and project only the title field' },
+];
+---
+
+<CheatsheetLayout
+  slug="jsonpath"
+  title="JSONPath Syntax Cheatsheet"
+  seoTitle="JSONPath Syntax Cheatsheet — Operators, Filters & Examples"
+  description="Complete quick-reference for JSONPath selectors, wildcards, recursive descent, array slices, and filter predicates with live playground links."
+  primaryToolHref="/jsonpath-tester"
+  primaryToolLabel="Open JSONPath Tester"
+>
+  <div class="overflow-x-auto rounded-lg border border-surface-700 bg-surface-900">
+    <table class="w-full text-left text-xs">
+      <thead class="border-b border-surface-700 bg-surface-850 font-mono text-[10px] uppercase text-ink-muted">
+        <tr>
+          <th class="px-4 py-2.5">Expression</th>
+          <th class="px-4 py-2.5">What It Matches</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-surface-700">
+        {rows.map((r) => (
+          <tr class="hover:bg-surface-800/50">
+            <td class="px-4 py-2.5 font-mono text-accent-text whitespace-nowrap select-all">{r.expr}</td>
+            <td class="px-4 py-2.5 text-ink-secondary">{r.desc}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="rounded-lg border border-surface-700 bg-surface-900 p-5 space-y-2">
+    <h2 class="text-xs font-semibold uppercase tracking-wider text-ink-primary">Tip: Don't Write Deep Paths by Hand</h2>
+    <p class="leading-relaxed">
+      Paste any JSON payload into our <a href="/json-path-finder" class="text-accent-hover hover:underline">JSON Path Finder</a> and click any key or value to copy its exact JSONPath, JavaScript, Python, and <code class="font-mono">jq</code> selector in one click.
+    </p>
+  </div>
+</CheatsheetLayout>

@@ -1,0 +1,78 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import FormatterTool from '@/components/tools/FormatterTool.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Format minified API responses, webhook payloads, and config files into clean, readable JSON in milliseconds. Choose 2-space, 4-space, or tab indentation, recursively sort object keys for deterministic git diffs, and pipe your formatted output straight into JSON Diff, Tree Viewer, or TypeScript generation without copy-pasting.',
+  whenToUse: [
+    'Inspecting single-line JSON copied from Chrome DevTools Network tab, curl output, or production log streams.',
+    'Sorting object keys alphabetically before committing config files or i18n locale bundles so pull request diffs stay clean.',
+    'Checking nesting structure and folding deeply nested arrays before writing API parsers.',
+  ],
+  edgeCases: [
+    {
+      title: 'Large 64-bit Integers (Snowflake IDs / Stripe IDs)',
+      detail:
+        'JavaScript JSON.parse converts numbers above 2^53 - 1 (9007199254740991) into floating-point approximations. Keep huge numeric IDs quoted as strings in your APIs.',
+    },
+    {
+      title: 'Trailing Commas & Comments',
+      detail:
+        'Strict RFC 8259 JSON forbids comments and trailing commas. If your paste comes from tsconfig.json or an LLM response, click Auto-Fixer in the sync bar below the editor.',
+    },
+    {
+      title: 'Privacy & Sensitive Payloads',
+      detail:
+        'Formatting runs 100% inside your browser tab. No API keys, tokens, or customer records ever leave your device.',
+    },
+  ],
+  examples: [
+    {
+      title: 'Minified Webhook Payload',
+      description: 'Single-line Stripe-style event ready to beautify',
+      input:
+        '{"id":"evt_1N8x","type":"invoice.paid","data":{"object":{"customer":"cus_99","amount_paid":4900,"currency":"usd","lines":[{"description":"Pro Plan","qty":1}]}}}',
+    },
+    {
+      title: 'Unsorted Config Object',
+      description: 'Try toggling Keys: A–Z to normalize key order',
+      input:
+        '{"zebra":true,"alpha":{"z":1,"a":2},"meta":{"updated":"2026-04-01","author":"tom"}}',
+    },
+  ],
+  cliEquivalent: [
+    { label: 'jq', command: "jq '.' input.json > formatted.json" },
+    { label: 'jq (sorted)', command: "jq -S '.' input.json" },
+    { label: 'Python', command: 'python3 -m json.tool --indent 2 input.json' },
+    { label: 'Node.js', command: "node -e \"console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')),null,2))\" < input.json" },
+  ],
+  faqs: [
+    {
+      question: 'Does JSON Formatter upload my JSON to a server?',
+      answer:
+        'No. JSON TOM runs entirely client-side in your browser using JavaScript. You can even disconnect from the internet after loading the page and the formatter will keep working.',
+    },
+    {
+      question: 'What is the difference between 2 spaces, 4 spaces, and tabs?',
+      answer:
+        '2 spaces is the default in JavaScript, TypeScript, and Node.js ecosystems (package.json, Prettier). 4 spaces is common in Python and Java projects, while tabs let each developer control visual width in their editor.',
+    },
+    {
+      question: 'Does sorting JSON keys change the data?',
+      answer:
+        'For JSON objects, RFC 8259 defines key order as unordered, so sorting object keys is semantically safe and makes diffs much easier to read. Array element order is always preserved.',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="json-formatter"
+  seoTitle="JSON Formatter & Beautifier — Fast, 100% Local Online Tool"
+  seoDescription="Format, beautify, indent, and sort JSON keys online with instant syntax validation. 100% client-side with zero uploads and seamless handoff to Minifier, Diff, and TypeScript."
+  guide={guide}
+>
+  <FormatterTool client:load />
+</ToolLayout>

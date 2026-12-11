@@ -1,0 +1,37 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import CodegenWorkbench from '@/components/tools/CodegenWorkbench.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Generate clean Protocol Buffers v3 (proto3) .proto message definitions from sample JSON payloads—with automatic snake_case field naming, sequential field numbers, repeated slices, and nested message extraction.',
+  whenToUse: [
+    'Migrating JSON REST microservices to gRPC and Protocol Buffers.',
+    'Bootstrapping .proto contracts from existing webhook or event bus JSON schemas.',
+  ],
+  edgeCases: [
+    {
+      title: 'Field Numbers Must Never Be Reused in Production',
+      detail:
+        'Field tags (= 1, = 2, ...) are generated sequentially for new schemas. Once deployed, keep field numbers stable to preserve wire compatibility.',
+    },
+  ],
+  faqs: [
+    {
+      question: 'Which Protobuf syntax version is generated?',
+      answer:
+        'It generates syntax = "proto3" definitions compatible with protoc, Buf, ConnectRPC, and gRPC across Go, Rust, TypeScript, Java, and Python.',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="json-to-protobuf"
+  seoTitle="JSON to Protobuf (.proto) Generator — Proto3 Message Schema"
+  seoDescription="Convert JSON into Protocol Buffers v3 (.proto) message definitions with repeated fields and custom package names locally in your browser."
+  guide={guide}
+>
+  <CodegenWorkbench client:load mode="protobuf" slug="json-to-protobuf" />
+</ToolLayout>

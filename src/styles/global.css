@@ -1,0 +1,224 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --color-surface-950: var(--surface-950);
+  --color-surface-900: var(--surface-900);
+  --color-surface-850: var(--surface-850);
+  --color-surface-800: var(--surface-800);
+  --color-surface-700: var(--surface-700);
+
+  --color-ink-primary: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-border: var(--accent-border);
+  --color-accent-text: var(--accent-text);
+
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-950: #0a0b0f;
+  --surface-900: #11131a;
+  --surface-850: #161923;
+  --surface-800: #1c202d;
+  --surface-700: #272c3d;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --accent: #2563eb;
+  --accent-hover: #3b82f6;
+  --accent-soft: rgba(37, 99, 235, 0.18);
+  --accent-border: rgba(59, 130, 246, 0.45);
+  --accent-text: #bfdbfe;
+
+  --syn-key: #93c5fd;
+  --syn-string: #6ee7b7;
+  --syn-number: #fcd34d;
+  --syn-bool: #c4b5fd;
+  --syn-null: #f87171;
+  --syn-punct: #64748b;
+
+  --pill-ok-bg: rgba(16, 185, 129, 0.14);
+  --pill-ok-border: rgba(16, 185, 129, 0.32);
+  --pill-ok-text: #6ee7b7;
+
+  --pill-err-bg: rgba(239, 68, 68, 0.14);
+  --pill-err-border: rgba(239, 68, 68, 0.35);
+  --pill-err-text: #fca5a5;
+
+  --pill-warn-bg: rgba(245, 158, 11, 0.14);
+  --pill-warn-border: rgba(245, 158, 11, 0.35);
+  --pill-warn-text: #fcd34d;
+
+  --pill-info-bg: rgba(168, 85, 247, 0.14);
+  --pill-info-border: rgba(168, 85, 247, 0.35);
+  --pill-info-text: #d8b4fe;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --surface-950: #f4f6f9;
+  --surface-900: #ffffff;
+  --surface-850: #f8fafc;
+  --surface-800: #eef2f6;
+  --surface-700: #d8dee9;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: rgba(37, 99, 235, 0.10);
+  --accent-border: rgba(37, 99, 235, 0.35);
+  --accent-text: #1d4ed8;
+
+  --syn-key: #1d4ed8;
+  --syn-string: #047857;
+  --syn-number: #b45309;
+  --syn-bool: #6d28d9;
+  --syn-null: #b91c1c;
+  --syn-punct: #64748b;
+
+  --pill-ok-bg: rgba(16, 185, 129, 0.12);
+  --pill-ok-border: rgba(16, 185, 129, 0.32);
+  --pill-ok-text: #047857;
+
+  --pill-err-bg: rgba(239, 68, 68, 0.10);
+  --pill-err-border: rgba(239, 68, 68, 0.30);
+  --pill-err-text: #b91c1c;
+
+  --pill-warn-bg: rgba(245, 158, 11, 0.12);
+  --pill-warn-border: rgba(245, 158, 11, 0.35);
+  --pill-warn-text: #b45309;
+
+  --pill-info-bg: rgba(168, 85, 247, 0.12);
+  --pill-info-border: rgba(168, 85, 247, 0.30);
+  --pill-info-text: #6d28d9;
+}
+
+@layer base {
+  html {
+    background-color: var(--surface-950);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--surface-950);
+    color: var(--text-primary);
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  /* Custom thin studio scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--surface-700) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--surface-700);
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--text-muted);
+  }
+}
+
+/* Semantic Status Pills */
+.pill-ok {
+  background: var(--pill-ok-bg);
+  border: 1px solid var(--pill-ok-border);
+  color: var(--pill-ok-text);
+}
+
+.pill-err {
+  background: var(--pill-err-bg);
+  border: 1px solid var(--pill-err-border);
+  color: var(--pill-err-text);
+}
+
+.pill-warn {
+  background: var(--pill-warn-bg);
+  border: 1px solid var(--pill-warn-border);
+  color: var(--pill-warn-text);
+}
+
+.pill-info {
+  background: var(--pill-info-bg);
+  border: 1px solid var(--pill-info-border);
+  color: var(--pill-info-text);
+}
+
+astro-island {
+  display: contents;
+}
+
+/* CodeMirror 6 Studio overrides */
+.cm-editor {
+  height: 100%;
+  max-height: 100%;
+  background: var(--surface-850) !important;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.cm-editor.cm-focused {
+  outline: none !important;
+}
+
+.cm-gutters {
+  background: var(--surface-900) !important;
+  color: var(--text-muted) !important;
+  border-right: 1px solid var(--surface-700) !important;
+  font-size: 11px;
+  user-select: none;
+}
+
+.cm-activeLineGutter {
+  background: var(--surface-800) !important;
+  color: var(--text-primary) !important;
+}
+
+.cm-activeLine {
+  background: color-mix(in srgb, var(--surface-800) 55%, transparent) !important;
+}
+
+.cm-selectionBackground,
+.cm-editor ::selection {
+  background: var(--accent-soft) !important;
+}
+
+.cm-cursor {
+  border-left-color: var(--accent-hover) !important;
+}
+
+.cm-scroller {
+  overflow: auto !important;
+}

@@ -1,0 +1,47 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import ConverterWorkbench from '@/components/tools/ConverterWorkbench.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Convert standard JSON arrays into Newline-Delimited JSON (NDJSON / JSON Lines) for streaming pipelines, BigQuery loads, Elasticsearch bulk APIs, and OpenAI Batch / Fine-Tuning files—or combine NDJSON logs back into a single JSON array.',
+  whenToUse: [
+    'Preparing OpenAI Batch API or fine-tuning .jsonl datasets from a JSON array of prompts.',
+    'Formatting event arrays for Google BigQuery or ClickHouse NDJSON ingestion.',
+    'Merging newline-delimited application log lines into a valid JSON array for Tree Viewer or CSV export.',
+  ],
+  edgeCases: [
+    {
+      title: 'One Compact JSON Object Per Line',
+      detail:
+        'Each line in NDJSON must be a complete, single-line JSON value with no trailing commas between lines.',
+    },
+    {
+      title: 'Line-Numbered Parse Errors',
+      detail:
+        'In NDJSON → JSON mode, if line 42 is malformed, the exact line number is reported immediately.',
+    },
+  ],
+  cliEquivalent: [
+    { label: 'jq (to NDJSON)', command: "jq -c '.[]' array.json > data.ndjson" },
+    { label: 'jq (to JSON)', command: "jq -s '.' data.ndjson > array.json" },
+  ],
+  faqs: [
+    {
+      question: 'Are NDJSON and JSONL the same format?',
+      answer:
+        'Yes. NDJSON (Newline-Delimited JSON) and JSONL (JSON Lines) both store one valid JSON object per line separated by \\n.',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="json-to-ndjson"
+  seoTitle="JSON to NDJSON / JSONL Converter — JSON Lines Online Tool"
+  seoDescription="Convert JSON arrays to NDJSON / JSONL (JSON Lines) for BigQuery, Elasticsearch, and OpenAI Batch API, or merge JSONL back into JSON."
+  guide={guide}
+>
+  <ConverterWorkbench client:load mode="ndjson" slug="json-to-ndjson" />
+</ToolLayout>

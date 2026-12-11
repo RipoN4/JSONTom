@@ -1,0 +1,64 @@
+---
+import CheatsheetLayout from '@/layouts/CheatsheetLayout.astro';
+
+const errors = [
+  {
+    name: 'Trailing Comma Before } or ]',
+    bad: '{"host": "jsontom.com",}',
+    good: '{"host": "jsontom.com"}',
+    why: 'JavaScript allows trailing commas, but strict RFC 8259 JSON forbids them.',
+  },
+  {
+    name: 'Single Quotes Instead of Double Quotes',
+    bad: "{'active': true}",
+    good: '{"active": true}',
+    why: 'Every JSON object key and string value must use double quotes (").',
+  },
+  {
+    name: 'Unquoted Object Keys',
+    bad: '{port: 8080}',
+    good: '{"port": 8080}',
+    why: 'Bare JS identifier keys are illegal in standard JSON.',
+  },
+  {
+    name: 'Comments Inside JSON',
+    bad: '{"debug": true // temp}',
+    good: '{"debug": true}',
+    why: 'Standard JSON does not allow // or /* */ comments. Use JSON5 to JSON to strip them.',
+  },
+  {
+    name: 'Python Booleans & None',
+    bad: '{"ok": True, "err": None}',
+    good: '{"ok": true, "err": null}',
+    why: 'JSON literals are strictly lowercase: true, false, and null.',
+  },
+  {
+    name: 'Unescaped Newlines Inside Strings',
+    bad: '{"msg": "line 1\nline 2"}',
+    good: '{"msg": "line 1\\nline 2"}',
+    why: 'Literal line breaks inside a quoted string must be escaped as \\n.',
+  },
+];
+---
+
+<CheatsheetLayout
+  slug="json-errors"
+  title="Common RFC 8259 JSON Syntax Errors & How to Fix Them"
+  seoTitle="Every JSON Syntax Error Explained & Fixed — RFC 8259 Guide"
+  description="Diagnose and fix the most common JSON.parse syntax errors: trailing commas, single quotes, unquoted keys, comments, Python dicts, and unescaped newlines."
+  primaryToolHref="/json-fixer"
+  primaryToolLabel="Auto-Fix Broken JSON"
+>
+  <div class="grid gap-4 md:grid-cols-2">
+    {errors.map((e) => (
+      <div class="rounded-lg border border-surface-700 bg-surface-900 p-4 space-y-2.5">
+        <h2 class="text-sm font-semibold text-ink-primary">{e.name}</h2>
+        <p class="text-xs leading-relaxed text-ink-secondary">{e.why}</p>
+        <div class="space-y-1.5 font-mono text-xs">
+          <div class="rounded px-2.5 py-1.5 pill-err overflow-x-auto">✗ {e.bad}</div>
+          <div class="rounded px-2.5 py-1.5 pill-ok overflow-x-auto">✓ {e.good}</div>
+        </div>
+      </div>
+    ))}
+  </div>
+</CheatsheetLayout>

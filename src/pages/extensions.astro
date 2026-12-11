@@ -1,0 +1,81 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import StudioHeader from '@/components/StudioHeader.astro';
+import StudioFooter from '@/components/StudioFooter.astro';
+---
+
+<BaseLayout
+  title="Browser & VS Code Extensions — JSON TOM"
+  description="Install JSON TOM for Chrome, Edge, Brave, Firefox, and VS Code / Cursor. Auto-format raw JSON pages and run JSON tools right inside your editor."
+  canonicalPath="/extensions"
+>
+  <div class="flex min-h-dvh flex-col">
+    <StudioHeader currentToolName="Extensions" />
+
+    <main class="mx-auto w-full max-w-4xl flex-1 space-y-8 px-4 py-8 sm:px-6">
+      <div class="space-y-2 border-b border-surface-700 pb-5">
+        <h1 class="text-2xl font-semibold tracking-tight text-ink-primary">JSON TOM Extensions</h1>
+        <p class="text-sm leading-relaxed text-ink-secondary">
+          Bring JSON TOM's speed and privacy directly into your browser tabs and code editor. All extensions are open source, require minimal permissions, and never upload your data.
+        </p>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-2">
+        <!-- Browser Extension -->
+        <section class="flex flex-col justify-between rounded-lg border border-surface-700 bg-surface-900 p-5 space-y-4">
+          <div class="space-y-3">
+            <h2 class="text-base font-semibold text-ink-primary">Chrome, Edge, Brave & Firefox Extension</h2>
+            <p class="text-xs leading-relaxed text-ink-secondary">
+              Manifest V3 extension that automatically pretty-prints raw <code class="font-mono">application/json</code> API endpoints right in your browser tab, adds a right-click context menu for any selected JSON, and includes a quick-format toolbar popup.
+            </p>
+            <ul class="space-y-1.5 text-xs text-ink-secondary">
+              <li>• Formatted / Raw / Minified toggle with syntax highlighting</li>
+              <li>• Right-click selected text → Format, Auto-Fix, TypeScript, CSV, or Tree Viewer</li>
+              <li>• 1-click compressed <code class="font-mono">#z=</code> handoff into JSONTom.com</li>
+              <li>• Minimal permissions (<code class="font-mono">contextMenus</code> only)</li>
+            </ul>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-2 border-t border-surface-700">
+            <a
+              href="https://github.com/RipoN4/JSONTom/tree/main/packages/extension"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex h-8 items-center rounded-md border border-accent-border bg-accent px-3.5 text-xs font-medium text-white hover:bg-accent-hover transition-colors"
+            >
+              Get Extension on GitHub →
+            </a>
+          </div>
+        </section>
+
+        <!-- VS Code Extension -->
+        <section class="flex flex-col justify-between rounded-lg border border-surface-700 bg-surface-900 p-5 space-y-4">
+          <div class="space-y-3">
+            <h2 class="text-base font-semibold text-ink-primary">VS Code & Open VSX Extension</h2>
+            <p class="text-xs leading-relaxed text-ink-secondary">
+              Zero-dependency editor extension for VS Code, Cursor, Windsurf, VSCodium, and Antigravity. Transform JSON files or selections in place from the Command Palette or right-click menu.
+            </p>
+            <ul class="space-y-1.5 text-xs text-ink-secondary">
+              <li>• <strong>Format & Sort Keys</strong> recursively in place</li>
+              <li>• <strong>Minify</strong> or <strong>Flatten</strong> to dot-notation</li>
+              <li>• <strong>Convert JSON to TypeScript</strong> in a side-by-side tab</li>
+              <li>• <strong>Redact PII & Secrets</strong> before pasting into issues</li>
+              <li>• <strong>Open Selection in JSONTom.com</strong> for Diff, Graph & 70 tools</li>
+            </ul>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-2 border-t border-surface-700">
+            <a
+              href="https://github.com/RipoN4/JSONTom/tree/main/packages/vscode"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex h-8 items-center rounded-md border border-accent-border bg-accent px-3.5 text-xs font-medium text-white hover:bg-accent-hover transition-colors"
+            >
+              Get VS Code Source on GitHub →
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <StudioFooter />
+  </div>
+</BaseLayout>

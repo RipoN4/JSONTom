@@ -1,0 +1,10 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import MockGeneratorTool from '@/components/tools/MockGeneratorTool.svelte';
+import { PHASE3_GUIDES } from '@/data/phase3-guides';
+
+const meta = PHASE3_GUIDES['json-mock-generator'];
+---
+<ToolLayout slug="json-mock-generator" seoTitle={meta.seoTitle} seoDescription={meta.seoDescription} guide={meta.guide}>
+  <MockGeneratorTool client:load />
+</ToolLayout>

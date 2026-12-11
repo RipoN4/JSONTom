@@ -1,0 +1,101 @@
+# JSON TOM (https://jsontom.com)
+
+> JSON TOM is a fast, 100% client-side browser workbench providing 70 specialized JSON micro-tools with zero server uploads and seamless cross-tool payload handoff.
+
+## Format, Validate & Repair
+- [JSON Formatter](https://jsontom.com/json-formatter): Pretty-print, indent (2/4 spaces or tabs), and sort JSON keys.
+- [JSON Minifier](https://jsontom.com/json-minify): Strip whitespace and newlines with exact byte savings.
+- [JSON Validator](https://jsontom.com/json-validator): Strict RFC 8259 syntax checking with line/column pointers and duplicate-key warnings.
+- [JSON Auto-Fixer](https://jsontom.com/json-fixer): Repair broken JSON, trailing commas, single quotes, comments, Python dicts, and truncated LLM JSON.
+- [JSON Escape / Unescape](https://jsontom.com/json-escape): Escape JSON for JS, SQL, and .env strings or unescape double-encoded logs.
+- [JSON Stringify & Parse](https://jsontom.com/json-stringify): Convert multiline text into JSON strings or parse stringified JSON back.
+- [JSON Key Sorter](https://jsontom.com/json-sorter): Recursively sort keys A–Z, Z–A, or pin priority keys like id and name first.
+- [JSON5 / JSONC to JSON](https://jsontom.com/json5-to-json): Strip comments and trailing commas from tsconfig.json and JSON5 files.
+
+## Visualize, Inspect & Diff
+- [JSON Tree Viewer](https://jsontom.com/json-tree-viewer): Interactive collapsible tree with search and 1-click JSONPath copy.
+- [JSON Diff & Compare](https://jsontom.com/json-diff): Semantic JSON comparison ignoring whitespace and key order.
+- [JSON Visual Graph](https://jsontom.com/json-graph): Zoomable node-link diagram with SVG export.
+- [JSON Table Viewer](https://jsontom.com/json-table-viewer): Sortable, searchable spreadsheet grid for JSON arrays.
+- [JSON Size Analyzer](https://jsontom.com/json-analyzer): Payload weight breakdown by key, nesting depth, duplicate strings, and gzip estimate.
+- [Large JSON Viewer](https://jsontom.com/large-json-viewer): Chunked paginated viewer for multi-megabyte JSON files.
+- [JSON Path Finder](https://jsontom.com/json-path-finder): Click any node to copy JSONPath, JavaScript, Python, and jq selectors.
+- [GeoJSON Viewer & Validator](https://jsontom.com/geojson-viewer): Validate RFC 7946 GeoJSON, calculate bounding box, and preview shapes on an SVG map.
+- [HAR File JSON Analyzer](https://jsontom.com/har-json-viewer): Inspect Chrome DevTools .har network waterfalls, headers, and JSON response bodies locally.
+- [OpenAPI / Swagger Inspector](https://jsontom.com/openapi-json-viewer): Browse OpenAPI 3.x and Swagger 2.0 JSON endpoints, parameters, and schemas.
+
+## Query, Filter & Transform
+- [JSONPath Evaluator](https://jsontom.com/jsonpath-tester): Live JSONPath query playground with filter predicates.
+- [JMESPath Playground](https://jsontom.com/jmespath-tester): Evaluate AWS CLI & Azure CLI JMESPath queries.
+- [jq Playground](https://jsontom.com/jq-playground): Run jq-style filter, map, select, and sort_by pipelines in-browser.
+- [JSON Flatten & Unflatten](https://jsontom.com/json-flatten): Flatten nested JSON to dot-notation key maps and unflatten back.
+- [JSON Deep Merge](https://jsontom.com/json-merge): Deep-merge two JSON objects with configurable array strategies.
+- [JSON Patch (RFC 6902)](https://jsontom.com/json-patch): Generate RFC 6902 patch arrays or apply patches live.
+- [JSON PII Redactor](https://jsontom.com/json-redactor): Mask secrets, emails, passwords, tokens, and strip nulls/empty fields.
+- [JSON Key Case Converter](https://jsontom.com/json-case-converter): Convert keys between camelCase, snake_case, PascalCase, kebab-case, and UPPER_SNAKE_CASE.
+- [JSON Array Deduplicator](https://jsontom.com/json-deduplicate): Remove duplicate objects by exact match or any key (id, email).
+- [JSON Group By & Pivot](https://jsontom.com/json-group-by): Group JSON arrays by any key with count, sum, avg, min, and max aggregations.
+- [JSON Array Splitter](https://jsontom.com/json-splitter): Split large JSON arrays into fixed-size batches for API limits.
+- [JSON Random Sampler](https://jsontom.com/json-sampler): Extract N random records or a percentage subset from JSON arrays.
+
+## Bidirectional Data Converters
+- [JSON ↔ YAML](https://jsontom.com/json-to-yaml): Bidirectional JSON and YAML conversion.
+- [JSON ↔ CSV / TSV](https://jsontom.com/json-to-csv): Nested object flattening to CSV/TSV and CSV to typed JSON.
+- [JSON ↔ XML](https://jsontom.com/json-to-xml): Bidirectional JSON and XML conversion with @attribute support.
+- [JSON ↔ TOML](https://jsontom.com/json-to-toml): Convert Cargo, pyproject.toml, and wrangler TOML configs.
+- [JSON ↔ Query String](https://jsontom.com/json-to-query-string): Serialize objects to URL parameters or parse full URLs to JSON.
+- [JSON ↔ .env](https://jsontom.com/json-to-env): Convert JSON configs to .env KEY=VALUE pairs and back.
+- [JSON ↔ NDJSON / JSONL](https://jsontom.com/json-to-ndjson): Convert JSON arrays to JSON Lines for BigQuery and OpenAI Batch API.
+- [JSON ↔ Base64](https://jsontom.com/json-to-base64): UTF-8 safe Base64 and Base64URL encoding/decoding.
+- [JSON ↔ Markdown Table](https://jsontom.com/json-to-markdown): Convert JSON arrays to GitHub-Flavored Markdown tables and back.
+- [JSON ↔ HTML Table](https://jsontom.com/json-to-html-table): Generate clean, escaped semantic HTML table markup.
+- [JSON to SQL](https://jsontom.com/json-to-sql): Generate CREATE TABLE and INSERT statements for PostgreSQL, MySQL, and SQLite.
+- [JSON ↔ Excel (.xlsx)](https://jsontom.com/json-to-excel): Upload .xlsx spreadsheets to JSON or export JSON arrays to .xlsx workbooks.
+- [MongoDB Extended JSON](https://jsontom.com/mongodb-json-converter): Clean $oid, $date, and $numberLong MongoDB exports into plain JSON and back.
+- [JSON ↔ .properties](https://jsontom.com/json-to-properties): Convert JSON configs to Java Spring Boot .properties files and back.
+- [JSON ↔ INI Config](https://jsontom.com/json-to-ini): Bidirectional JSON and .ini config conversion with [sections].
+- [JSON ↔ MessagePack](https://jsontom.com/json-to-msgpack): Encode JSON to MessagePack Hex/Base64 or decode back to JSON.
+- [JSON ↔ CBOR](https://jsontom.com/json-to-cbor): Encode and decode RFC 8949 CBOR (WebAuthn, Passkeys & IoT).
+
+## Code & Type Generators
+- [JSON to TypeScript](https://jsontom.com/json-to-typescript): Generate TypeScript interfaces and type aliases.
+- [JSON to Zod / Valibot / Yup](https://jsontom.com/json-to-zod): Generate runtime validation schemas with type inference.
+- [JSON to Go Structs](https://jsontom.com/json-to-go): Generate Go structs with json tags and omitempty.
+- [JSON to Rust (Serde)](https://jsontom.com/json-to-rust): Generate Rust structs with serde Serialize/Deserialize derives.
+- [JSON to Python](https://jsontom.com/json-to-python): Generate Pydantic v2 BaseModel classes or Python dataclasses.
+- [JSON to Java / Kotlin / C#](https://jsontom.com/json-to-java): Generate Java records, Kotlin data classes, or C# records.
+- [JSON to GraphQL SDL](https://jsontom.com/json-to-graphql): Infer GraphQL type and input definitions.
+- [JSON to Protobuf](https://jsontom.com/json-to-protobuf): Generate Protocol Buffers v3 (.proto) message definitions.
+- [JSON to Dart / Flutter](https://jsontom.com/json-to-dart): Generate null-safe Dart models with fromJson, toJson, and copyWith.
+- [JSON to Swift (Codable)](https://jsontom.com/json-to-swift): Generate Swift structs with Codable, CodingKeys, and Sendable.
+- [JSON to PHP Array & DTO](https://jsontom.com/json-to-php): Convert JSON to PHP associative arrays or PHP 8.2 readonly class DTOs.
+- [JSON to C++ (nlohmann)](https://jsontom.com/json-to-cpp): Generate C++ structs with nlohmann/json serialization macros.
+
+## AI & LLM JSON Tools
+- [LLM JSON Extractor](https://jsontom.com/llm-json-extractor): Extract and auto-repair JSON blocks from ChatGPT, Claude, and Gemini replies.
+- [JSON Token Counter](https://jsontom.com/json-token-counter): Estimate LLM tokens, API input costs, and JSON vs YAML/CSV token savings.
+- [LLM Structured Output](https://jsontom.com/llm-structured-output): Generate strict OpenAI response_format, Gemini responseSchema, and Claude input_schema.
+
+## Schema, Mock & Dev Utils
+- [JSON Schema Generator](https://jsontom.com/json-schema-generator): Infer Draft 2020-12 and Draft-07 JSON Schemas with format detection.
+- [JSON Schema Validator](https://jsontom.com/json-schema-validator): Validate JSON payloads against any JSON Schema.
+- [JSON Mock Generator](https://jsontom.com/json-mock-generator): Generate realistic fake JSON datasets locally.
+- [JWT Decoder](https://jsontom.com/jwt-decoder): Decode JWT Header & Payload with expiry timestamps locally.
+- [JSON Canonicalizer & Hash](https://jsontom.com/json-canonicalizer): RFC 8785 JCS canonical JSON and SHA-256 / SHA-384 / SHA-512 hashes.
+- [JSON-LD Tester](https://jsontom.com/json-ld-tester): Validate and preview Schema.org structured data blocks.
+- [JSON to cURL / Fetch](https://jsontom.com/json-to-curl): Generate curl, JavaScript fetch(), and Python requests snippets.
+- [AWS IAM Policy Validator](https://jsontom.com/aws-iam-json-validator): Validate AWS IAM Policy JSON structure, ARNs, and wildcard security risks.
+
+## Developer Cheatsheets & Reference Guides
+- [JSONPath Syntax Cheatsheet](https://jsontom.com/cheatsheet/jsonpath): Selectors, wildcards, slices, and filter predicates.
+- [jq One-Liners Cheatsheet](https://jsontom.com/cheatsheet/jq): Copy-paste jq CLI recipes for everyday JSON tasks.
+- [Common JSON Syntax Errors](https://jsontom.com/cheatsheet/json-errors): Every RFC 8259 JSON syntax error explained and fixed.
+- [JSON vs YAML vs TOML vs JSON5](https://jsontom.com/cheatsheet/json-vs-yaml-vs-toml): Side-by-side developer config format comparison.
+
+## Platform Resources & Open Source
+- [Documentation](https://jsontom.com/docs): Keyboard shortcuts, Cross-Tool Sync, Shareable Links, and Offline PWA guide.
+- [Browser & VS Code Extensions](https://jsontom.com/extensions): Chrome, Edge, Brave, Firefox, and VS Code / Open VSX extensions.
+- [CLI Reference (npx jsontom)](https://jsontom.com/cli): Zero-dependency command-line companion.
+- [Changelog](https://jsontom.com/changelog): Release history and updates.
+- [About](https://jsontom.com/about) & [Privacy Policy](https://jsontom.com/privacy)
+- [GitHub Repository](https://github.com/RipoN4/JSONTom)

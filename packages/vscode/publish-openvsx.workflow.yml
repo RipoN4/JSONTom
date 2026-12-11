@@ -1,0 +1,32 @@
+name: Publish to Open VSX (Trusted Publisher)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'vscode-v*'
+
+jobs:
+  publish-openvsx:
+    name: Package & Publish to Open VSX
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Package VSIX
+        working-directory: packages/vscode
+        run: npx @vscode/vsce package
+
+      - name: Publish to Open VSX via OIDC Trusted Publishing
+        working-directory: packages/vscode
+        run: npx ovsx publish *.vsix --trusted-publishing

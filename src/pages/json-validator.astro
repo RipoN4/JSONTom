@@ -1,0 +1,64 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import ValidatorTool from '@/components/tools/ValidatorTool.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Validate JSON payloads against strict RFC 8259 grammar with exact line and column coordinates, plain-English fix hints, and duplicate-key warnings. When an error is found, one click sends your payload straight to the Auto-Fixer to repair it automatically.',
+  whenToUse: [
+    'Debugging mysterious 400 Bad Request errors caused by malformed webhook or REST request bodies.',
+    'Catching silent bugs caused by duplicate keys inside large configuration or translation JSON files.',
+    'Verifying hand-edited JSON configs (package.json, wrangler.json, manifest.json) before deploying.',
+  ],
+  edgeCases: [
+    {
+      title: 'Duplicate Keys Pass Standard JSON.parse',
+      detail:
+        'Most parsers silently overwrite earlier keys when an object contains two identical keys. JSON TOM scans for duplicate keys and flags them as amber warnings.',
+    },
+    {
+      title: 'JavaScript Object Literals Are Not Valid JSON',
+      detail:
+        'Unquoted keys, single quotes, trailing commas, undefined, NaN, and comments are valid in JS but illegal in RFC 8259 JSON.',
+    },
+  ],
+  examples: [
+    {
+      title: 'Trailing Comma Error',
+      description: 'Classic syntax error at the end of an object or array',
+      input: '{\n  "host": "edge.jsontom.com",\n  "port": 443,\n}',
+    },
+    {
+      title: 'Duplicate Key Warning',
+      description: 'Valid syntax, but the second "timeout" silently wins',
+      input: '{\n  "timeout": 5000,\n  "retries": 2,\n  "timeout": 1000\n}',
+    },
+  ],
+  cliEquivalent: [
+    { label: 'jq', command: 'jq empty config.json && echo "Valid"' },
+    { label: 'Python', command: 'python3 -m json.tool config.json > /dev/null' },
+  ],
+  faqs: [
+    {
+      question: 'Why does my JSON work in JavaScript but fail validation here?',
+      answer:
+        'JavaScript objects allow single quotes, unquoted keys, comments, and trailing commas. Strict JSON (RFC 8259) forbids all four. Use our Auto-Fixer to convert JS object syntax into valid JSON in one click.',
+    },
+    {
+      question: 'What is the maximum file size supported?',
+      answer:
+        'Because validation runs locally in your browser without network uploads, you can validate multi-megabyte JSON files as quickly as your device memory allows.',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="json-validator"
+  seoTitle="JSON Validator & Linter — Strict RFC 8259 Syntax Checker"
+  seoDescription="Validate JSON online with exact line and column error diagnostics, plain-English fix hints, and duplicate key detection. 100% client-side."
+  guide={guide}
+>
+  <ValidatorTool client:load />
+</ToolLayout>

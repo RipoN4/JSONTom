@@ -1,0 +1,33 @@
+{
+  "name": "jsontom",
+  "version": "1.0.0",
+  "description": "Fast zero-dependency CLI for formatting, validating, sorting, flattening, diffing, redacting, and converting JSON — companion to JSONTom.com.",
+  "type": "module",
+  "bin": {
+    "jsontom": "./bin/jsontom.mjs"
+  },
+  "files": [
+    "bin",
+    "README.md"
+  ],
+  "keywords": [
+    "json",
+    "json-formatter",
+    "json-validator",
+    "json-diff",
+    "json-to-typescript",
+    "json-to-csv",
+    "cli",
+    "jsontom"
+  ],
+  "homepage": "https://jsontom.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RipoN4/JSONTom.git",
+    "directory": "packages/cli"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

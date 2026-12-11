@@ -1,0 +1,10 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import TransformWorkbench from '@/components/tools/TransformWorkbench.svelte';
+import { PHASE3_GUIDES } from '@/data/phase3-guides';
+
+const meta = PHASE3_GUIDES['json-case-converter'];
+---
+<ToolLayout slug="json-case-converter" seoTitle={meta.seoTitle} seoDescription={meta.seoDescription} guide={meta.guide}>
+  <TransformWorkbench client:load mode="case" slug="json-case-converter" />
+</ToolLayout>

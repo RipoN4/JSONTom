@@ -1,0 +1,37 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import ConverterWorkbench from '@/components/tools/ConverterWorkbench.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Convert JSON arrays of objects into clean GitHub-Flavored Markdown (GFM) pipe tables with left, center, or right alignment—or parse existing Markdown tables from READMEs and docs back into structured JSON.',
+  whenToUse: [
+    'Turning benchmark results or API response arrays into readable tables for GitHub PRs, issues, or README.md files.',
+    'Extracting structured data out of documentation Markdown tables back into JSON for scripts or CSV export.',
+  ],
+  edgeCases: [
+    {
+      title: 'Escaping Pipes and Newlines',
+      detail:
+        'Any | character inside a JSON string is escaped as \\| and embedded newlines become <br> so the Markdown table never breaks column alignment.',
+    },
+  ],
+  faqs: [
+    {
+      question: 'Does the output work on GitHub, Notion, and Obsidian?',
+      answer:
+        'Yes. The output follows standard GitHub-Flavored Markdown table syntax supported by GitHub, GitLab, Notion, Obsidian, and Linear.',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="json-to-markdown"
+  seoTitle="JSON to Markdown Table & Markdown to JSON Converter"
+  seoDescription="Convert JSON arrays into GitHub-Flavored Markdown tables with column alignment, or parse Markdown tables back into JSON locally."
+  guide={guide}
+>
+  <ConverterWorkbench client:load mode="markdown" slug="json-to-markdown" />
+</ToolLayout>

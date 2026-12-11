@@ -1,0 +1,37 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import ExtraCodegenWorkbench from '@/components/tools/ExtraCodegenWorkbench.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Convert JSON payloads into idiomatic Swift structs conforming to Codable (plus optional Sendable and Equatable for Swift 6 concurrency). Automatically emits CodingKeys enums whenever snake_case JSON keys map to camelCase Swift properties.',
+  whenToUse: [
+    'Decoding REST API responses with JSONDecoder in iOS, macOS, and SwiftUI apps.',
+    'Generating Sendable immutable models (let properties) ready for Swift 6 strict concurrency.',
+  ],
+  edgeCases: [
+    {
+      title: 'Automatic CodingKeys Only When Needed',
+      detail:
+        'If every key in an object is already camelCase, CodingKeys is omitted to keep your Swift struct concise; when snake_case keys exist, a complete CodingKeys enum is generated.',
+    },
+  ],
+  faqs: [
+    {
+      question: 'Should I choose let or var properties?',
+      answer:
+        'Choose let for immutable value-type API responses (recommended for SwiftUI and Sendable). Choose var if you bind fields directly to mutable forms.',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="json-to-swift"
+  seoTitle="JSON to Swift Codable Struct Generator — CodingKeys & Sendable"
+  seoDescription="Convert JSON into Swift Codable structs with automatic CodingKeys, Sendable, and Equatable conformances locally in your browser."
+  guide={guide}
+>
+  <ExtraCodegenWorkbench client:load mode="swift" slug="json-to-swift" />
+</ToolLayout>

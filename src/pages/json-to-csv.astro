@@ -1,0 +1,59 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import CsvTool from '@/components/tools/CsvTool.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Convert JSON arrays of objects into spreadsheet-ready CSV or TSV files with automatic dot-notation flattening for nested objects—or parse CSV files back into clean, typed JSON arrays with automatic number and boolean detection.',
+  whenToUse: [
+    'Exporting REST API query results or MongoDB documents into CSV for Excel, Google Sheets, or BI dashboards.',
+    'Turning a CSV export from Stripe, Airtable, or Postgres into a JSON seed file for frontend prototypes.',
+    'Generating tab-separated (TSV) output for pasting directly into spreadsheet cells without comma-escaping issues.',
+  ],
+  edgeCases: [
+    {
+      title: 'Nested Objects in JSON → CSV',
+      detail:
+        'With "Flatten nested" enabled, {"location": {"city": "Berlin"}} automatically becomes a clean location.city column instead of useless [object Object] cells.',
+    },
+    {
+      title: 'Preserving Leading Zeros (ZIP Codes, IDs)',
+      detail:
+        'In CSV → JSON mode, "Auto-type numbers/booleans" turns "42" into 42. If your CSV contains ZIP codes like "02138" or phone numbers that must remain strings, uncheck Auto-type.',
+    },
+  ],
+  examples: [
+    {
+      title: 'Nested User Directory',
+      description: 'Watch nested address objects flatten cleanly into CSV columns',
+      input:
+        '[{"id":1,"name":"Priya","plan":"pro","billing":{"country":"IN","mrr":49}},{"id":2,"name":"Liam","plan":"team","billing":{"country":"UK","mrr":199}}]',
+    },
+  ],
+  cliEquivalent: [
+    { label: 'jq', command: 'jq -r \'(.[0] | keys_unsorted) as $k | $k, map([.[ $k[] ]])[] | @csv\' data.json' },
+  ],
+  faqs: [
+    {
+      question: 'How does it handle JSON objects with different keys across rows?',
+      answer:
+        'All keys across all rows are collected into the CSV header, and missing fields in individual rows are left as empty cells so columns stay aligned.',
+    },
+    {
+      question: 'Can I convert a single JSON object (not an array) to CSV?',
+      answer:
+        'Yes. A single JSON object is automatically wrapped as a 1-row CSV table with its keys as headers.',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="json-to-csv"
+  seoTitle="JSON to CSV & CSV to JSON Converter — Nested Object Flattening"
+  seoDescription="Convert JSON arrays to CSV or TSV with automatic nested object flattening, and convert CSV back to typed JSON online. 100% browser-based."
+  guide={guide}
+>
+  <CsvTool client:load />
+</ToolLayout>

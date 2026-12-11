@@ -1,0 +1,10 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import SizeAnalyzerTool from '@/components/tools/SizeAnalyzerTool.svelte';
+import { PHASE3_GUIDES } from '@/data/phase3-guides';
+
+const meta = PHASE3_GUIDES['json-analyzer'];
+---
+<ToolLayout slug="json-analyzer" seoTitle={meta.seoTitle} seoDescription={meta.seoDescription} guide={meta.guide}>
+  <SizeAnalyzerTool client:load />
+</ToolLayout>

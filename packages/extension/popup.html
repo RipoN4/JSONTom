@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>JSON TOM</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      width: 440px;
+      background: #0a0b0f;
+      color: #f1f5f9;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    .head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: #11131a;
+      border-bottom: 1px solid #272c3d;
+    }
+    .brand { font-weight: 700; font-size: 13px; color: #f1f5f9; }
+    .brand span { color: #3b82f6; }
+    .sub { font-family: ui-monospace, monospace; font-size: 10px; color: #64748b; }
+    .wrap { padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+    .toolbar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    button {
+      height: 29px;
+      border-radius: 6px;
+      border: 1px solid #272c3d;
+      background: #161923;
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    button:hover { border-color: #3b82f6; background: #1c202d; color: #fff; }
+    button.primary { background: #2563eb; border-color: #3b82f6; color: #fff; }
+    button.primary:hover { background: #3b82f6; }
+    textarea {
+      width: 100%;
+      height: 240px;
+      resize: vertical;
+      background: #161923;
+      border: 1px solid #272c3d;
+      border-radius: 6px;
+      color: #f1f5f9;
+      padding: 9px;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      line-height: 1.5;
+      outline: none;
+    }
+    textarea:focus { border-color: #3b82f6; }
+    .bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .status {
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      color: #94a3b8;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .status.ok { color: #6ee7b7; }
+    .status.err { color: #fca5a5; }
+    .foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: #11131a;
+      border-top: 1px solid #272c3d;
+      font-size: 11px;
+      color: #64748b;
+    }
+    .foot a { color: #60a5fa; text-decoration: none; }
+    .foot a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="head">
+    <span class="brand">JSON<span>TOM</span></span>
+    <span class="sub">100% Local · Offline Workbench</span>
+  </div>
+
+  <div class="wrap">
+    <div class="toolbar">
+      <button id="btn-format" class="primary">Format</button>
+      <button id="btn-minify">Minify</button>
+      <button id="btn-fix">Auto-Fix</button>
+      <button id="btn-sort">Sort A–Z</button>
+      <button id="btn-ts">To TS</button>
+      <button id="btn-csv">To CSV</button>
+      <button id="btn-escape">Escape</button>
+      <button id="btn-jwt">Decode JWT</button>
+    </div>
+
+    <textarea id="editor" spellcheck="false" placeholder="Paste JSON, broken JSON, or a JWT here — everything runs locally right inside this popup..."></textarea>
+
+    <div class="bottom">
+      <div id="status" class="status">Ready</div>
+      <div style="display:flex; gap:5px; flex-shrink:0;">
+        <button id="btn-paste" style="padding:0 10px;">Paste</button>
+        <button id="btn-copy" class="primary" style="padding:0 12px;">Copy</button>
+        <button id="btn-clear" style="padding:0 9px;">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>Need Diff, GeoJSON, HAR, Excel or SQL?</span>
+    <a id="open-web" href="https://jsontom.com" target="_blank" rel="noopener">Open JSONTom.com ↗</a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

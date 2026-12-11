@@ -1,0 +1,10 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import QueryWorkbench from '@/components/tools/QueryWorkbench.svelte';
+import { PHASE3_GUIDES } from '@/data/phase3-guides';
+
+const meta = PHASE3_GUIDES['jq-playground'];
+---
+<ToolLayout slug="jq-playground" seoTitle={meta.seoTitle} seoDescription={meta.seoDescription} guide={meta.guide}>
+  <QueryWorkbench client:load mode="jq" slug="jq-playground" />
+</ToolLayout>

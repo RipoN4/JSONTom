@@ -1,0 +1,37 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import CodegenWorkbench from '@/components/tools/CodegenWorkbench.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Infer GraphQL Schema Definition Language (SDL) type or input definitions directly from sample JSON API responses, with automatic Int/Float/Boolean/String scalar mapping and a one-click non-null (!) toggle.',
+  whenToUse: [
+    'Wrapping an existing REST JSON service behind an Apollo or GraphQL Yoga gateway.',
+    'Drafting GraphQL input types for mutations from example request payloads.',
+  ],
+  edgeCases: [
+    {
+      title: 'Nullable vs Non-Null Fields',
+      detail:
+        'Fields with null values in your sample JSON always remain nullable even when Non-null (!) is enabled for populated fields.',
+    },
+  ],
+  faqs: [
+    {
+      question: 'Can I generate GraphQL input types instead of object types?',
+      answer:
+        'Yes. Switch the toolbar toggle from type to input to generate GraphQL input definitions for mutations.',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="json-to-graphql"
+  seoTitle="JSON to GraphQL SDL Schema Generator — Type & Input Definitions"
+  seoDescription="Convert JSON payloads into GraphQL SDL type and input definitions with non-null controls directly in your browser."
+  guide={guide}
+>
+  <CodegenWorkbench client:load mode="graphql" slug="json-to-graphql" />
+</ToolLayout>

@@ -1,0 +1,46 @@
+---
+import CheatsheetLayout from '@/layouts/CheatsheetLayout.astro';
+
+const recipes = [
+  { task: 'Pretty-print JSON', cmd: "jq '.' file.json" },
+  { task: 'Minify / compact JSON', cmd: "jq -c '.' file.json" },
+  { task: 'Sort all object keys A–Z', cmd: "jq -S '.' file.json" },
+  { task: 'Get top-level keys', cmd: "jq 'keys' file.json" },
+  { task: 'Count items in array', cmd: "jq 'length' file.json" },
+  { task: 'Extract a field from every object', cmd: "jq 'map(.email)' users.json" },
+  { task: 'Filter array by condition', cmd: "jq 'map(select(.active == true))' users.json" },
+  { task: 'Sort array by numeric field', cmd: "jq 'sort_by(.price)' products.json" },
+  { task: 'Remove duplicate values', cmd: "jq 'unique' items.json" },
+  { task: 'Convert JSON array to NDJSON', cmd: "jq -c '.[]' array.json > data.ndjson" },
+  { task: 'Slurp NDJSON back to JSON array', cmd: "jq -s '.' data.ndjson > array.json" },
+  { task: 'Deep-merge two JSON files', cmd: "jq -s '.[0] * .[1]' base.json override.json" },
+];
+---
+
+<CheatsheetLayout
+  slug="jq"
+  title="jq One-Liners Cheatsheet"
+  seoTitle="jq One-Liners Cheatsheet — Essential JSON CLI Recipes"
+  description="Copy-paste jq filter, map, select, sort_by, NDJSON, and deep-merge recipes for everyday terminal and CI/CD workflows."
+  primaryToolHref="/jq-playground"
+  primaryToolLabel="Open jq Playground"
+>
+  <div class="overflow-x-auto rounded-lg border border-surface-700 bg-surface-900">
+    <table class="w-full text-left text-xs">
+      <thead class="border-b border-surface-700 bg-surface-850 font-mono text-[10px] uppercase text-ink-muted">
+        <tr>
+          <th class="px-4 py-2.5">Task</th>
+          <th class="px-4 py-2.5">jq Command</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-surface-700">
+        {recipes.map((r) => (
+          <tr class="hover:bg-surface-800/50">
+            <td class="px-4 py-2.5 text-ink-primary whitespace-nowrap">{r.task}</td>
+            <td class="px-4 py-2.5 font-mono text-accent-text select-all">{r.cmd}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</CheatsheetLayout>

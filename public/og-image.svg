@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a0b0f"/>
+      <stop offset="100%" stop-color="#11131a"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="200" y1="80" x2="900" y2="550" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="28" y="28" width="1144" height="574" rx="18" fill="#11131a" stroke="#272c3d" stroke-width="2"/>
+  <rect x="28" y="28" width="1144" height="574" rx="18" fill="url(#glow)"/>
+
+  <!-- Top window bar -->
+  <line x1="28" y1="92" x2="1172" y2="92" stroke="#272c3d" stroke-width="1.5"/>
+  <circle cx="66" cy="60" r="7" fill="#272c3d"/>
+  <circle cx="92" cy="60" r="7" fill="#272c3d"/>
+  <circle cx="118" cy="60" r="7" fill="#272c3d"/>
+  <text x="1136" y="65" text-anchor="end" fill="#64748b" font-family="JetBrains Mono, ui-monospace, monospace" font-size="18">jsontom.com</text>
+
+  <!-- Brand Mark -->
+  <g transform="translate(88, 148) scale(0.1328125)">
+    <rect x="8" y="8" width="496" height="496" rx="116" fill="#161923"/>
+    <rect x="10" y="10" width="492" height="492" rx="114" stroke="#2d3348" stroke-width="10"/>
+    <path fill="#f1f5f9" d="M204 114 H194 C150 114 134 134 134 174 V212 C134 232 124 238 104 238 H98 V274 H104 C124 274 134 280 134 300 V338 C134 378 150 398 194 398 H204 V362 H196 C176 362 170 354 170 332 V298 C170 274 158 262 140 256 C158 250 170 238 170 214 V180 C170 158 176 150 196 150 H204 Z"/>
+    <circle cx="256" cy="204" r="25" fill="#f1f5f9"/>
+    <circle cx="256" cy="308" r="25" fill="#f1f5f9"/>
+    <path fill="#3b82f6" d="M308 114 H318 C362 114 378 134 378 174 V212 C378 232 388 238 408 238 H414 V274 H408 C388 274 378 280 378 300 V338 C378 378 362 398 318 398 H308 V362 H316 C336 362 342 354 342 332 V298 C342 274 354 262 372 256 C354 250 342 238 342 214 V180 C342 158 336 150 316 150 H308 Z"/>
+  </g>
+
+  <text x="176" y="196" fill="#f1f5f9" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="44" letter-spacing="-1">
+    JSON<tspan fill="#3b82f6">TOM</tspan>
+  </text>
+
+  <!-- Headline -->
+  <text x="88" y="294" fill="#f1f5f9" font-family="Inter, system-ui, sans-serif" font-weight="600" font-size="54" letter-spacing="-1.5">
+    70 Fast Browser Tools for
+  </text>
+  <text x="88" y="362" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-weight="600" font-size="54" letter-spacing="-1.5">
+    Everything JSON.
+  </text>
+
+  <!-- Subtitle -->
+  <text x="88" y="424" fill="#64748b" font-family="Inter, system-ui, sans-serif" font-size="24">
+    Format · Validate · Auto-Fix · Diff · Tree · Query · Convert · Codegen — 100% Local
+  </text>
+
+  <!-- Bottom feature strip -->
+  <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="16">
+    <rect x="88" y="476" width="160" height="44" rx="8" fill="#161923" stroke="#272c3d" stroke-width="1.5"/>
+    <text x="168" y="504" text-anchor="middle" fill="#60a5fa">Formatter</text>
+
+    <rect x="264" y="476" width="160" height="44" rx="8" fill="#161923" stroke="#272c3d" stroke-width="1.5"/>
+    <text x="344" y="504" text-anchor="middle" fill="#34d399">JSON ↔ CSV</text>
+
+    <rect x="440" y="476" width="175" height="44" rx="8" fill="#161923" stroke="#272c3d" stroke-width="1.5"/>
+    <text x="527" y="504" text-anchor="middle" fill="#fb7185">JSON ↔ YAML</text>
+
+    <rect x="631" y="476" width="185" height="44" rx="8" fill="#161923" stroke="#272c3d" stroke-width="1.5"/>
+    <text x="723" y="504" text-anchor="middle" fill="#a78bfa">TypeScript</text>
+
+    <rect x="832" y="476" width="140" height="44" rx="8" fill="#161923" stroke="#272c3d" stroke-width="1.5"/>
+    <text x="902" y="504" text-anchor="middle" fill="#fbbf24">Diff &amp; jq</text>
+
+    <rect x="988" y="476" width="124" height="44" rx="8" fill="#161923" stroke="#272c3d" stroke-width="1.5"/>
+    <text x="1050" y="504" text-anchor="middle" fill="#94a3b8">+65 more</text>
+  </g>
+</svg>

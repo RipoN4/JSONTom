@@ -1,0 +1,10 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import TransformWorkbench from '@/components/tools/TransformWorkbench.svelte';
+import { PHASE3_GUIDES } from '@/data/phase3-guides';
+
+const meta = PHASE3_GUIDES['json-schema-generator'];
+---
+<ToolLayout slug="json-schema-generator" seoTitle={meta.seoTitle} seoDescription={meta.seoDescription} guide={meta.guide}>
+  <TransformWorkbench client:load mode="schema-gen" slug="json-schema-generator" />
+</ToolLayout>

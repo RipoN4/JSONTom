@@ -1,0 +1,60 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import MinifierTool from '@/components/tools/MinifierTool.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Compress pretty-printed JSON into the smallest valid single-line payload by stripping all non-essential spaces, tabs, and line breaks. See exact byte savings immediately and copy or download the compact result for HTTP bodies, environment variables, or database JSONB columns.',
+  whenToUse: [
+    'Shrinking static JSON fixtures or localization files shipped to frontend bundles.',
+    'Preparing single-line JSON payloads for .env secrets, GitHub Actions secrets, or curl -d commands.',
+    'Reducing storage overhead before writing JSON strings into Redis, KV stores, or cookies.',
+  ],
+  edgeCases: [
+    {
+      title: 'Whitespace Inside Strings Is Preserved',
+      detail:
+        'Minification only strips structural whitespace outside quotes. Spaces and \\n escape sequences inside string values remain untouched.',
+    },
+    {
+      title: 'Pair With Gzip or Brotli in Production',
+      detail:
+        'Minifying JSON typically trims 20%–45% of raw bytes, and Cloudflare edge Brotli compression shrinks the remaining repeated keys even further.',
+    },
+  ],
+  examples: [
+    {
+      title: 'Pretty-Printed API Config',
+      description: 'Remove indentation and newlines for production deployment',
+      input:
+        '{\n  "env": "production",\n  "cache": {\n    "enabled": true,\n    "ttlSeconds": 600\n  },\n  "origins": [\n    "https://jsontom.com",\n    "https://api.jsontom.com"\n  ]\n}',
+    },
+  ],
+  cliEquivalent: [
+    { label: 'jq', command: "jq -c '.' input.json > minified.json" },
+    { label: 'Python', command: 'python3 -m json.tool --compact input.json' },
+  ],
+  faqs: [
+    {
+      question: 'Is minified JSON 100% identical to formatted JSON?',
+      answer:
+        'Yes. Every compliant JSON parser produces the exact same in-memory object from minified and pretty-printed JSON.',
+    },
+    {
+      question: 'Can I reverse minification later?',
+      answer:
+        'Anytime. Click Formatter in the Continue bar below the editor to immediately re-indent your minified JSON.',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="json-minify"
+  seoTitle="JSON Minifier & Compressor — Shrink JSON Size Instantly"
+  seoDescription="Minify and compress JSON online by removing whitespace and newlines. View exact byte savings with 100% local browser processing."
+  guide={guide}
+>
+  <MinifierTool client:load />
+</ToolLayout>

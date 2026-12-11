@@ -1,0 +1,37 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import TokenCounterTool from '@/components/tools/TokenCounterTool.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Estimate LLM token counts for any JSON payload, compare Pretty JSON vs. Minified JSON vs. YAML and CSV prompt formats side-by-side, and preview estimated input API costs per 1,000 calls across GPT-4o, Claude Sonnet, and Gemini 2.5 tiers.',
+  whenToUse: [
+    'Auditing large RAG context chunks or tool-call JSON payloads before hitting context window limits.',
+    'Measuring how many tokens you save by minifying JSON or switching tabular arrays to YAML/CSV inside prompts.',
+  ],
+  edgeCases: [
+    {
+      title: 'Why Repeated JSON Keys Cost Extra Tokens',
+      detail:
+        'In arrays of objects, repeated keys and quotes consume significant BPE tokens. Converting tabular arrays to CSV often cuts prompt tokens by 35%–55%.',
+    },
+  ],
+  faqs: [
+    {
+      question: 'Are token counts exact?',
+      answer:
+        'Token counts use a fast client-side BPE heuristic calibrated for JSON punctuation and identifiers—typically within ~5% of OpenAI o200k/cl100k and Claude tokenizers.',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="json-token-counter"
+  seoTitle="JSON Token Counter & LLM Cost Estimator — Compare JSON vs YAML & CSV"
+  seoDescription="Count estimated LLM tokens for JSON payloads, compare Pretty JSON vs Minified vs YAML/CSV token savings, and estimate OpenAI, Claude, and Gemini API costs."
+  guide={guide}
+>
+  <TokenCounterTool client:load />
+</ToolLayout>

@@ -1,0 +1,60 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import YamlTool from '@/components/tools/YamlTool.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Convert between JSON and YAML in both directions with clean indentation, optional alphabetical key sorting, and instant swap mode. Ideal for Kubernetes manifests, GitHub Actions workflows, Docker Compose files, and OpenAPI specifications.',
+  whenToUse: [
+    'Translating OpenAPI / Swagger specs between openapi.json and openapi.yaml.',
+    'Converting Kubernetes kubectl get -o json output into readable YAML manifests.',
+    'Validating YAML indentation by converting to strict JSON and inspecting the structure in Tree Viewer.',
+  ],
+  edgeCases: [
+    {
+      title: 'The "Norway Problem" (Yes / No / On / Off)',
+      detail:
+        'In YAML 1.1, unquoted strings like NO or yes can be parsed as booleans. When converting JSON to YAML, JSON TOM quotes ambiguous strings safely so data types stay intact.',
+    },
+    {
+      title: 'YAML Comments Are Dropped in JSON',
+      detail:
+        'Because RFC 8259 JSON does not support comments, # comments inside a YAML document cannot be preserved when converting YAML → JSON.',
+    },
+  ],
+  examples: [
+    {
+      title: 'GitHub Actions / CI Config',
+      description: 'Convert JSON workflow metadata into clean 2-space YAML',
+      input:
+        '{"name":"Deploy Edge","on":{"push":{"branches":["main"]}},"jobs":{"build":{"runs-on":"ubuntu-latest","steps":[{"uses":"actions/checkout@v4"},{"run":"pnpm build"}]}}}',
+    },
+  ],
+  cliEquivalent: [
+    { label: 'yq (JSON→YAML)', command: 'yq -P input.json > output.yaml' },
+    { label: 'yq (YAML→JSON)', command: 'yq -o=json input.yaml > output.json' },
+  ],
+  faqs: [
+    {
+      question: 'Can this tool convert YAML back to JSON?',
+      answer:
+        'Yes. Toggle YAML → JSON in the top toolbar or click Swap to reverse the input and output immediately.',
+    },
+    {
+      question: 'Does YAML support everything JSON supports?',
+      answer:
+        'Yes—YAML 1.2 is a strict superset of JSON, so every valid JSON document maps cleanly to YAML without data loss.',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="json-to-yaml"
+  seoTitle="JSON to YAML & YAML to JSON Converter — Bidirectional Online Tool"
+  seoDescription="Convert JSON to YAML and YAML to JSON instantly in your browser. Supports custom indentation, key sorting, and Kubernetes/OpenAPI configs with zero uploads."
+  guide={guide}
+>
+  <YamlTool client:load />
+</ToolLayout>

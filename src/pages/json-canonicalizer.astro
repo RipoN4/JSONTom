@@ -1,0 +1,10 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import CanonicalizerTool from '@/components/tools/CanonicalizerTool.svelte';
+import { PHASE3_GUIDES } from '@/data/phase3-guides';
+
+const meta = PHASE3_GUIDES['json-canonicalizer'];
+---
+<ToolLayout slug="json-canonicalizer" seoTitle={meta.seoTitle} seoDescription={meta.seoDescription} guide={meta.guide}>
+  <CanonicalizerTool client:load />
+</ToolLayout>

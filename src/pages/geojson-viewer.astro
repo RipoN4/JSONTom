@@ -1,0 +1,37 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import GeoJsonViewerTool from '@/components/tools/GeoJsonViewerTool.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Validate GeoJSON payloads against RFC 7946, check longitude/latitude bounds and closed polygon rings, compute the exact bounding box (bbox), and preview Points, LineStrings, and Polygons on an instant vector map canvas with 1-click SVG export.',
+  whenToUse: [
+    'Debugging Mapbox, Leaflet, PostGIS, or GeoJSON API polygons without spinning up a GIS desktop app.',
+    'Calculating exact RFC 7946 [minLon, minLat, maxLon, maxLat] bounding boxes for map camera fitting.',
+  ],
+  edgeCases: [
+    {
+      title: 'Longitude Comes First in GeoJSON',
+      detail:
+        'RFC 7946 requires [longitude, latitude] order—not [lat, lon]. Out-of-range coordinates are flagged immediately as warnings.',
+    },
+  ],
+  faqs: [
+    {
+      question: 'Which GeoJSON geometry types are supported?',
+      answer:
+        'FeatureCollection, Feature, Point, MultiPoint, LineString, MultiLineString, Polygon, MultiPolygon, and GeometryCollection.',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="geojson-viewer"
+  seoTitle="GeoJSON Viewer & Validator — RFC 7946 Map Preview & BBox Calculator"
+  seoDescription="Validate GeoJSON coordinates and polygon rings, calculate bounding boxes, and preview Point, LineString, and Polygon shapes as exportable SVG locally."
+  guide={guide}
+>
+  <GeoJsonViewerTool client:load />
+</ToolLayout>

@@ -1,0 +1,111 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import StudioHeader from '@/components/StudioHeader.astro';
+import StudioFooter from '@/components/StudioFooter.astro';
+import { TOOL_CATEGORIES, TOOLS } from '@/data/tools';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'JSON TOM Documentation',
+  url: 'https://jsontom.com/docs',
+  description: 'Documentation for JSON TOM: keyboard shortcuts, cross-tool sync, zero-server shareable links, offline PWA, CLI, and browser/VS Code extensions.',
+};
+---
+
+<BaseLayout
+  title="Documentation — JSON TOM"
+  description="Learn how to get the most out of JSON TOM: keyboard shortcuts, Cross-Tool Live Sync, zero-server shareable links, offline PWA mode, CLI, and extensions."
+  canonicalPath="/docs"
+  jsonLd={jsonLd}
+>
+  <div class="flex min-h-dvh flex-col">
+    <StudioHeader currentToolName="Documentation" />
+
+    <main class="mx-auto w-full max-w-4xl flex-1 space-y-10 px-4 py-8 sm:px-6">
+      <div class="space-y-2 border-b border-surface-700 pb-5">
+        <h1 class="text-2xl font-semibold tracking-tight text-ink-primary">JSON TOM Documentation</h1>
+        <p class="text-sm leading-relaxed text-ink-secondary">
+          JSON TOM is a fast, 100% client-side browser workbench with {TOOLS.length} specialized JSON tools across {TOOL_CATEGORIES.length} categories. Everything runs locally in your browser tab—zero server uploads, zero ads, and full offline PWA support.
+        </p>
+      </div>
+
+      <!-- Core Workbench Features -->
+      <section class="grid gap-4 md:grid-cols-2">
+        <div class="rounded-lg border border-surface-700 bg-surface-900 p-5 space-y-2">
+          <h2 class="text-sm font-semibold text-ink-primary">Cross-Tool Live Sync</h2>
+          <p class="text-xs leading-relaxed text-ink-secondary">
+            Every tool includes a <strong>Continue with this JSON</strong> bar at the bottom of the workbench. Clicking any suggested tool (like Minifier, Tree Viewer, Diff, or TypeScript) carries your current JSON straight into the next tool automatically—no copy-pasting needed.
+          </p>
+        </div>
+
+        <div class="rounded-lg border border-surface-700 bg-surface-900 p-5 space-y-2">
+          <h2 class="text-sm font-semibold text-ink-primary">Zero-Server Shareable Links (#z=...)</h2>
+          <p class="text-xs leading-relaxed text-ink-secondary">
+            Click <strong>Share</strong> in any dual-pane workbench to gzip-compress your JSON right into the URL hash fragment (<code class="font-mono text-accent-text">#z=g....</code>). Because URL hashes are never sent to servers, your shared payloads remain completely private.
+          </p>
+        </div>
+
+        <div class="rounded-lg border border-surface-700 bg-surface-900 p-5 space-y-2">
+          <h2 class="text-sm font-semibold text-ink-primary">Offline PWA Mode</h2>
+          <p class="text-xs leading-relaxed text-ink-secondary">
+            JSON TOM includes a Service Worker and Web App Manifest. Click your browser's <strong>Install App</strong> icon in the address bar to run JSON TOM as a standalone desktop or mobile app that keeps working even without internet access.
+          </p>
+        </div>
+
+        <div class="rounded-lg border border-surface-700 bg-surface-900 p-5 space-y-2">
+          <h2 class="text-sm font-semibold text-ink-primary">Smart Quick-Paste & Drag-and-Drop</h2>
+          <p class="text-xs leading-relaxed text-ink-secondary">
+            Drop any <code class="font-mono">.json</code>, <code class="font-mono">.yaml</code>, <code class="font-mono">.csv</code>, <code class="font-mono">.xlsx</code>, or <code class="font-mono">.har</code> file directly onto the editor canvas, or use the Homepage Quick-Paste box to auto-detect your payload type.
+          </p>
+        </div>
+      </section>
+
+      <!-- Keyboard Shortcuts -->
+      <section class="space-y-3">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-ink-secondary">Keyboard Shortcuts</h2>
+        <div class="overflow-x-auto rounded-lg border border-surface-700 bg-surface-900">
+          <table class="w-full text-left text-xs">
+            <thead class="border-b border-surface-700 bg-surface-850 font-mono text-[10px] uppercase text-ink-muted">
+              <tr>
+                <th class="px-4 py-2.5">Shortcut</th>
+                <th class="px-4 py-2.5">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-surface-700">
+              <tr><td class="px-4 py-2.5 font-mono text-ink-primary">Ctrl + K / ⌘ + K</td><td class="px-4 py-2.5 text-ink-secondary">Open Global Command Palette to jump between all {TOOLS.length} tools</td></tr>
+              <tr><td class="px-4 py-2.5 font-mono text-ink-primary">Ctrl + F / ⌘ + F</td><td class="px-4 py-2.5 text-ink-secondary">Find & highlight text inside the CodeMirror editor</td></tr>
+              <tr><td class="px-4 py-2.5 font-mono text-ink-primary">Ctrl + Z / ⌘ + Z</td><td class="px-4 py-2.5 text-ink-secondary">Undo / Redo inside the editor</td></tr>
+              <tr><td class="px-4 py-2.5 font-mono text-ink-primary">Tab</td><td class="px-4 py-2.5 text-ink-secondary">Indent selection inside the editor</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Ecosystem & Cheatsheets -->
+      <section class="grid gap-4 sm:grid-cols-2">
+        <div class="rounded-lg border border-surface-700 bg-surface-900 p-5 space-y-2.5">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-ink-secondary">Ecosystem Resources</h2>
+          <ul class="space-y-2 text-xs">
+            <li><a href="/extensions" class="text-accent-hover hover:underline">Chrome, Edge, Firefox & VS Code Extensions →</a></li>
+            <li><a href="/cli" class="text-accent-hover hover:underline">npx jsontom Command-Line Interface →</a></li>
+            <li><a href="/changelog" class="text-accent-hover hover:underline">Release Changelog →</a></li>
+            <li><a href="https://github.com/RipoN4/JSONTom" target="_blank" rel="noopener" class="text-accent-hover hover:underline">Open-Source GitHub Repository →</a></li>
+          </ul>
+        </div>
+
+        <div class="rounded-lg border border-surface-700 bg-surface-900 p-5 space-y-2.5">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-ink-secondary">Developer Cheatsheets</h2>
+          <ul class="space-y-2 text-xs">
+            <li><a href="/cheatsheet/jsonpath" class="text-accent-hover hover:underline">JSONPath Syntax Cheatsheet →</a></li>
+            <li><a href="/cheatsheet/jq" class="text-accent-hover hover:underline">jq One-Liners Cheatsheet →</a></li>
+            <li><a href="/cheatsheet/json-errors" class="text-accent-hover hover:underline">RFC 8259 JSON Syntax Errors Guide →</a></li>
+            <li><a href="/cheatsheet/json-vs-yaml-vs-toml" class="text-accent-hover hover:underline">JSON vs YAML vs TOML vs JSON5 →</a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <StudioFooter />
+  </div>
+</BaseLayout>

@@ -1,0 +1,37 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import ConverterWorkbench from '@/components/tools/ConverterWorkbench.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Generate clean, semantic HTML <table> markup (with proper <thead>, <tbody>, <th>, and <td> tags and safe HTML escaping) directly from any JSON array of objects.',
+  whenToUse: [
+    'Generating static HTML tables for documentation sites, email templates, or CMS blocks from API data.',
+    'Quickly prototyping table markup with a custom CSS class name ready for Tailwind or Bootstrap.',
+  ],
+  edgeCases: [
+    {
+      title: 'XSS-Safe HTML Escaping',
+      detail:
+        'Characters like <, >, and & inside JSON values are escaped to HTML entities (&lt;, &gt;, &amp;) so raw strings never inject unintended tags.',
+    },
+  ],
+  faqs: [
+    {
+      question: 'Can I add a custom CSS class to the generated table?',
+      answer:
+        'Yes. Type any class list in the Class field in the toolbar (or clear it for a bare <table> tag).',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="json-to-html-table"
+  seoTitle="JSON to HTML Table Generator — Clean Semantic Markup"
+  seoDescription="Convert JSON arrays into clean, escaped semantic HTML <table> markup with custom CSS classes directly in your browser."
+  guide={guide}
+>
+  <ConverterWorkbench client:load mode="html" slug="json-to-html-table" />
+</ToolLayout>

@@ -1,0 +1,10 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import QueryWorkbench from '@/components/tools/QueryWorkbench.svelte';
+import { PHASE3_GUIDES } from '@/data/phase3-guides';
+
+const meta = PHASE3_GUIDES['jmespath-tester'];
+---
+<ToolLayout slug="jmespath-tester" seoTitle={meta.seoTitle} seoDescription={meta.seoDescription} guide={meta.guide}>
+  <QueryWorkbench client:load mode="jmespath" slug="jmespath-tester" />
+</ToolLayout>

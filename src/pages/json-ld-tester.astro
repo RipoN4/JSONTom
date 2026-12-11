@@ -1,0 +1,10 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import JsonLdTesterTool from '@/components/tools/JsonLdTesterTool.svelte';
+import { PHASE3_GUIDES } from '@/data/phase3-guides';
+
+const meta = PHASE3_GUIDES['json-ld-tester'];
+---
+<ToolLayout slug="json-ld-tester" seoTitle={meta.seoTitle} seoDescription={meta.seoDescription} guide={meta.guide}>
+  <JsonLdTesterTool client:load />
+</ToolLayout>

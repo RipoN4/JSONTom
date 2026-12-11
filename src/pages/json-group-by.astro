@@ -1,0 +1,10 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import ArrayDataWorkbench from '@/components/tools/ArrayDataWorkbench.svelte';
+import { PHASE5_GUIDES } from '@/data/phase5-guides';
+
+const meta = PHASE5_GUIDES['json-group-by'];
+---
+<ToolLayout slug="json-group-by" seoTitle={meta.seoTitle} seoDescription={meta.seoDescription} guide={meta.guide}>
+  <ArrayDataWorkbench client:load mode="groupby" slug="json-group-by" />
+</ToolLayout>

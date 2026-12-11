@@ -1,0 +1,37 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import ExtraCodegenWorkbench from '@/components/tools/ExtraCodegenWorkbench.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Generate clean, null-safe Dart and Flutter model classes directly from JSON—complete with const constructors, factory fromJson(Map<String, dynamic>), toJson(), and optional copyWith() methods for Riverpod, Bloc, or Provider state management.',
+  whenToUse: [
+    'Creating immutable Flutter API models from REST or Firebase JSON responses without running build_runner.',
+    'Safely converting JSON numbers to Dart double via (json[key] as num).toDouble() so integer values never crash double fields.',
+  ],
+  edgeCases: [
+    {
+      title: 'Safe Double Casting in Dart',
+      detail:
+        'JSON APIs often return 5 instead of 5.0 for decimal fields. Casting through (val as num).toDouble() prevents runtime TypeError crashes in Flutter.',
+    },
+  ],
+  faqs: [
+    {
+      question: 'Does it support Dart 3 null safety?',
+      answer:
+        'Yes. Toggle Nullable (?) on if your API can omit fields or return nulls, or leave it off for required non-nullable fields.',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="json-to-dart"
+  seoTitle="JSON to Dart & Flutter Model Generator — fromJson, toJson & copyWith"
+  seoDescription="Convert JSON to null-safe Dart / Flutter classes with factory fromJson, toJson, and copyWith methods instantly in your browser."
+  guide={guide}
+>
+  <ExtraCodegenWorkbench client:load mode="dart" slug="json-to-dart" />
+</ToolLayout>

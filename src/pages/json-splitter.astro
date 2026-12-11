@@ -1,0 +1,10 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import ArraySplitterTool from '@/components/tools/ArraySplitterTool.svelte';
+import { PHASE5_GUIDES } from '@/data/phase5-guides';
+
+const meta = PHASE5_GUIDES['json-splitter'];
+---
+<ToolLayout slug="json-splitter" seoTitle={meta.seoTitle} seoDescription={meta.seoDescription} guide={meta.guide}>
+  <ArraySplitterTool client:load />
+</ToolLayout>

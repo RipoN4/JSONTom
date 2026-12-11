@@ -1,0 +1,10 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import DualJsonActionTool from '@/components/tools/DualJsonActionTool.svelte';
+import { PHASE3_GUIDES } from '@/data/phase3-guides';
+
+const meta = PHASE3_GUIDES['json-patch'];
+---
+<ToolLayout slug="json-patch" seoTitle={meta.seoTitle} seoDescription={meta.seoDescription} guide={meta.guide}>
+  <DualJsonActionTool client:load mode="patch" slug="json-patch" />
+</ToolLayout>

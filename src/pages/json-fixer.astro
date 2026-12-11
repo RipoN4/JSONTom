@@ -1,0 +1,63 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import FixerTool from '@/components/tools/FixerTool.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Automatically repair broken, malformed, or truncated JSON without hunting down missing brackets by hand. JSON Auto-Fixer fixes single quotes, unquoted keys, trailing commas, JS comments, Python True/False/None literals, and cut-off LLM responses into strict RFC 8259 JSON.',
+  whenToUse: [
+    'Rescuing truncated JSON responses from LLM APIs (OpenAI, Gemini, Claude) that hit max_tokens mid-object.',
+    'Converting JavaScript object literals copied from console logs or source code into valid JSON.',
+    'Cleaning up Python dictionary printouts containing single quotes, True, False, and None.',
+  ],
+  edgeCases: [
+    {
+      title: 'Truncated Output Closing',
+      detail:
+        'When a closing quote, brace, or bracket is missing at the end of a stream, the repair engine closes open structures cleanly so you can inspect the recovered data.',
+    },
+    {
+      title: 'Review Repaired Values Before Production',
+      detail:
+        'Auto-repair makes best-effort syntactic guesses on severely broken text. Always glance over the repaired output or run it through JSON Diff if precision is critical.',
+    },
+  ],
+  examples: [
+    {
+      title: 'Python Dict to Strict JSON',
+      description: 'Single quotes + True/False/None literals',
+      input: "{'user': 'alex', 'admin': True, 'deleted_at': None, 'roles': ['editor', 'reviewer',]}",
+    },
+    {
+      title: 'Truncated LLM JSON',
+      description: 'Missing closing quotes, brackets, and braces',
+      input: '{"summary": "Quarterly revenue grew 18%", "highlights": ["Cloudflare edge migration", "Zero downtime',
+    },
+  ],
+  cliEquivalent: [
+    { label: 'npx', command: 'npx jsonrepair broken.json > fixed.json' },
+  ],
+  faqs: [
+    {
+      question: 'What kinds of broken JSON can this tool fix?',
+      answer:
+        'It fixes missing quotes around keys, single-quoted strings, trailing commas, JavaScript // and /* */ comments, Python True/False/None booleans, missing commas between items, and truncated endings.',
+    },
+    {
+      question: 'Does it strip comments from tsconfig.json or VS Code settings?',
+      answer:
+        'Yes. Paste any JSONC or JSON5 file with comments and trailing commas and it will output clean, standard JSON.',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="json-fixer"
+  seoTitle="JSON Auto-Fixer & Repair — Fix Broken or Truncated JSON Online"
+  seoDescription="Automatically repair invalid JSON: fix trailing commas, single quotes, unquoted keys, comments, Python dicts, and truncated LLM JSON outputs locally in your browser."
+  guide={guide}
+>
+  <FixerTool client:load />
+</ToolLayout>

@@ -1,0 +1,37 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import CodegenWorkbench from '@/components/tools/CodegenWorkbench.svelte';
+import type { ToolGuideContent } from '@/components/EditorialGuide.astro';
+
+const guide: ToolGuideContent = {
+  summary:
+    'Generate typed Python Pydantic v2 BaseModel classes or standard library @dataclass definitions directly from JSON. Uses modern Python 3.10+ type hints (list[T], Optional[Any], int, float, bool, str) with nested models ordered cleanly for forward references.',
+  whenToUse: [
+    'Building FastAPI request/response models from sample JSON payloads.',
+    'Typing structured LLM outputs or ETL pipeline records with Pydantic v2.',
+  ],
+  edgeCases: [
+    {
+      title: 'Nested Class Ordering',
+      detail:
+        'Child models are emitted before their parent classes so Python resolves every nested type hint without NameError.',
+    },
+  ],
+  faqs: [
+    {
+      question: 'Should I choose Pydantic v2 or @dataclass?',
+      answer:
+        'Choose Pydantic v2 for FastAPI, runtime validation, and JSON parsing (.model_validate_json). Choose @dataclass for zero-dependency lightweight data containers.',
+    },
+  ],
+};
+---
+
+<ToolLayout
+  slug="json-to-python"
+  seoTitle="JSON to Python Generator — Pydantic v2 & Dataclasses"
+  seoDescription="Convert JSON into typed Python Pydantic v2 BaseModel classes or @dataclass definitions instantly in your browser."
+  guide={guide}
+>
+  <CodegenWorkbench client:load mode="python" slug="json-to-python" />
+</ToolLayout>
